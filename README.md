@@ -40,8 +40,8 @@
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-contact-dark.svg">
-    <img src="assets/section-contact-light.svg" alt="Contact" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-contacts-dark.svg">
+    <img src="assets/section-contacts-light.svg" alt="Contact" width="100%">
   </picture>
 </p>
 
