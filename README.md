@@ -67,7 +67,7 @@
   <img src="assets/design-build-2.svg" alt="design-2" width="100%">
 </p>
 <p>
-  <img src="assets/design-build-3svg" alt="design-3" width="100%">
+  <img src="assets/design-build-3.svg" alt="design-3" width="100%">
 </p>
 
 <p>
