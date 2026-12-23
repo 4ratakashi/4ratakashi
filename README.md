@@ -1,6 +1,12 @@
-## `PORTFOLIO IN PROGRESS` ##
+## `PORTFOLIO IN PROGRESS`
 
----
+<div align="center">
+  <img
+    src="https://raw.githubusercontent.com/k4iroshiki/k4iroshiki/main/assets/anime.gif"
+    alt="Kairoshiki Portfolio Preview"
+    width="100%"
+  />
+</div>
 
 ## `SKILLS` ##
 
