@@ -1,68 +1,55 @@
-## `PORTFOLIO IN PROGRESS`
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img src="assets/header-light.svg" alt="Kairoshiki 凯罗式" width="100%">
+  </picture>
+</p>
 
-<div align="center">
-  <img
-    src="https://raw.githubusercontent.com/k4iroshiki/k4iroshiki/main/assets/anime.gif"
-    alt="Kairoshiki Portfolio Preview"
-    width="100%"
-  />
+<p align="center">
+  <img src="assets/anime.gif" alt="Animasi banner Kairoshiki" width="100%">
+</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-skills-dark.svg">
+    <img src="assets/section-skills-light.svg" alt="Skills" width="100%">
+  </picture>
+</p>
+
+<div>
+  <p><b>Languages</b></p>
+  <img src="https://skillicons.dev/icons?i=python,js,ts,cpp,bash&theme=dark" alt="Languages">
+  <p><b>Frontend</b></p>
+  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,html,css&theme=dark" alt="Frontend">
+  <p><b>Backend & AI/ML</b></p>
+  <img src="https://skillicons.dev/icons?i=fastapi,nodejs,pytorch,tensorflow&theme=dark" alt="Backend & AI/ML">
+  <p><b>Tools & Infrastructure</b></p>
+  <img src="https://skillicons.dev/icons?i=docker,postgres,redis,git&theme=dark" alt="Tools & Infrastructure">
 </div>
 
-## `SKILLS` ##
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-projects-dark.svg">
+    <img src="assets/section-projects-light.svg" alt="Projects" width="100%">
+  </picture>
+</p>
 
-<!-- TECH STACK BADGES -->
-<!-- Generator: https://skillicons.dev -->
+<p>
+  <a href="https://github.com/kairoshihq/MIREI"><img src="https://opengraph.githubassets.com/1/kairoshihq/MIREI" alt="kairoshihq/MIREI" width="49%"></a>
+</p>
 
-**Languages**
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-contact-dark.svg">
+    <img src="assets/section-contact-light.svg" alt="Contact" width="100%">
+  </picture>
+</p>
 
-![Python](https://skillicons.dev/icons?i=python&theme=dark)
-![JavaScript](https://skillicons.dev/icons?i=js&theme=dark)
-![TypeScript](https://skillicons.dev/icons?i=ts&theme=dark)
-![C++](https://skillicons.dev/icons?i=cpp&theme=dark)
-![Bash](https://skillicons.dev/icons?i=bash&theme=dark)
-
-**Frontend**
-
-![React](https://skillicons.dev/icons?i=react&theme=dark)
-![Next.js](https://skillicons.dev/icons?i=nextjs&theme=dark)
-![TailwindCSS](https://skillicons.dev/icons?i=tailwind&theme=dark)
-![HTML](https://skillicons.dev/icons?i=html&theme=dark)
-![CSS](https://skillicons.dev/icons?i=css&theme=dark)
-
-**Backend & AI/ML**
-
-![FastAPI](https://skillicons.dev/icons?i=fastapi&theme=dark)
-![Node.js](https://skillicons.dev/icons?i=nodejs&theme=dark)
-![PyTorch](https://skillicons.dev/icons?i=pytorch&theme=dark)
-![TensorFlow](https://skillicons.dev/icons?i=tensorflow&theme=dark)
-
-**Tools & Infrastructure**
-
-![Docker](https://skillicons.dev/icons?i=docker&theme=dark)
-![PostgreSQL](https://skillicons.dev/icons?i=postgres&theme=dark)
-![Redis](https://skillicons.dev/icons?i=redis&theme=dark)
-![Git](https://skillicons.dev/icons?i=git&theme=dark)
-
----
-
-## `PROJECTS IN FOCUS`
-
-<!-- PROJECT CARDS -->
-<!-- Cara embed repo card: https://github-readme-stats.vercel.app/api/pin/?username=USER&repo=REPO&theme=dark -->
-
-<div align="center">
-
-[![MIREI](https://opengraph.githubassets.com/1/kairoshihq/MIREI)](https://github.com/kairoshihq/MIREI)
-
-</div>
-
----
-
-<div align="center">
-
-<!-- [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A0A0A?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/YOUR_LINKEDIN) -->
-[![Gmail](https://img.shields.io/badge/Gmail-0A0A0A?style=for-the-badge&logo=gmail&logoColor=white)](mailto:azleonidn@gmail.com)
-[![LeetCode](https://img.shields.io/badge/LeetCode-0A0A0A?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/Kairoshi)
-<!-- [![Portfolio](https://img.shields.io/badge/Portfolio-0A0A0A?style=for-the-badge&logo=vercel&logoColor=white)](https://YOUR_PORTFOLIO.vercel.app) -->
-
-</div>
+<p>
+  <a href="https://instagram.com/USERNAME"><img src="https://img.shields.io/badge/Instagram-10303A?style=for-the-badge&logo=instagram&logoColor=39C5BB" alt="Instagram"></a>
+  <a href="https://behance.net/USERNAME"><img src="https://img.shields.io/badge/Behance-10303A?style=for-the-badge&logo=behance&logoColor=39C5BB" alt="Behance"></a>
+  <a href="https://facebook.com/USERNAME"><img src="https://img.shields.io/badge/Facebook-10303A?style=for-the-badge&logo=facebook&logoColor=39C5BB" alt="Facebook"></a>
+  <a href="https://pinterest.com/USERNAME"><img src="https://img.shields.io/badge/Pinterest-10303A?style=for-the-badge&logo=pinterest&logoColor=39C5BB" alt="Pinterest"></a>
+  <a href="mailto:azleonidn@gmail.com"><img src="https://img.shields.io/badge/Gmail-10303A?style=for-the-badge&logo=gmail&logoColor=39C5BB" alt="Gmail"></a>
+  <a href="https://leetcode.com/Kairoshi"><img src="https://img.shields.io/badge/LeetCode-10303A?style=for-the-badge&logo=leetcode&logoColor=39C5BB" alt="LeetCode"></a>
+</p>
