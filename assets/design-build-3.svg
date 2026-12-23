@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="f" data-name="Layer 6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
+  <defs>
+    <style>
+      .g {
+        letter-spacing: .01em;
+      }
+
+      .h {
+        stroke: #231f20;
+        stroke-width: 2px;
+      }
+
+      .h, .i {
+        fill: none;
+        stroke-miterlimit: 10;
+      }
+
+      .j {
+        letter-spacing: 0em;
+      }
+
+      .k {
+        font-size: 16.51px;
+      }
+
+      .k, .l, .m, .n, .o, .p, .q, .r {
+        fill: #d1d3d4;
+      }
+
+      .k, .p {
+        font-family: BenmoJinhei, 'Benmo Jinhei';
+      }
+
+      .s {
+        letter-spacing: .03em;
+      }
+
+      .t {
+        letter-spacing: -.01em;
+      }
+
+      .u {
+        fill: #231f20;
+      }
+
+      .l {
+        font-family: CascadiaMonoRoman-SemiBold, 'Cascadia Mono';
+        font-size: 13.85px;
+        font-variation-settings: 'wght' 600;
+        font-weight: 600;
+      }
+
+      .i {
+        stroke: #d1d3d4;
+      }
+
+      .v {
+        letter-spacing: 0em;
+      }
+
+      .w {
+        letter-spacing: 0em;
+      }
+
+      .x {
+        letter-spacing: 0em;
+      }
+
+      .y {
+        letter-spacing: -.01em;
+      }
+
+      .z {
+        letter-spacing: .02em;
+      }
+
+      .aa {
+        letter-spacing: 0em;
+      }
+
+      .ab {
+        letter-spacing: 0em;
+      }
+
+      .ac {
+        letter-spacing: 0em;
+      }
+
+      .m {
+        font-size: 15.47px;
+      }
+
+      .m, .n, .q, .r {
+        font-weight: 700;
+      }
+
+      .m, .r {
+        font-family: AcuminConcept-Bold, 'Acumin Variable Concept';
+        font-variation-settings: 'wght' 700, 'wdth' 100, 'slnt' 0;
+      }
+
+      .ad {
+        letter-spacing: .05em;
+      }
+
+      .n {
+        font-size: 58.87px;
+      }
+
+      .n, .q {
+        font-family: CascadiaMonoRoman-Bold, 'Cascadia Mono';
+        font-variation-settings: 'wght' 700;
+      }
+
+      .ae {
+        letter-spacing: 0em;
+      }
+
+      .af {
+        letter-spacing: 0em;
+      }
+
+      .ag {
+        fill: #394f69;
+      }
+
+      .ah {
+        letter-spacing: 0em;
+      }
+
+      .ai {
+        letter-spacing: .03em;
+      }
+
+      .aj {
+        letter-spacing: -.02em;
+      }
+
+      .ak {
+        letter-spacing: -.01em;
+      }
+
+      .al {
+        fill: #00000d;
+      }
+
+      .am {
+        letter-spacing: 0em;
+      }
+
+      .an {
+        letter-spacing: 0em;
+      }
+
+      .p {
+        font-size: 30.77px;
+      }
+
+      .ao {
+        fill: #c92127;
+      }
+
+      .ap {
+        letter-spacing: 0em;
+      }
+
+      .q {
+        font-size: 83.55px;
+      }
+
+      .aq {
+        letter-spacing: 0em;
+      }
+
+      .ar {
+        letter-spacing: .01em;
+      }
+
+      .r {
+        font-size: 9.77px;
+      }
+    </style>
+  </defs>
+  <path class="al" d="M463.21,28.4v47.35c0,6.54-4.31,11.84-9.62,11.84H40c-5.31,0-9.62,5.3-9.62,11.84v62.17c0,6.54,4.31,11.84,9.62,11.84h761.85c5.31,0,67.76-65.17,67.76-71.71V28.4c0-6.54-4.31-11.84-9.62-11.84h-387.16c-5.31,0-9.62,5.3-9.62,11.84Z"/>
+  <text class="l" transform="translate(40.71 165.49)"><tspan x="0" y="0">© RHODES ISLAND PHARMACEUTICALS. ALL RIGHTS RESERVED.</tspan></text>
+  <text class="n" transform="translate(246.47 142.02) scale(.79 1)"><tspan x="0" y="0">VERIFIED</tspan></text>
+  <text class="q" transform="translate(475.05 87.32) scale(.87 1)"><tspan x="0" y="0">INDEX</tspan></text>
+  <g>
+    <path class="o" d="M43.83,146.54h-1.79v-51.54h1.79v51.54ZM47.4,146.54h-1.79v-51.54h1.79v51.54ZM56.32,146.54h-3.57v-51.54h3.57v51.54Z"/>
+    <path class="o" d="M63.46,146.54h-1.79v-51.54h1.79v51.54ZM72.39,146.54h-1.79v-51.54h1.79v51.54ZM79.53,146.54h-3.57v-51.54h3.57v51.54Z"/>
+    <path class="o" d="M83.1,146.54h-1.79v-51.54h1.79v51.54ZM88.45,146.54h-1.79v-51.54h1.79v51.54ZM93.81,146.54h-3.57v-51.54h3.57v51.54Z"/>
+    <path class="o" d="M122.37,146.54h-1.79v-51.54h1.79v51.54ZM129.51,146.54h-1.78v-51.54h1.78v51.54ZM138.43,146.54h-3.57v-51.54h3.57v51.54Z"/>
+    <path class="o" d="M142,146.54h-1.79v-51.54h1.79v51.54ZM149.14,146.54h-3.57v-51.54h3.57v51.54ZM158.07,146.54h-1.79v-51.54h1.79v51.54Z"/>
+    <path class="o" d="M161.64,146.54h-1.79v-51.54h1.79v51.54ZM172.35,146.54h-7.14v-51.54h7.14v51.54ZM177.7,146.54h-1.79v-51.54h1.79v51.54Z"/>
+    <path class="o" d="M181.27,146.54h-1.79v-51.54h1.79v51.54ZM186.63,146.54h-1.79v-51.54h1.79v51.54ZM197.34,146.54h-7.14v-51.54h7.14v51.54Z"/>
+    <path class="o" d="M200.91,146.54h-1.79v-51.54h1.79v51.54ZM209.83,146.54h-1.79v-51.54h1.79v51.54ZM215.19,146.54h-3.57v-51.54h3.57v51.54Z"/>
+    <path class="o" d="M220.54,146.54h-1.79v-51.54h1.79v51.54ZM227.68,146.54h-3.57v-51.54h3.57v51.54ZM236.61,146.54h-1.79v-51.54h1.79v51.54Z"/>
+  </g>
+  <rect class="al" x="472.81" y="50.08" width="214.03" height="21.29"/>
+  <rect class="al" x="241.99" y="117.33" width="239.78" height="10.34"/>
+  <rect class="ag" x="694.1" y="26.14" width="164.71" height="63.82" rx="6.98" ry="6.98"/>
+  <path class="u" d="M851.83,29.14c2.2,0,3.98,1.79,3.98,3.98v49.85c0,2.2-1.79,3.98-3.98,3.98h-150.74c-2.2,0-3.98-1.79-3.98-3.98v-49.85c0-2.2,1.79-3.98,3.98-3.98h150.74M851.83,27.14h-150.74c-3.3,0-5.98,2.68-5.98,5.98v49.85c0,3.3,2.68,5.98,5.98,5.98h150.74c3.3,0,5.98-2.68,5.98-5.98v-49.85c0-3.3-2.68-5.98-5.98-5.98h0Z"/>
+  <text class="m" transform="translate(488.12 65.73) scale(1.3 1)"><tspan x="0" y="0">9</tspan><tspan class="ae" x="8.87" y="0">9</tspan><tspan class="z" x="17.86" y="0">4</tspan><tspan class="aq" x="26.82" y="0">-</tspan><tspan class="x" x="32.65" y="0">0</tspan><tspan class="ap" x="41.93" y="0">0</tspan><tspan class="j" x="51.14" y="0">2</tspan><tspan class="ah" x="59.74" y="0">1</tspan><tspan class="y" x="65.92" y="0">-P</tspan><tspan class="g" x="81.69" y="0">R</tspan><tspan class="ar" x="92.11" y="0">T</tspan><tspan class="x" x="101.41" y="0">S</tspan><tspan class="y" x="111.38" y="0">-</tspan><tspan class="ad" x="117.2" y="0">E</tspan><tspan class="ai" x="127.47" y="0">X</tspan><tspan x="137.47" y="0">T</tspan></text>
+  <text class="r" transform="translate(701.25 53.47) scale(1.06 1)"><tspan class="t" x="0" y="0">C</tspan><tspan class="s" x="6.84" y="0">L</tspan><tspan class="aa" x="12.9" y="0">A</tspan><tspan class="am" x="19.68" y="0">S</tspan><tspan class="an" x="25.97" y="0">S</tspan><tspan class="w" x="32.26" y="0">-</tspan><tspan class="af" x="35.94" y="0">0</tspan><tspan x="41.81" y="0">0</tspan></text>
+  <text class="r" transform="translate(701.25 41.66) scale(1.06 1)"><tspan class="af" x="0" y="0">0</tspan><tspan class="w" x="5.86" y="0">0-</tspan><tspan class="af" x="15.24" y="0">0</tspan><tspan class="v" x="21.1" y="0">9</tspan><tspan class="aj" x="26.62" y="0">2</tspan><tspan class="ak" x="31.84" y="0">-</tspan><tspan class="ac" x="35.5" y="0">AL</tspan><tspan class="ab" x="47.86" y="0">P</tspan><tspan x="54.14" y="0">HA</tspan></text>
+  <polygon class="o" points="709.1 77.46 717.53 69.04 714.65 66.16 705.82 74.99 705.82 65.24 701.74 65.24 701.74 77.46 701.74 81.53 705.82 81.53 718.03 81.53 718.03 77.46 709.1 77.46"/>
+  <path class="ag" d="M855.5,102.65l-63.44,61.33c-2.27,2.19-6.3.73-6.3-2.29v-61.33c0-1.84,1.63-3.33,3.65-3.33h63.44c3.2,0,4.85,3.49,2.65,5.62Z"/>
+  <text class="k" transform="translate(818.21 115.21)"><tspan x="0" y="0">合</tspan></text>
+  <text class="p" transform="translate(789.26 126.99)"><tspan x="0" y="0">闭</tspan></text>
+  <path class="h" d="M789.44,162.03c-.32,0-.67-.18-.67-.34v-61.33c0-.08.22-.33.65-.33h63.44c.31,0,.48.1.56.19.08.08.09.15.09.16h0s-.02.04-.09.11l-63.44,61.33c-.05.05-.21.21-.54.21Z"/>
+  <g>
+    <rect class="al" x="812.13" y="44.39" width="18.51" height="18.41"/>
+    <path class="u" d="M849.57,68.92v12.41h-12.51v-12.41h12.51M852.57,65.92h-18.51v18.41h18.51v-18.41h0Z"/>
+    <rect class="al" x="812.13" y="65.92" width="18.51" height="18.41"/>
+    <rect class="ao" x="834.07" y="44.39" width="18.51" height="18.41"/>
+    <rect class="o" x="817.72" y="49.95" width="7.33" height="7.29"/>
+  </g>
+  <g>
+    <polygon class="o" points="773.36 103.27 739.15 159.22 614.66 159.22 583.98 111.05 495.11 111.05 488.76 103.27 595.26 103.27 624.77 149.5 729.16 149.5 758.2 103.27 773.36 103.27"/>
+    <polygon class="o" points="580.57 114.14 609.02 159.35 596.09 159.35 568.11 114.14 580.57 114.14"/>
+    <polygon class="o" points="527.32 114.14 555.77 159.35 542.84 159.35 514.86 114.14 527.32 114.14"/>
+    <polygon class="o" points="545.42 114.14 573.87 159.35 560.94 159.35 532.96 114.14 545.42 114.14"/>
+    <polygon class="o" points="563.17 114.14 591.62 159.35 578.69 159.35 550.71 114.14 563.17 114.14"/>
+    <polygon class="o" points="542.84 159.35 496.64 159.35 488.76 151.08 537.72 151.08 542.84 159.35"/>
+    <polygon class="o" points="514.86 114.14 488.76 114.14 495.7 121.83 519.61 121.83 514.86 114.14"/>
+    <polygon class="o" points="599.27 103.61 626.96 146.86 702.59 146.86 730.29 103.61 718.65 103.61 695.9 137.83 634.54 137.83 611.79 103.61 599.27 103.61"/>
+    <polyline class="o" points="634.94 135.61 713.67 135.61 706.71 146.86 727.69 146.86 739.59 128.48 630.35 128.48"/>
+    <polygon class="o" points="745.06 103.29 755.02 103.29 740.3 126.42 729.63 126.42 745.06 103.29"/>
+    <polygon class="o" points="729.63 126.42 717.82 126.42 722.75 118.9 734.65 118.9 729.63 126.42"/>
+    <polygon class="o" points="614.07 103.61 629.36 126.42 701.65 126.42 711.53 111.32 701.53 111.22 694.6 120.93 635 120.62 623.54 103.61 614.07 103.61"/>
+  </g>
+  <rect class="i" x="478.04" y="97.03" width="302.15" height="68.19" rx="6.52" ry="6.52"/>
+</svg>

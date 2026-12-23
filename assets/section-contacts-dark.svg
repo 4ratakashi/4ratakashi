@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="b" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
+  <defs>
+    <style>
+      .c {
+        letter-spacing: -.03em;
+      }
+
+      .d {
+        letter-spacing: 0em;
+      }
+
+      .e {
+        letter-spacing: -.04em;
+      }
+
+      .f {
+        font-family: PerpetuaTitlingMT-Bold, 'Perpetua Titling MT';
+        font-size: 77.61px;
+      }
+
+      .f, .g, .h {
+        fill: #fff;
+      }
+
+      .f, .h {
+        font-weight: 700;
+      }
+
+      .i {
+        letter-spacing: -.01em;
+      }
+
+      .j {
+        letter-spacing: .01em;
+      }
+
+      .k {
+        letter-spacing: 0em;
+      }
+
+      .h {
+        font-family: Montserrat-Bold, Montserrat;
+        font-size: 22.36px;
+      }
+
+      .l {
+        letter-spacing: -.02em;
+      }
+
+      .m {
+        letter-spacing: 0em;
+      }
+
+      .n {
+        letter-spacing: -.02em;
+      }
+
+      .o {
+        letter-spacing: 0em;
+      }
+
+      .p {
+        letter-spacing: 0em;
+      }
+
+      .q {
+        letter-spacing: 0em;
+      }
+
+      .r {
+        letter-spacing: 0em;
+      }
+
+      .s {
+        letter-spacing: -.05em;
+      }
+    </style>
+  </defs>
+  <text class="f" transform="translate(72.65 115.83)"><tspan x="0" y="0">con</tspan><tspan class="s" x="186.87" y="0">ta</tspan><tspan x="294.01" y="0">cts</tspan></text>
+  <polygon class="g" points="12.76 41.15 12.76 157.4 63.2 157.4 19.18 146.21 18.72 44.88 277.83 45.19 303.51 41.15 12.76 41.15"/>
+  <path class="g" d="M45.24,49.66c1.17,6.76,1.9,15.23,5.58,21.13,3.91,6.26,11.53,7.94,18.27,9.43.05.4,0,.26-.23.34-1.65.61-3.78.94-5.53,1.5-5.35,1.73-9.84,3.8-12.63,8.94-.44.82-1.27,2.42-1.47,3.27s.96,2.82,1.49,3.58c1,1.45,2.4,2.48,3.49,3.83-4.92,3.87-6.12,9.66-6.83,15.57-.92,7.62-.74,15.45-1.25,23.1-.14,0-.23-.58-.25-.74-.47-6.3-.47-12.66-1.14-18.95-.58-5.39-1.49-12.24-5.14-16.43-.37-.43-2.52-2.27-2.49-2.53,1.61-1.5,4.33-4.23,4.79-6.44.23-1.09-.96-3.21-1.53-4.2-3.96-6.82-11.52-8.35-18.66-10.02-.04-.43,0-.26.25-.32,5.68-1.29,12.92-3.26,16.65-8.03,4.44-5.68,5.43-15.75,6.31-22.78.04-.3-.06-.27.32-.24Z"/>
+  <text class="h" transform="translate(75.02 146.9)"><tspan class="k" x="0" y="0">V</tspan><tspan class="p" x="16.57" y="0">i</tspan><tspan class="i" x="23.3" y="0">e</tspan><tspan class="c" x="37.19" y="0">w</tspan><tspan x="57.43" y="0">, </tspan><tspan class="r" x="69.62" y="0">r</tspan><tspan class="l" x="79.05" y="0">e</tspan><tspan class="o" x="92.83" y="0">a</tspan><tspan class="m" x="106.72" y="0">c</tspan><tspan class="p" x="119.84" y="0">h ou</tspan><tspan class="j" x="171.63" y="0">t</tspan><tspan class="p" x="181.59" y="0">, a</tspan><tspan class="q" x="207.57" y="0">n</tspan><tspan x="223.11" y="0">d </tspan><tspan class="d" x="244.92" y="0">c</tspan><tspan x="257.98" y="0">ollabo</tspan><tspan class="e" x="329.96" y="0">r</tspan><tspan x="338.73" y="0">a</tspan><tspan class="n" x="352.53" y="0">t</tspan><tspan class="p" x="361.87" y="0">e</tspan></text>
+</svg>

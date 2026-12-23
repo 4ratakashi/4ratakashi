@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
+  <defs>
+    <style>
+      .cls-1 {
+        font-family: PerpetuaTitlingMT-Bold, 'Perpetua Titling MT';
+        font-size: 77.61px;
+        font-weight: 700;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill: #231f20;
+      }
+
+      .cls-4 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 5px;
+      }
+
+      .cls-3 {
+        font-family: NotoSerifSC-Black-GBpc-EUC-H, 'Noto Serif SC';
+        font-size: 60.33px;
+        font-weight: 800;
+      }
+
+      .cls-5 {
+        letter-spacing: -.05em;
+      }
+    </style>
+  </defs>
+  <text class="cls-1" transform="translate(27.71 87.91)"><tspan x="0" y="0">Kai</tspan><tspan class="cls-5" x="152.92" y="0">r</tspan><tspan x="210.52" y="0">oshiki</tspan></text>
+  <polygon class="cls-2" points="5.65 10.65 5.65 182.17 56.1 182.17 12.07 165.66 11.61 16.15 270.72 16.61 296.4 10.65 5.65 10.65"/>
+  <polygon class="cls-2" points="19.37 97 566.93 97 563.26 103.45 19.37 103.45 19.37 97"/>
+  <text class="cls-3" transform="translate(28.73 162.76)"><tspan x="0" y="0">凯罗式</tspan></text>
+  <polygon class="cls-2" points="269.31 101.38 263.6 65.76 227.99 60.06 263.6 54.35 269.31 18.73 275.01 54.35 310.63 60.06 275.01 65.76 269.31 101.38"/>
+  <polygon class="cls-4" points="269.31 101.38 263.6 65.76 227.99 60.06 263.6 54.35 269.31 18.73 275.01 54.35 310.63 60.06 275.01 65.76 269.31 101.38"/>
+  <path class="cls-2" d="M855.07,19.48v11.63l9.26-7.1,7.49,9.18.06.5-9,7.22,11.26,2.54-2.59,11.96-11.45-2.6,5.03,10.76-10.88,5.19-5.35-10.56-4.95,10.59-11.09-5.22,4.85-10.57-11.45,2.43-2.61-11.87,11.29-2.79-8.99-7.29,7.53-9.45,9.44,7.1c-.23-3.28-.28-6.68-.18-9.99.02-.5-.04-1.32.27-1.64h12.06Z"/>
+</svg>
