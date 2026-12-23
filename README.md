@@ -51,5 +51,64 @@
   <a href="https://facebook.com/USERNAME"><img src="https://img.shields.io/badge/Facebook-10303A?style=for-the-badge&logo=facebook&logoColor=39C5BB" alt="Facebook"></a>
   <a href="https://pinterest.com/USERNAME"><img src="https://img.shields.io/badge/Pinterest-10303A?style=for-the-badge&logo=pinterest&logoColor=39C5BB" alt="Pinterest"></a>
   <a href="mailto:azleonidn@gmail.com"><img src="https://img.shields.io/badge/Gmail-10303A?style=for-the-badge&logo=gmail&logoColor=39C5BB" alt="Gmail"></a>
-  <a href="https://leetcode.com/Kairoshi"><img src="https://img.shields.io/badge/LeetCode-10303A?style=for-the-badge&logo=leetcode&logoColor=39C5BB" alt="LeetCode"></a>
+</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-build-dark.svg">
+    <img src="assets/section-build-light.svg" alt="What I Build" width="100%">
+  </picture>
+</p>
+
+<p>
+  <img src="assets/design-build-1.svg" alt="design-1" width="100%">
+</p>
+<p>
+  <img src="assets/design-build-2.svg" alt="design-2" width="100%">
+</p>
+<p>
+  <img src="assets/design-build-3svg" alt="design-3" width="100%">
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/FOCUS-GRAPHIC_DESIGN-10303A?style=for-the-badge&logoColor=39C5BB" alt="Graphic Design">
+<img src="https://img.shields.io/badge/FOCUS-VISUAL_IDENTITY-10303A?style=for-the-badge&logoColor=39C5BB" alt="Visual Identity">
+</p>
+
+<p>
+  <sub>Selected design explorations and visual concepts.</sub>
+</p>
+
+<br>
+<hr>
+
+<p align="center">
+  <sub><b>THE BUILDER OF</b></sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/Oracle - Logo - Dark.svg">
+    <img src="assets/Oracle - Logo - Light.svg" alt="Oracle" height="32">
+  </picture>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/Aether - Logo - Dark.svg">
+    <img src="assets/Aether - Logo - Light.svg" alt="Aether" height="32">
+  </picture>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/Atlas - Logo - Dark.svg">
+    <img src="assets/Atlas - Logo - Light.svg" alt="Atlas" height="32">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-10303A?style=flat-square&logoColor=39C5BB" alt="In Development">
+  &nbsp;
+  <img src="https://img.shields.io/badge/COLLAB-OPEN-10303A?style=flat-square&logoColor=39C5BB" alt="Open for Collaboration">
+</p>
+
+<p align="center">
+  <sub>Upcoming web platforms currently under active development.</sub>
 </p>
