@@ -174,6 +174,7 @@ Currently building <b>@4ratakashi</b>.
 
 <br />
 
+
 <!-- PROJECT 01 & 02 -->
 
 <div align="center">
@@ -182,22 +183,22 @@ Currently building <b>@4ratakashi</b>.
   <sub>Core digital ecosystem and intelligent assistant architecture.</sub>
 </div>
 
-<br />
+<br /><br />
 
-<a href="YOUR_MONOLITH_REPOSITORY_URL">
+<a href="https://github.com/4ratakashi/teraspace">
   <img
-    src="https://github-readme-stats.vercel.app/api/pin/?username=YOUR_USERNAME&repo=monolith-web&theme=transparent&hide_border=true&bg_color=0D1117&title_color=FFFFFF&text_color=B8C1CC&icon_color=FFFFFF&border_color=30363D"
-    alt="monolith-web repository"
-    width="49%"
+    src="https://github-readme-stats.vercel.app/api/pin/?username=4ratakashi&amp;repo=teraspace&amp;theme=transparent&amp;hide_border=false&amp;bg_color=0D1117&amp;title_color=FFFFFF&amp;text_color=B8C1CC&amp;icon_color=FFFFFF&amp;border_color=30363D&amp;border_radius=12"
+    alt="TeraSpace Repository"
+    width="48%"
     align="left"
   />
 </a>
 
-<a href="https://github.com/kairoshihq/MIREI">
+<a href="https://github.com/4ratakashi/MIREI">
   <img
-    src="https://github-readme-stats.vercel.app/api/pin/?username=kairoshihq&repo=MIREI&theme=transparent&hide_border=true&bg_color=0D1117&title_color=FFFFFF&text_color=B8C1CC&icon_color=FFFFFF&border_color=30363D"
-    alt="Project MIREI repository"
-    width="49%"
+    src="https://github-readme-stats.vercel.app/api/pin/?username=4ratakashi&amp;repo=MIREI&amp;theme=transparent&amp;hide_border=false&amp;bg_color=0D1117&amp;title_color=FFFFFF&amp;text_color=B8C1CC&amp;icon_color=FFFFFF&amp;border_color=30363D&amp;border_radius=12"
+    alt="Project MIREI Repository"
+    width="48%"
     align="right"
   />
 </a>
@@ -214,22 +215,22 @@ Currently building <b>@4ratakashi</b>.
   <sub>Independent explorations in operating systems and desktop environments.</sub>
 </div>
 
-<br />
+<br /><br />
 
-<a href="YOUR_SIMANTIK_REPOSITORY_URL">
+<a href="https://github.com/4ratakashi/monolith-web">
   <img
-    src="https://github-readme-stats.vercel.app/api/pin/?username=YOUR_USERNAME&repo=YOUR_SIMANTIK_REPO&theme=transparent&hide_border=true&bg_color=0D1117&title_color=FFFFFF&text_color=B8C1CC&icon_color=FFFFFF&border_color=30363D"
-    alt="Simantik OS repository"
-    width="49%"
+    src="https://github-readme-stats.vercel.app/api/pin/?username=4ratakashi&amp;repo=monolith-web&amp;theme=transparent&amp;hide_border=false&amp;bg_color=0D1117&amp;title_color=FFFFFF&amp;text_color=B8C1CC&amp;icon_color=FFFFFF&amp;border_color=30363D&amp;border_radius=12"
+    alt="Monolith Web Repository"
+    width="48%"
     align="left"
   />
 </a>
 
-<a href="YOUR_TULIPHOUS_REPOSITORY_URL">
+<a href="https://github.com/4ratakashi/astral">
   <img
-    src="https://github-readme-stats.vercel.app/api/pin/?username=YOUR_USERNAME&repo=YOUR_TULIPHOUS_REPO&theme=transparent&hide_border=true&bg_color=0D1117&title_color=FFFFFF&text_color=B8C1CC&icon_color=FFFFFF&border_color=30363D"
-    alt="tuliphous repository"
-    width="49%"
+    src="https://github-readme-stats.vercel.app/api/pin/?username=4ratakashi&amp;repo=astral&amp;theme=transparent&amp;hide_border=false&amp;bg_color=0D1117&amp;title_color=FFFFFF&amp;text_color=B8C1CC&amp;icon_color=FFFFFF&amp;border_color=30363D&amp;border_radius=12"
+    alt="Astral Repository"
+    width="48%"
     align="right"
   />
 </a>
@@ -245,6 +246,7 @@ Currently building <b>@4ratakashi</b>.
 </div>
 
 <br />
+
 
 
 <br /><div align="center">
