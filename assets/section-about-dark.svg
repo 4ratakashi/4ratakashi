@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="uuid-76805bd4-e1c0-4736-a214-f06a5eb6f5e5" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
+  <defs>
+    <style>
+      .uuid-289cdf21-0707-459d-b120-7c864b43ff3e {
+        font-family: Montserrat-Bold, Montserrat;
+        font-size: 16.46px;
+      }
+
+      .uuid-289cdf21-0707-459d-b120-7c864b43ff3e, .uuid-43b440e8-db7d-43e0-b93d-0828495bd8c4, .uuid-20cc525b-72bd-4d0d-b75c-54f05f68ee6f, .uuid-db1b051b-ca69-4ab1-9cde-f5b2f8b51c3d {
+        fill: #fff;
+      }
+
+      .uuid-289cdf21-0707-459d-b120-7c864b43ff3e, .uuid-db1b051b-ca69-4ab1-9cde-f5b2f8b51c3d {
+        font-weight: 700;
+      }
+
+      .uuid-43b440e8-db7d-43e0-b93d-0828495bd8c4 {
+        font-family: NotoSerifSC-Black-GBpc-EUC-H, 'Noto Serif SC';
+        font-size: 38.66px;
+        font-weight: 800;
+      }
+
+      .uuid-db1b051b-ca69-4ab1-9cde-f5b2f8b51c3d {
+        font-family: PerpetuaTitlingMT-Bold, 'Perpetua Titling MT';
+        font-size: 49.44px;
+      }
+
+      .uuid-fafea0cd-2784-4d58-b120-7811f5b18b12 {
+        letter-spacing: -.01em;
+      }
+
+      .uuid-a4d94da6-9b52-4f58-a8a0-dac0e9e822df {
+        letter-spacing: 0em;
+      }
+
+      .uuid-982a88a0-9546-4004-8294-ca23d305eb33 {
+        letter-spacing: -.01em;
+      }
+
+      .uuid-385ee52e-d6b8-4b4e-8043-6b6ce4fec7f9 {
+        letter-spacing: 0em;
+      }
+    </style>
+  </defs>
+  <text class="uuid-43b440e8-db7d-43e0-b93d-0828495bd8c4" transform="translate(411.34 143.28)"><tspan x="0" y="0">序言</tspan></text>
+  <text class="uuid-db1b051b-ca69-4ab1-9cde-f5b2f8b51c3d" transform="translate(354.5 101.36)"><tspan x="0" y="0">about</tspan></text>
+  <polyline class="uuid-20cc525b-72bd-4d0d-b75c-54f05f68ee6f" points="348.4 78.83 348.4 87.08 12.1 87.08 5.18 78.83"/>
+  <polyline class="uuid-20cc525b-72bd-4d0d-b75c-54f05f68ee6f" points="554.08 78.83 554.08 87.08 887.95 87.08 894.82 78.83"/>
+  <text class="uuid-289cdf21-0707-459d-b120-7c864b43ff3e" transform="translate(5.18 183.34)"><tspan class="uuid-385ee52e-d6b8-4b4e-8043-6b6ce4fec7f9" x="0" y="0">P</tspan><tspan class="uuid-a4d94da6-9b52-4f58-a8a0-dac0e9e822df" x="11.89" y="0">ROFILE</tspan></text>
+  <text class="uuid-289cdf21-0707-459d-b120-7c864b43ff3e" transform="translate(830.85 183.73)"><tspan x="0" y="0">ETHOS</tspan></text>
+  <text class="uuid-289cdf21-0707-459d-b120-7c864b43ff3e" transform="translate(406.66 183.34)"><tspan class="uuid-385ee52e-d6b8-4b4e-8043-6b6ce4fec7f9" x="0" y="0">P</tspan><tspan class="uuid-a4d94da6-9b52-4f58-a8a0-dac0e9e822df" x="11.89" y="0">R</tspan><tspan class="uuid-982a88a0-9546-4004-8294-ca23d305eb33" x="23.98" y="0">A</tspan><tspan class="uuid-fafea0cd-2784-4d58-b120-7811f5b18b12" x="36.43" y="0">C</tspan><tspan x="48.13" y="0">TICE</tspan></text>
+</svg>
