@@ -18,21 +18,14 @@ Currently building <b>@4ratakashi</b>.
 </p>
 <br />
 <img src="./assets/anime.gif" alt="Animated banner" width="100%">
-</div>
-
-<br />
-<br />
-
-<div align="center">
+</div><br />
+<br /><div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/section-about-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/section-about-light.svg">
-  <img src="./assets/about-light.svg" alt="ABOUT · 自述" width="100%">
+  <img src="./assets/section-about-light.svg" alt="ABOUT · 自述" width="100%">
 </picture>
 </div>
-
-<br />
-
 <div align="center">
 <table width="80%">
 <tr>
@@ -50,146 +43,217 @@ Currently building <b>@4ratakashi</b>.
 <td valign="top"><sub><code>ENVIRONMENT</code></sub><br /><sub>Arch Linux (Hyprland) · Windows</sub></td>
 </tr>
 </table>
-</div>
-
-<br />
-<br />
-
-<div align="center">
+</div><br />
+<br /><div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/section-skills-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/section-skills-light.svg">
   <img src="./assets/section-skills-light.svg" alt="SKILLS · 技能" width="100%">
 </picture>
 </div>
-
-<br />
-
 <table width="100%">
 <tr>
 <td width="50%" valign="top">
-<sub><b>01 / ENGINEERING &amp; WEB</b></sub><br />
-<br />
-<code>TypeScript</code> <code>JavaScript</code> <code>Go</code> <code>PHP</code> <code>Next.js</code> <code>React</code> <code>Inertia.js</code> <code>Tailwind CSS</code> <code>Laravel</code> <code>NestJS</code> <code>Prisma</code>
+<sub><b>01 / ENGINEERING &amp; WEB</b></sub><br /><br />
+<img src="https://skillicons.dev/icons?i=ts,js,go,php,nextjs,react,tailwind,laravel,nestjs,prisma" alt="TypeScript, JavaScript, Go, PHP, Next.js, React, Tailwind CSS, Laravel, NestJS and Prisma" /><br />
+<sub>TypeScript · JavaScript · Go · PHP · Next.js · React · Inertia.js · Tailwind CSS · Laravel · NestJS · Prisma</sub>
 </td>
 <td width="50%" valign="top">
-<sub><b>02 / DATA, INFRA &amp; AI</b></sub><br />
-<br />
-<code>PostgreSQL</code> <code>MySQL</code> <code>Redis</code> <code>Docker</code> <code>Ollama (Local LLMs)</code> <code>Gemini / Groq / OpenRouter APIs</code> <code>REST &amp; Webhooks</code>
+<sub><b>02 / DATA, INFRA &amp; AI</b></sub><br /><br />
+<img src="https://skillicons.dev/icons?i=postgres,mysql,redis,docker,ollama" alt="PostgreSQL, MySQL, Redis, Docker and Ollama" /><br />
+<sub>PostgreSQL · MySQL · Redis · Docker · Ollama (Local LLMs) · Gemini · Groq · OpenRouter APIs · REST &amp; Webhooks</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<sub><b>03 / SYSTEMS &amp; WORKFLOW</b></sub><br />
-<br />
-<code>Arch Linux</code> <code>Hyprland (Wayland)</code> <code>Git</code> <code>Vercel</code> <code>Multi-Agent CLI Workflows</code>
+<sub><b>03 / SYSTEMS &amp; WORKFLOW</b></sub><br /><br />
+<img src="https://skillicons.dev/icons?i=linux,git,github,vercel,bash" alt="Linux, Git, GitHub, Vercel and Bash" /><br />
+<sub>Arch Linux · Hyprland (Wayland) · Git · Vercel · Multi-Agent CLI Workflows</sub>
 </td>
 <td width="50%" valign="top">
-<sub><b>04 / VISUAL &amp; 3D</b></sub><br />
-<br />
-<code>Blender</code> <code>Clip Studio Paint</code> <code>Adobe Photoshop</code> <code>Adobe Illustrator</code> <code>Inkscape</code> <code>UI/UX &amp; Typography Systems</code>
+<sub><b>04 / DESIGN, VISUAL &amp; 3D</b></sub><br /><br />
+<img src="https://skillicons.dev/icons?i=figma,ps,ai,blender" alt="Figma, Adobe Photoshop, Adobe Illustrator and Blender" /><br />
+<sub>Figma · Adobe Photoshop · Adobe Illustrator · Blender · Clip Studio Paint · Inkscape · UI/UX · Typography Systems</sub>
 </td>
 </tr>
 </table>
+<div align="center">
 
+<div align="center">
+  <sub><b>CONTRIBUTION / GITHUB ACTIVITY</b></sub><br />
+  <sub>A snapshot of my open-source activity, repositories and contribution history.</sub>
+  <br /><br />
+
+<!-- SIDE-BY-SIDE GITHUB STATS -->
+<div align="center">
+  <img
+    src="https://github-readme-stats.vercel.app/api?username=4ratakashi&amp;show_icons=true&amp;hide_border=true&amp;theme=transparent&amp;title_color=FFFFFF&amp;icon_color=FFFFFF&amp;text_color=FFFFFF&amp;bg_color=00000000"
+    alt="GitHub Statistics"
+    width="49%"
+    align="left"
+  />
+  <img
+    src="https://github-readme-stats.vercel.app/api/top-langs/?username=4ratakashi&amp;layout=compact&amp;hide_border=true&amp;theme=transparent&amp;title_color=FFFFFF&amp;text_color=FFFFFF&amp;bg_color=00000000"
+    alt="Most Used Languages"
+    width="35%"
+    align="right"
+  />
+</div>
+
+<br clear="both" />
 <br />
+
+<!-- CONTRIBUTION STREAK -->
+<div align="center">
+  <img
+    src="https://streak-stats.demolab.com?user=4ratakashi&amp;hide_border=true&amp;background=00000000&amp;ring=FFFFFF&amp;fire=FFFFFF&amp;currStreakLabel=FFFFFF&amp;sideLabels=FFFFFF&amp;dates=FFFFFF&amp;currStreakNum=FFFFFF&amp;sideNums=FFFFFF"
+    alt="GitHub Contribution Streak"
+    width="75%"
+  />
+
+  <br /><br />
+
+<!-- GITHUB CONTRIBUTION HEATMAP -->
+<img
+  src="https://gh-heat.anishroy.com/api/4ratakashi/svg?darkMode=true&amp;transparent=true&amp;colors=161b22,3a3a3a,707070,b8b8b8,ffffff"
+  alt="4ratakashi GitHub Contribution Calendar"
+  width="100%"
+/>
+
+
+</div>
+<br />
+
+
 <br />
 
 <div align="center">
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-projects-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/section-projects-light.svg">
+    <img src="./assets/section-projects-light.svg" alt="WORKS · 作品" width="100%">
+  </picture>
+
+  <br /><br />
+
+  <sub><b>THE BUILDER OF</b></sub>
+
+  <br />
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/Oracle%20-%20Logo%20-%20Light.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/Oracle%20-%20Logo%20-%20Dark.svg">
+    <img src="./assets/Oracle%20-%20Logo%20-%20Dark.svg" alt="Oracle" height="32">
+  </picture>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/Aether%20-%20Logo%20-%20Light.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/Aether%20-%20Logo%20-%20Dark.svg">
+    <img src="./assets/Aether%20-%20Logo%20-%20Dark.svg" alt="Aether" height="32">
+  </picture>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/Atlas%20-%20Logo%20-%20Light.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/Atlas%20-%20Logo%20-%20Dark.svg">
+    <img src="./assets/Atlas%20-%20Logo%20-%20Dark.svg" alt="Atlas" height="32">
+  </picture>
+
+  <br /><br />
+
+  <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-10303A?style=flat-square&labelColor=0D1117" alt="In Development">
+  <img src="https://img.shields.io/badge/COLLAB-OPEN-10303A?style=flat-square&labelColor=0D1117" alt="Open for Collaboration">
+
+  <br />
+
+  <sub>Upcoming web platforms currently under active development.</sub>
+
+</div>
+
+<br />
+
+<!-- PROJECT 01 & 02 -->
+
+<div align="center">
+  <sub><b>01 — ACTIVE DEVELOPMENT</b></sub>
+  <br />
+  <sub>Core digital ecosystem and intelligent assistant architecture.</sub>
+</div>
+
+<br />
+
+<a href="YOUR_MONOLITH_REPOSITORY_URL">
+  <img
+    src="https://github-readme-stats.vercel.app/api/pin/?username=YOUR_USERNAME&repo=monolith-web&theme=transparent&hide_border=true&bg_color=0D1117&title_color=FFFFFF&text_color=B8C1CC&icon_color=FFFFFF&border_color=30363D"
+    alt="monolith-web repository"
+    width="49%"
+    align="left"
+  />
+</a>
+
+<a href="https://github.com/kairoshihq/MIREI">
+  <img
+    src="https://github-readme-stats.vercel.app/api/pin/?username=kairoshihq&repo=MIREI&theme=transparent&hide_border=true&bg_color=0D1117&title_color=FFFFFF&text_color=B8C1CC&icon_color=FFFFFF&border_color=30363D"
+    alt="Project MIREI repository"
+    width="49%"
+    align="right"
+  />
+</a>
+
+<br clear="both" />
+
+<br /><br /><br /><br />
+
+<!-- PROJECT 03 & 04 -->
+
+<div align="center">
+  <sub><b>02 — EXPERIMENTAL LABS</b></sub>
+  <br />
+  <sub>Independent explorations in operating systems and desktop environments.</sub>
+</div>
+
+<br />
+
+<a href="YOUR_SIMANTIK_REPOSITORY_URL">
+  <img
+    src="https://github-readme-stats.vercel.app/api/pin/?username=YOUR_USERNAME&repo=YOUR_SIMANTIK_REPO&theme=transparent&hide_border=true&bg_color=0D1117&title_color=FFFFFF&text_color=B8C1CC&icon_color=FFFFFF&border_color=30363D"
+    alt="Simantik OS repository"
+    width="49%"
+    align="left"
+  />
+</a>
+
+<a href="YOUR_TULIPHOUS_REPOSITORY_URL">
+  <img
+    src="https://github-readme-stats.vercel.app/api/pin/?username=YOUR_USERNAME&repo=YOUR_TULIPHOUS_REPO&theme=transparent&hide_border=true&bg_color=0D1117&title_color=FFFFFF&text_color=B8C1CC&icon_color=FFFFFF&border_color=30363D"
+    alt="tuliphous repository"
+    width="49%"
+    align="right"
+  />
+</a>
+
+<br clear="both" />
+
+<br /><br /><br />
+
+<div align="center">
+  <sub>INDEPENDENTLY BUILT · CONTINUOUSLY EVOLVING</sub>
+  <br /><br />
+  <sub>More systems, experiments and digital products are currently in progress.</sub>
+</div>
+
+<br />
+
+
+<br /><div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/section-build-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/section-build-light.svg">
-  <img src="./assets/section-build-light.svg" alt="WORKS · 作品" width="100%">
+  <img src="./assets/section-build-light.svg" alt="EXHIBITS · 展品" width="100%">
 </picture>
 </div>
-
-<br />
-
-<div align="center">
-<sub><b>THE BUILDER OF</b></sub>
-<br />
-<br />
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/Oracle%20-%20Logo%20-%20Dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/Oracle%20-%20Logo%20-%20Light.svg">
-  <img src="./assets/Oracle%20-%20Logo%20-%20Light.svg" alt="Oracle" height="32">
-</picture>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/Aether%20-%20Logo%20-%20Dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/Aether%20-%20Logo%20-%20Light.svg">
-  <img src="./assets/Aether%20-%20Logo%20-%20Light.svg" alt="Aether" height="32">
-</picture>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/Atlas%20-%20Logo%20-%20Dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/Atlas%20-%20Logo%20-%20Light.svg">
-  <img src="./assets/Atlas%20-%20Logo%20-%20Light.svg" alt="Atlas" height="32">
-</picture>
-<br />
-<br />
-<img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-10303A?style=flat-square&labelColor=0D1117" alt="In Development">
-<img src="https://img.shields.io/badge/COLLAB-OPEN-10303A?style=flat-square&labelColor=0D1117" alt="Open for Collaboration">
-<br />
-<sub>Upcoming web platforms currently under active development.</sub>
-</div>
-
-<br />
-
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
-<sub><code>01</code> &nbsp; <code>ACTIVE</code></sub><br />
-<b>monolith-web</b><br />
-<br />
-Monorepo uniting an interactive portfolio (Aether) with ASCII/SVG shaders, a multilingual engineering blog (Oracle) and a custom admin dashboard (Atlas).<br />
-<br />
-<sub><code>Next.js · ogl · Prisma · PostgreSQL · Redis</code></sub>
-</td>
-<td width="50%" valign="top">
-<sub><code>02</code> &nbsp; <code>ACTIVE</code></sub><br />
-<b>Project MIREI</b><br />
-<br />
-AI assistant character system engineered across phased milestones with a Live2D frontend.<br />
-<br />
-<sub><code>React · Vite · Live2D</code></sub><br />
-<br />
-<a href="https://github.com/kairoshihq/MIREI">View repository</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<sub><code>03</code> &nbsp; <code>LAB</code></sub><br />
-<b>Simantik OS</b><br />
-<br />
-Command-line operating system interface that uses local models for structured JSON system execution.<br />
-<br />
-<sub><code>Go · Ollama</code></sub>
-</td>
-<td width="50%" valign="top">
-<sub><code>04</code> &nbsp; <code>LAB</code></sub><br />
-<b>tuliphous</b><br />
-<br />
-Arch Linux Wayland desktop combining calm floral palettes and minimalist sci-fi UI, with SDDM themes and boot animations.<br />
-<br />
-<sub><code>Arch Linux · Wayland · SDDM</code></sub>
-</td>
-</tr>
-</table>
-
-<br />
-<br />
-
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/exhibits-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/exhibits-light.svg">
-  <img src="./assets/exhibits-light.svg" alt="EXHIBITS · 展品" width="100%">
-</picture>
-</div>
-
-<br />
-
 <table width="100%">
 <tr>
 <td width="33%" valign="top">
@@ -217,37 +281,38 @@ Arch Linux Wayland desktop combining calm floral palettes and minimalist sci-fi 
 <sub><code>Adobe Illustrator</code></sub>
 </td>
 </tr>
-</table>
-
-<div align="center">
+</table><div align="center">
 <sub>Explore full visual archive on <a href="https://behance.net/USERNAME">Behance</a> / <a href="https://pinterest.com/USERNAME">Pinterest</a> / <a href="https://instagram.com/USERNAME">Instagram</a> →</sub>
-</div>
-
-<br />
-<br />
-
-<div align="center">
+</div><br />
+<br /><div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/connect-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg">
-  <img src="./assets/connect-light.svg" alt="CONNECT · 联络" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-contacts-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/section-contacts-light.svg">
+  <img src="./assets/section-contacts-light.svg" alt="CONNECT · 联络" width="100%">
 </picture>
 </div>
-
+<table width="100%">
+<tr>
+<td width="58%" valign="top">
+<h3>Have a system to build, an idea to explore, or a visual direction to shape?</h3>
+<p>I’m open to thoughtful collaborations, creative experiments, and conversations around engineering, design, and independent digital products.</p>
+<p><b>For project inquiries and direct conversations:</b><br />
+<a href="mailto:azleonidn@gmail.com">azleonidn@gmail.com</a></p>
+</td>
+<td width="42%" valign="top">
+<sub><b>ELSEWHERE / SOCIAL CHANNELS</b></sub><br /><br />
+<a href="https://github.com/4ratakashi"><img src="https://cdn.simpleicons.org/github/FFFFFF" width="24" alt="GitHub" /></a> &nbsp; <a href="https://github.com/4ratakashi"><b>GitHub</b></a><br /><sub>Code, repositories &amp; experiments</sub><br /><br />
+<a href="https://instagram.com/USERNAME"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" width="24" alt="Instagram" /></a> &nbsp; <a href="https://instagram.com/USERNAME"><b>Instagram</b></a><br /><sub>Visual notes &amp; daily fragments</sub><br /><br />
+<a href="https://behance.net/USERNAME"><img src="https://cdn.simpleicons.org/behance/FFFFFF" width="24" alt="Behance" /></a> &nbsp; <a href="https://behance.net/USERNAME"><b>Behance</b></a><br /><sub>Selected design &amp; visual work</sub><br /><br />
+<a href="https://pinterest.com/USERNAME"><img src="https://cdn.simpleicons.org/pinterest/FFFFFF" width="24" alt="Pinterest" /></a> &nbsp; <a href="https://pinterest.com/USERNAME"><b>Pinterest</b></a><br /><sub>References, moodboards &amp; inspiration</sub><br /><br />
+<a href="https://facebook.com/USERNAME"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" width="24" alt="Facebook" /></a> &nbsp; <a href="https://facebook.com/USERNAME"><b>Facebook</b></a><br /><sub>Community &amp; personal updates</sub>
+</td>
+</tr>
+</table><div align="center">
 <br />
-
-<div align="center">
-<a href="https://github.com/4ratakashi"><img src="https://img.shields.io/badge/GitHub-10303A?style=flat-square&logo=github&logoColor=39C5BB" alt="GitHub"></a>
-<a href="https://instagram.com/USERNAME"><img src="https://img.shields.io/badge/Instagram-10303A?style=flat-square&logo=instagram&logoColor=39C5BB" alt="Instagram"></a>
-<a href="https://behance.net/USERNAME"><img src="https://img.shields.io/badge/Behance-10303A?style=flat-square&logo=behance&logoColor=39C5BB" alt="Behance"></a>
-<a href="https://pinterest.com/USERNAME"><img src="https://img.shields.io/badge/Pinterest-10303A?style=flat-square&logo=pinterest&logoColor=39C5BB" alt="Pinterest"></a>
-<a href="https://facebook.com/USERNAME"><img src="https://img.shields.io/badge/Facebook-10303A?style=flat-square&logo=facebook&logoColor=39C5BB" alt="Facebook"></a>
-<a href="mailto:azleonidn@gmail.com"><img src="https://img.shields.io/badge/Email-10303A?style=flat-square&logo=gmail&logoColor=39C5BB" alt="Email"></a>
-</div>
-
-<br />
-<hr>
-
-<div align="center">
+<img src="https://img.shields.io/badge/STATUS-OPEN_TO_COLLABORATION-10303A?style=flat-square&amp;labelColor=0D1117" alt="Open to collaboration" />
+<img src="https://img.shields.io/badge/RESPONSE-EMAIL_PREFERRED-10303A?style=flat-square&amp;labelColor=0D1117" alt="Email preferred" />
+</div><br />
+<hr><div align="center">
 <sub><code>ARATAKASHI IYAMIZU · 静流 — © 2026</code></sub>
 </div>
