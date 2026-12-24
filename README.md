@@ -189,7 +189,7 @@ Currently building <b>@4ratakashi</b>.
   <img
     src="https://github-readme-stats.vercel.app/api/pin/?username=4ratakashi&amp;repo=teraspace&amp;theme=transparent&amp;hide_border=false&amp;bg_color=0D1117&amp;title_color=FFFFFF&amp;text_color=B8C1CC&amp;icon_color=FFFFFF&amp;border_color=30363D&amp;border_radius=12"
     alt="TeraSpace Repository"
-    width="48%"
+    width="45%"
     align="left"
   />
 </a>
@@ -198,7 +198,7 @@ Currently building <b>@4ratakashi</b>.
   <img
     src="https://github-readme-stats.vercel.app/api/pin/?username=4ratakashi&amp;repo=MIREI&amp;theme=transparent&amp;hide_border=false&amp;bg_color=0D1117&amp;title_color=FFFFFF&amp;text_color=B8C1CC&amp;icon_color=FFFFFF&amp;border_color=30363D&amp;border_radius=12"
     alt="Project MIREI Repository"
-    width="48%"
+    width="45%"
     align="right"
   />
 </a>
@@ -221,7 +221,7 @@ Currently building <b>@4ratakashi</b>.
   <img
     src="https://github-readme-stats.vercel.app/api/pin/?username=4ratakashi&amp;repo=monolith-web&amp;theme=transparent&amp;hide_border=false&amp;bg_color=0D1117&amp;title_color=FFFFFF&amp;text_color=B8C1CC&amp;icon_color=FFFFFF&amp;border_color=30363D&amp;border_radius=12"
     alt="Monolith Web Repository"
-    width="48%"
+    width="45%"
     align="left"
   />
 </a>
@@ -230,7 +230,7 @@ Currently building <b>@4ratakashi</b>.
   <img
     src="https://github-readme-stats.vercel.app/api/pin/?username=4ratakashi&amp;repo=astral&amp;theme=transparent&amp;hide_border=false&amp;bg_color=0D1117&amp;title_color=FFFFFF&amp;text_color=B8C1CC&amp;icon_color=FFFFFF&amp;border_color=30363D&amp;border_radius=12"
     alt="Astral Repository"
-    width="48%"
+    width="45%"
     align="right"
   />
 </a>
