@@ -304,10 +304,10 @@ Currently building <b>@4ratakashi</b>.
 <td width="42%" valign="top">
 <sub><b>ELSEWHERE / SOCIAL CHANNELS</b></sub><br /><br />
 <a href="https://github.com/4ratakashi"><img src="https://cdn.simpleicons.org/github/FFFFFF" width="24" alt="GitHub" /></a> &nbsp; <a href="https://github.com/4ratakashi"><b>GitHub</b></a><br /><sub>Code, repositories &amp; experiments</sub><br /><br />
-<a href="https://instagram.com/USERNAME"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" width="24" alt="Instagram" /></a> &nbsp; <a href="https://instagram.com/USERNAME"><b>Instagram</b></a><br /><sub>Visual notes &amp; daily fragments</sub><br /><br />
-<a href="https://behance.net/USERNAME"><img src="https://cdn.simpleicons.org/behance/FFFFFF" width="24" alt="Behance" /></a> &nbsp; <a href="https://behance.net/USERNAME"><b>Behance</b></a><br /><sub>Selected design &amp; visual work</sub><br /><br />
-<a href="https://pinterest.com/USERNAME"><img src="https://cdn.simpleicons.org/pinterest/FFFFFF" width="24" alt="Pinterest" /></a> &nbsp; <a href="https://pinterest.com/USERNAME"><b>Pinterest</b></a><br /><sub>References, moodboards &amp; inspiration</sub><br /><br />
-<a href="https://facebook.com/USERNAME"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" width="24" alt="Facebook" /></a> &nbsp; <a href="https://facebook.com/USERNAME"><b>Facebook</b></a><br /><sub>Community &amp; personal updates</sub>
+<a href="https://instagram.com/4ratakashi"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" width="24" alt="Instagram" /></a> &nbsp; <a href="https://instagram.com/4ratakashi"><b>Instagram</b></a><br /><sub>Visual notes &amp; daily fragments</sub><br /><br />
+<a href="https://behance.net/Kairoshi"><img src="https://cdn.simpleicons.org/behance/FFFFFF" width="24" alt="Behance" /></a> &nbsp; <a href="https://behance.net/kairoshi"><b>Behance</b></a><br /><sub>Selected design &amp; visual work</sub><br /><br />
+<a href="https://pinterest.com/4ratakashi"><img src="https://cdn.simpleicons.org/pinterest/FFFFFF" width="24" alt="Pinterest" /></a> &nbsp; <a href="https://pinterest.com/4ratakashi"><b>Pinterest</b></a><br /><sub>References, moodboards &amp; inspiration</sub><br /><br />
+<a href="https://facebook.com/4ratakashi"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" width="24" alt="Facebook" /></a> &nbsp; <a href="https://facebook.com/4ratakashi"><b>Facebook</b></a><br /><sub>Community &amp; personal updates</sub>
 </td>
 </tr>
 </table><div align="center">
