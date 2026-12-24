@@ -11,6 +11,13 @@
 
 <p>
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-about-dark.svg">
+    <img src="assets/section-about-light.svg" alt="About" width="100%">
+  </picture>
+</p>
+
+<p>
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/section-skills-dark.svg">
     <img src="assets/section-skills-light.svg" alt="Skills" width="100%">
   </picture>
