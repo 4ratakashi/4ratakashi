@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="uuid-81094595-1416-44e0-ba32-4d229031ecd1" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
+  <defs>
+    <style>
+      .uuid-cb469e7c-6e4b-4c70-839d-13d411de7805 {
+        font-family: PerpetuaTitlingMT-Bold, 'Perpetua Titling MT';
+        font-size: 49.44px;
+      }
+
+      .uuid-cb469e7c-6e4b-4c70-839d-13d411de7805, .uuid-775aa132-d9c2-43fc-af8d-b1a1d5ff02ff, .uuid-5b077a12-dc66-495c-9f35-427344940c0f, .uuid-54919440-b5e4-44d1-9380-abc2c3adc174 {
+        fill: #231f20;
+      }
+
+      .uuid-cb469e7c-6e4b-4c70-839d-13d411de7805, .uuid-54919440-b5e4-44d1-9380-abc2c3adc174 {
+        font-weight: 700;
+      }
+
+      .uuid-4f4ad6f2-9e0c-4dc8-81ee-67670b2b444d {
+        letter-spacing: 0em;
+      }
+
+      .uuid-b4ed45d5-8640-4dd6-95b1-5e758e934a05 {
+        letter-spacing: -.05em;
+      }
+
+      .uuid-dbe04f55-017c-4956-9ff2-7e075e183da7 {
+        letter-spacing: 0em;
+      }
+
+      .uuid-5b077a12-dc66-495c-9f35-427344940c0f {
+        font-family: NotoSerifSC-Black-GBpc-EUC-H, 'Noto Serif SC';
+        font-size: 38.66px;
+        font-weight: 800;
+      }
+
+      .uuid-a462823d-5753-421d-a351-5021273998d1 {
+        letter-spacing: -.02em;
+      }
+
+      .uuid-54919440-b5e4-44d1-9380-abc2c3adc174 {
+        font-family: Montserrat-Bold, Montserrat;
+        font-size: 16.46px;
+      }
+    </style>
+  </defs>
+  <text class="uuid-5b077a12-dc66-495c-9f35-427344940c0f" transform="translate(411.34 143.28)"><tspan x="0" y="0">造物</tspan></text>
+  <text class="uuid-cb469e7c-6e4b-4c70-839d-13d411de7805" transform="translate(323.83 101.36)"><tspan x="0" y="0">p</tspan><tspan class="uuid-b4ed45d5-8640-4dd6-95b1-5e758e934a05" x="31.38" y="0">r</tspan><tspan x="68.07" y="0">ojects</tspan></text>
+  <polyline class="uuid-775aa132-d9c2-43fc-af8d-b1a1d5ff02ff" points="319.28 78.83 319.28 87.08 11.51 87.08 5.18 78.83"/>
+  <polyline class="uuid-775aa132-d9c2-43fc-af8d-b1a1d5ff02ff" points="582.52 78.83 582.52 87.08 888.52 87.08 894.82 78.83"/>
+  <text class="uuid-54919440-b5e4-44d1-9380-abc2c3adc174" transform="translate(5.18 183.34)"><tspan x="0" y="0">BUILD</tspan></text>
+  <text class="uuid-54919440-b5e4-44d1-9380-abc2c3adc174" transform="translate(776.72 183.73)"><tspan class="uuid-4f4ad6f2-9e0c-4dc8-81ee-67670b2b444d" x="0" y="0">E</tspan><tspan class="uuid-a462823d-5753-421d-a351-5021273998d1" x="10.95" y="0">X</tspan><tspan class="uuid-dbe04f55-017c-4956-9ff2-7e075e183da7" x="22.37" y="0">P</tspan><tspan x="34.26" y="0">ERIMENT</tspan></text>
+  <text class="uuid-54919440-b5e4-44d1-9380-abc2c3adc174" transform="translate(416.73 183.34)"><tspan x="0" y="0">DESIGN</tspan></text>
+</svg>

@@ -1,40 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
+<svg id="uuid-f6a3e58d-c31e-4b3b-8ca9-2e8e6aeb86ba" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
   <defs>
     <style>
-      .cls-1 {
-        font-family: PerpetuaTitlingMT-Bold, 'Perpetua Titling MT';
-        font-size: 77.61px;
-        font-weight: 700;
+      .uuid-025b4125-57ec-485e-8a9b-045dbe681cd2 {
+        font-family: Montserrat-Bold, Montserrat;
+        font-size: 16.46px;
       }
 
-      .cls-1, .cls-2, .cls-3 {
+      .uuid-025b4125-57ec-485e-8a9b-045dbe681cd2, .uuid-b4b52320-ecc6-4fdf-ad50-7a382d20bd78, .uuid-c03b3285-0f83-4261-96f6-717c18686f35, .uuid-913efdaf-53ff-45a7-8a91-09d857b89ef3, .uuid-d5c720ea-c55a-4dd3-b674-9469041669b6 {
         fill: #fff;
       }
 
-      .cls-4 {
-        fill: none;
-        stroke: #231f20;
-        stroke-miterlimit: 10;
-        stroke-width: 5px;
+      .uuid-025b4125-57ec-485e-8a9b-045dbe681cd2, .uuid-b4b52320-ecc6-4fdf-ad50-7a382d20bd78, .uuid-913efdaf-53ff-45a7-8a91-09d857b89ef3 {
+        font-weight: 700;
       }
 
-      .cls-3 {
+      .uuid-b4b52320-ecc6-4fdf-ad50-7a382d20bd78 {
+        font-size: 77.61px;
+      }
+
+      .uuid-b4b52320-ecc6-4fdf-ad50-7a382d20bd78, .uuid-913efdaf-53ff-45a7-8a91-09d857b89ef3 {
+        font-family: PerpetuaTitlingMT-Bold, 'Perpetua Titling MT';
+      }
+
+      .uuid-cacb8e4d-8251-47f7-931c-25b6f78bbfe1 {
+        letter-spacing: -.08em;
+      }
+
+      .uuid-88960011-dd95-4fda-ae76-325eb598ca8d {
+        letter-spacing: 0em;
+      }
+
+      .uuid-913efdaf-53ff-45a7-8a91-09d857b89ef3 {
+        font-size: 49.44px;
+      }
+
+      .uuid-4f12b6df-74f4-4853-be3c-203fce6f6f86 {
+        letter-spacing: -.01em;
+      }
+
+      .uuid-d7baae30-502b-4243-afb8-998db20d6ffc {
+        letter-spacing: -.01em;
+      }
+
+      .uuid-a805892a-56da-4b93-aa21-83b603bd0a41 {
+        letter-spacing: -.02em;
+      }
+
+      .uuid-8868eb3b-2854-4a7c-8f61-03ba2d669bae {
+        letter-spacing: -.03em;
+      }
+
+      .uuid-d5c720ea-c55a-4dd3-b674-9469041669b6 {
         font-family: NotoSerifSC-Black-GBpc-EUC-H, 'Noto Serif SC';
         font-size: 60.33px;
         font-weight: 800;
       }
 
-      .cls-5 {
+      .uuid-98ecdac7-f314-4001-82ce-7b828c8424c5 {
+        letter-spacing: 0em;
+      }
+
+      .uuid-fb729b95-b45a-4fb8-8eff-5a5b8ee1cc2d {
+        letter-spacing: -.01em;
+      }
+
+      .uuid-1323fa5e-83d4-4431-a187-f0013836b8d1 {
+        letter-spacing: -.01em;
+      }
+
+      .uuid-0814fde4-6447-4f63-bc0e-4dfc8dcb1189 {
+        letter-spacing: 0em;
+      }
+
+      .uuid-77a640d6-b6d7-48ba-bd2d-39ee389477e8 {
+        letter-spacing: -.13em;
+      }
+
+      .uuid-cc94cbd0-fb02-4fdf-be2c-17623d8386a8 {
         letter-spacing: -.05em;
       }
     </style>
   </defs>
-  <text class="cls-1" transform="translate(27.71 87.91)"><tspan x="0" y="0">Kai</tspan><tspan class="cls-5" x="152.92" y="0">r</tspan><tspan x="210.52" y="0">oshiki</tspan></text>
-  <polygon class="cls-2" points="5.65 10.65 5.65 182.17 56.1 182.17 12.07 165.66 11.61 16.15 270.72 16.61 296.4 10.65 5.65 10.65"/>
-  <polygon class="cls-2" points="19.37 97 566.93 97 563.26 103.45 19.37 103.45 19.37 97"/>
-  <text class="cls-3" transform="translate(28.73 162.76)"><tspan x="0" y="0">凯罗式</tspan></text>
-  <polygon class="cls-2" points="269.31 101.38 263.6 65.76 227.99 60.06 263.6 54.35 269.31 18.73 275.01 54.35 310.63 60.06 275.01 65.76 269.31 101.38"/>
-  <polygon class="cls-4" points="269.31 101.38 263.6 65.76 227.99 60.06 263.6 54.35 269.31 18.73 275.01 54.35 310.63 60.06 275.01 65.76 269.31 101.38"/>
-  <path class="cls-2" d="M855.07,19.48v11.63l9.26-7.1,7.49,9.18.06.5-9,7.22,11.26,2.54-2.59,11.96-11.45-2.6,5.03,10.76-10.88,5.19-5.35-10.56-4.95,10.59-11.09-5.22,4.85-10.57-11.45,2.43-2.61-11.87,11.29-2.79-8.99-7.29,7.53-9.45,9.44,7.1c-.23-3.28-.28-6.68-.18-9.99.02-.5-.04-1.32.27-1.64h12.06Z"/>
+  <text class="uuid-b4b52320-ecc6-4fdf-ad50-7a382d20bd78" transform="translate(170.1 66.19)"><tspan x="0" y="0">ar</tspan><tspan class="uuid-cacb8e4d-8251-47f7-931c-25b6f78bbfe1" x="122.94" y="0">a</tspan><tspan class="uuid-cc94cbd0-fb02-4fdf-be2c-17623d8386a8" x="178.57" y="0">t</tspan><tspan x="228.11" y="0">akashi</tspan></text>
+  <text class="uuid-d5c720ea-c55a-4dd3-b674-9469041669b6" transform="translate(389.67 177.13)"><tspan x="0" y="0">静流</tspan></text>
+  <text class="uuid-913efdaf-53ff-45a7-8a91-09d857b89ef3" transform="translate(331.5 116.14)"><tspan x="0" y="0">i</tspan><tspan class="uuid-77a640d6-b6d7-48ba-bd2d-39ee389477e8" x="18.06" y="0">y</tspan><tspan x="52.57" y="0">amizu</tspan></text>
+  <polyline class="uuid-c03b3285-0f83-4261-96f6-717c18686f35" points="323.12 93.61 323.12 101.87 11.28 101.87 4.86 93.61"/>
+  <polyline class="uuid-c03b3285-0f83-4261-96f6-717c18686f35" points="576.23 93.61 576.23 101.87 888.08 101.87 894.5 93.61"/>
+  <text class="uuid-025b4125-57ec-485e-8a9b-045dbe681cd2" transform="translate(4.86 182.92)"><tspan x="0" y="0">FULL</tspan><tspan class="uuid-fb729b95-b45a-4fb8-8eff-5a5b8ee1cc2d" x="43.38" y="0">-</tspan><tspan class="uuid-0814fde4-6447-4f63-bc0e-4dfc8dcb1189" x="49.5" y="0">S</tspan><tspan class="uuid-8868eb3b-2854-4a7c-8f61-03ba2d669bae" x="59.84" y="0">T</tspan><tspan class="uuid-1323fa5e-83d4-4431-a187-f0013836b8d1" x="69.44" y="0">A</tspan><tspan x="81.88" y="0">CK</tspan></text>
+  <text class="uuid-025b4125-57ec-485e-8a9b-045dbe681cd2" transform="translate(746.62 182.93)"><tspan class="uuid-a805892a-56da-4b93-aa21-83b603bd0a41" x="0" y="0">V</tspan><tspan x="12.03" y="0">IS</tspan><tspan class="uuid-d7baae30-502b-4243-afb8-998db20d6ffc" x="27.94" y="0">U</tspan><tspan class="uuid-88960011-dd95-4fda-ae76-325eb598ca8d" x="40.66" y="0">AL IDENTI</tspan><tspan class="uuid-4f12b6df-74f4-4853-be3c-203fce6f6f86" x="126.79" y="0">T</tspan><tspan class="uuid-98ecdac7-f314-4001-82ce-7b828c8424c5" x="136.75" y="0">Y</tspan></text>
 </svg>

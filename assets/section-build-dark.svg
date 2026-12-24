@@ -1,48 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="b" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
+<svg id="uuid-850e565e-a605-4444-b967-1de689382b71" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190">
   <defs>
     <style>
-      .c {
-        letter-spacing: -.04em;
+      .uuid-f5b54ff0-9a0e-4325-baa1-ac8142009f79 {
+        font-family: Montserrat-Bold, Montserrat;
+        font-size: 16.46px;
       }
 
-      .d {
-        font-family: PerpetuaTitlingMT-Bold, 'Perpetua Titling MT';
-        font-size: 77.61px;
-      }
-
-      .d, .e, .f {
+      .uuid-f5b54ff0-9a0e-4325-baa1-ac8142009f79, .uuid-905be8d8-2697-46ea-8671-349ee6d953b6, .uuid-93530c19-8b4e-49dd-b967-6c7436cf130d, .uuid-cba98310-f4b8-47ca-acef-7feb3c077bc4 {
         fill: #fff;
       }
 
-      .d, .f {
+      .uuid-f5b54ff0-9a0e-4325-baa1-ac8142009f79, .uuid-cba98310-f4b8-47ca-acef-7feb3c077bc4 {
         font-weight: 700;
       }
 
-      .f {
-        font-family: Montserrat-Bold, Montserrat;
-        font-size: 22.36px;
+      .uuid-2071160b-3876-4aa2-a243-7b01195cb698 {
+        letter-spacing: -.01em;
       }
 
-      .g {
-        letter-spacing: 0em;
+      .uuid-905be8d8-2697-46ea-8671-349ee6d953b6 {
+        font-family: NotoSerifSC-Black-GBpc-EUC-H, 'Noto Serif SC';
+        font-size: 38.66px;
+        font-weight: 800;
       }
 
-      .h {
-        letter-spacing: 0em;
-      }
-
-      .i {
+      .uuid-3d8dc0f2-21a7-43a8-8b06-77e21bd7f4a0 {
         letter-spacing: -.04em;
       }
 
-      .j {
+      .uuid-cba98310-f4b8-47ca-acef-7feb3c077bc4 {
+        font-family: PerpetuaTitlingMT-Bold, 'Perpetua Titling MT';
+        font-size: 49.44px;
+      }
+
+      .uuid-002fcb76-6f60-4b37-a47b-640f8d6bc91f {
         letter-spacing: 0em;
+      }
+
+      .uuid-85f51cce-f967-4079-b48d-2eacc0a1a3c0 {
+        letter-spacing: -.01em;
+      }
+
+      .uuid-576902ff-aec5-492a-8022-515f20401353 {
+        letter-spacing: -.03em;
       }
     </style>
   </defs>
-  <text class="d" transform="translate(72.65 115.83)"><tspan x="0" y="0">side </tspan><tspan class="i" x="205.03" y="0">w</tspan><tspan x="286.13" y="0">orks</tspan></text>
-  <polygon class="e" points="12.76 41.15 12.76 157.4 63.2 157.4 19.18 146.21 18.72 44.88 277.83 45.19 303.51 41.15 12.76 41.15"/>
-  <path class="e" d="M45.24,49.66c1.17,6.76,1.9,15.23,5.58,21.13,3.91,6.26,11.53,7.94,18.27,9.43.05.4,0,.26-.23.34-1.65.61-3.78.94-5.53,1.5-5.35,1.73-9.84,3.8-12.63,8.94-.44.82-1.27,2.42-1.47,3.27s.96,2.82,1.49,3.58c1,1.45,2.4,2.48,3.49,3.83-4.92,3.87-6.12,9.66-6.83,15.57-.92,7.62-.74,15.45-1.25,23.1-.14,0-.23-.58-.25-.74-.47-6.3-.47-12.66-1.14-18.95-.58-5.39-1.49-12.24-5.14-16.43-.37-.43-2.52-2.27-2.49-2.53,1.61-1.5,4.33-4.23,4.79-6.44.23-1.09-.96-3.21-1.53-4.2-3.96-6.82-11.52-8.35-18.66-10.02-.04-.43,0-.26.25-.32,5.68-1.29,12.92-3.26,16.65-8.03,4.44-5.68,5.43-15.75,6.31-22.78.04-.3-.06-.27.32-.24Z"/>
-  <text class="f" transform="translate(75.02 146.9)"><tspan x="0" y="0">Mo</tspan><tspan class="j" x="36" y="0">r</tspan><tspan x="45.44" y="0">e thi</tspan><tspan class="h" x="97.79" y="0">n</tspan><tspan class="g" x="113.33" y="0">gs I c</tspan><tspan class="c" x="174.07" y="0">r</tspan><tspan x="182.84" y="0">aft on t</tspan><tspan class="h" x="267.5" y="0">h</tspan><tspan x="283.04" y="0">e side.</tspan></text>
+  <text class="uuid-905be8d8-2697-46ea-8671-349ee6d953b6" transform="translate(411.34 143.28)"><tspan x="0" y="0">展品</tspan></text>
+  <text class="uuid-cba98310-f4b8-47ca-acef-7feb3c077bc4" transform="translate(328.49 101.36)"><tspan x="0" y="0">exhibits</tspan></text>
+  <polyline class="uuid-93530c19-8b4e-49dd-b967-6c7436cf130d" points="322.95 78.83 322.95 87.08 11.59 87.08 5.18 78.83"/>
+  <polyline class="uuid-93530c19-8b4e-49dd-b967-6c7436cf130d" points="580.91 78.83 580.91 87.08 888.49 87.08 894.82 78.83"/>
+  <text class="uuid-f5b54ff0-9a0e-4325-baa1-ac8142009f79" transform="translate(5.18 183.34)"><tspan x="0" y="0">G</tspan><tspan class="uuid-85f51cce-f967-4079-b48d-2eacc0a1a3c0" x="12.69" y="0">F</tspan><tspan class="uuid-002fcb76-6f60-4b37-a47b-640f8d6bc91f" x="22.98" y="0">X</tspan></text>
+  <text class="uuid-f5b54ff0-9a0e-4325-baa1-ac8142009f79" transform="translate(809.76 183.73)"><tspan x="0" y="0">IDENTI</tspan><tspan class="uuid-2071160b-3876-4aa2-a243-7b01195cb698" x="58.92" y="0">T</tspan><tspan x="68.88" y="0">Y</tspan></text>
+  <text class="uuid-f5b54ff0-9a0e-4325-baa1-ac8142009f79" transform="translate(408.43 183.34)"><tspan class="uuid-576902ff-aec5-492a-8022-515f20401353" x="0" y="0">C</tspan><tspan x="11.41" y="0">ONCE</tspan><tspan class="uuid-3d8dc0f2-21a7-43a8-8b06-77e21bd7f4a0" x="61.57" y="0">P</tspan><tspan x="72.98" y="0">T</tspan></text>
 </svg>
