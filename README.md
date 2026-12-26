@@ -141,25 +141,31 @@ Currently building <b>@4ratakashi</b>.
 
   <br />
 
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/Oracle%20-%20Logo%20-%20Light.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/Oracle%20-%20Logo%20-%20Dark.svg">
-    <img src="./assets/Oracle%20-%20Logo%20-%20Dark.svg" alt="Oracle" height="32">
+    <img src="./assets/Oracle%20-%20Logo%20-%20Dark.svg" alt="Oracle" height="45">
   </picture>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/Aether%20-%20Logo%20-%20Light.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/Aether%20-%20Logo%20-%20Dark.svg">
-    <img src="./assets/Aether%20-%20Logo%20-%20Dark.svg" alt="Aether" height="32">
+    <img src="./assets/Aether%20-%20Logo%20-%20Dark.svg" alt="Aether" height="45">
   </picture>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/Atlas%20-%20Logo%20-%20Light.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/Atlas%20-%20Logo%20-%20Dark.svg">
-    <img src="./assets/Atlas%20-%20Logo%20-%20Dark.svg" alt="Atlas" height="32">
+    <img src="./assets/Atlas%20-%20Logo%20-%20Dark.svg" alt="Atlas" height="45">
   </picture>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/Teraspace.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/Teraspace.svg">
+    <img src="./assets/Teraspace.svg" alt="Teraspace" height="45">
+  </picture>
+</p>
 
   <br /><br />
 
