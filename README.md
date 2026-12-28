@@ -17,7 +17,7 @@ Currently building <b>@4ratakashi</b>.
 <img src="https://img.shields.io/badge/FOCUS-VISUAL_IDENTITY-10303A?style=flat-square&labelColor=0D1117" alt="Focus: Visual Identity">
 </p>
 <br />
-<img src="./assets/anime.gif" alt="Animated banner" width="100%">
+<img src="./assets/animated.gif" alt="Animated banner" width="100%">
 </div><br />
 <br /><div align="center">
 <picture>
