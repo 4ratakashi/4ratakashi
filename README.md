@@ -261,34 +261,84 @@ Currently building <b>@4ratakashi</b>.
   <img src="./assets/section-build-light.svg" alt="EXHIBITS · 展品" width="100%">
 </picture>
 </div>
+
 <table width="100%">
-<tr>
-<td width="33%" valign="top">
-<img src="./assets/design-build-1.svg" alt="Artificial Sanctuary" width="100%"><br />
-<br />
-<b>Artificial Sanctuary</b><br />
-<sub>Hybrid 3D-2D concept art and environment blocking.</sub><br />
-<br />
-<sub><code>Blender · Clip Studio Paint · Photoshop</code></sub>
-</td>
-<td width="33%" valign="top">
-<img src="./assets/design-build-2.svg" alt="Miracle" width="100%"><br />
-<br />
-<b>Miracle</b><br />
-<sub>Character GFX poster and typographic composition exploring Y2K tech-medical HUD aesthetics.</sub><br />
-<br />
-<sub><code>GFX · Typography</code></sub>
-</td>
-<td width="33%" valign="top">
-<img src="./assets/design-build-3.svg" alt="Visual Identity &amp; Print" width="100%"><br />
-<br />
-<b>Visual Identity &amp; Print</b><br />
-<sub>Logos, holographic sticker systems, X-Banners and Swiss-modern logotypes.</sub><br />
-<br />
-<sub><code>Adobe Illustrator</code></sub>
-</td>
-</tr>
-</table><div align="center">
+  <!-- ROW 01: THREE COLUMNS -->
+  <tr>
+    <td width="33.33%" valign="top">
+      <img src="./assets/design-build-1.svg" alt="Artificial Sanctuary" width="100%"><br />
+      <br />
+      <b>Artificial Sanctuary</b><br />
+      <sub>Hybrid 3D-2D concept art and environment blocking.</sub><br />
+      <br />
+      <sub><code>Blender · Clip Studio Paint · Photoshop</code></sub>
+    </td>
+    <td width="33.33%" valign="top">
+      <img src="./assets/design-build-2.svg" alt="Miracle" width="100%"><br />
+      <br />
+      <b>Miracle</b><br />
+      <sub>Character GFX poster and typographic composition exploring Y2K tech-medical HUD aesthetics.</sub><br />
+      <br />
+      <sub><code>GFX · Typography</code></sub>
+    </td>
+    <td width="33.33%" valign="top">
+      <img src="./assets/design-build-3.svg" alt="Visual Identity &amp; Print" width="100%"><br />
+      <br />
+      <b>Visual Identity &amp; Print</b><br />
+      <sub>Logos, holographic sticker systems, X-Banners and Swiss-modern logotypes.</sub><br />
+      <br />
+      <sub><code>Adobe Illustrator</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="3" width="100%" valign="top">
+      <img src="./assets/banner-1.webp" alt="Full Width Project" width="100%"><br />
+      <br />
+      <b>CASE STUDY: MFY-0025 > [ ALEXITHYMIA // 仮想世界 ]</b><br />
+      <sub>Custom logotype and system interface layout meticulously constructed to mirror the silent void of the mind. True identity not found.</sub><br />
+      <br />
+      <sub><code>Photoshop · Creative Direction</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.33%" valign="top">
+      <img src="./assets/poster-1.webp" alt="Project Five" width="100%"><br />
+      <br />
+      <b>Lumen Disc</b><br />
+      <sub>Futuristic Vector Design</sub><br />
+      <br />
+      <sub><code>Vector Art · Sci-Fi</code></sub>
+    </td>
+    <td width="33.33%" valign="top">
+      <img src="./assets/poster-2.webp" alt="Project Six" width="100%"><br />
+      <br />
+      <b>Closure - Arknights</b><br />
+      <sub>GFX and label Design using character Closure from Arknights</sub><br />
+      <br />
+      <sub><code>Adobe Illustrator</code></sub>
+    </td>
+    <td width="33.33%" valign="top">
+      <img src="./assets/poster-3.webp" alt="Project Seven" width="100%"><br />
+      <br />
+      <b>Artificial Sanctuary</b><br />
+      <sub>Megastructure 3D Model combine with art</sub><br />
+      <br />
+      <sub><code>Blender · Photoshop · Clip Studio Paint</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="3" width="100%" valign="top">
+      <img src="./assets/banner-2.webp" alt="Final Featured Project" width="100%"><br />
+      <br />
+      <b>Stream Schedule Design</b><br />
+      <sub>A fake project Stream Schedule Design for Shiori Novella.</sub><br />
+      <br />
+      <sub><code>Illustration · Visual Design · Banner</code></sub>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
 <sub>Explore full visual archive on <a href="https://behance.net/USERNAME">Behance</a> / <a href="https://pinterest.com/USERNAME">Pinterest</a> / <a href="https://instagram.com/USERNAME">Instagram</a> →</sub>
 </div><br />
 <br /><div align="center">
