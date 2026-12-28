@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="./assets/images.jpeg" alt="Animated banner" width="100%">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
@@ -16,8 +17,6 @@ Currently building <b>@4ratakashi</b>.
 <img src="https://img.shields.io/badge/FOCUS-FULL--STACK_WEB-10303A?style=flat-square&labelColor=0D1117" alt="Focus: Full-Stack Web">
 <img src="https://img.shields.io/badge/FOCUS-VISUAL_IDENTITY-10303A?style=flat-square&labelColor=0D1117" alt="Focus: Visual Identity">
 </p>
-<br />
-<img src="./assets/animated.gif" alt="Animated banner" width="100%">
 </div><br />
 <br /><div align="center">
 <picture>
