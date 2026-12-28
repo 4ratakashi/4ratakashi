@@ -6,7 +6,6 @@
   <img src="./assets/header-light.svg" alt="ARATAKASHI IYAMIZU 静流, Solo Product Engineer, AI Systems and Visual Design" width="100%">
 </picture>
 <br />
-<br />
 <p>
 Solo Product Engineer.<br />
 Crafting AI systems, full-stack web platforms &amp; visual identities.<br />
@@ -17,8 +16,9 @@ Currently building <b>@4ratakashi</b>.
 <img src="https://img.shields.io/badge/FOCUS-FULL--STACK_WEB-10303A?style=flat-square&labelColor=0D1117" alt="Focus: Full-Stack Web">
 <img src="https://img.shields.io/badge/FOCUS-VISUAL_IDENTITY-10303A?style=flat-square&labelColor=0D1117" alt="Focus: Visual Identity">
 </p>
-</div><br />
-<br /><div align="center">
+</div>
+
+<div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/section-about-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/section-about-light.svg">
@@ -82,8 +82,6 @@ Currently building <b>@4ratakashi</b>.
   <sub><b>CONTRIBUTION / GITHUB ACTIVITY</b></sub><br />
   <sub>A snapshot of my open-source activity, repositories and contribution history.</sub>
   <br /><br />
-
-<!-- SIDE-BY-SIDE GITHUB STATS -->
 <div align="center">
   <img
     src="https://github-readme-stats.vercel.app/api?username=4ratakashi&amp;show_icons=true&amp;hide_border=true&amp;theme=transparent&amp;title_color=FFFFFF&amp;icon_color=FFFFFF&amp;text_color=FFFFFF&amp;bg_color=00000000"
@@ -101,8 +99,6 @@ Currently building <b>@4ratakashi</b>.
 
 <br clear="both" />
 <br />
-
-<!-- CONTRIBUTION STREAK -->
 <div align="center">
   <img
     src="https://streak-stats.demolab.com?user=4ratakashi&amp;hide_border=true&amp;background=00000000&amp;ring=FFFFFF&amp;fire=FFFFFF&amp;currStreakLabel=FFFFFF&amp;sideLabels=FFFFFF&amp;dates=FFFFFF&amp;currStreakNum=FFFFFF&amp;sideNums=FFFFFF"
@@ -111,8 +107,6 @@ Currently building <b>@4ratakashi</b>.
   />
 
   <br /><br />
-
-<!-- GITHUB CONTRIBUTION HEATMAP -->
 <img
   src="https://gh-heat.anishroy.com/api/4ratakashi/svg?darkMode=true&amp;transparent=true&amp;colors=161b22,3a3a3a,707070,b8b8b8,ffffff"
   alt="4ratakashi GitHub Contribution Calendar"
@@ -212,8 +206,6 @@ Currently building <b>@4ratakashi</b>.
 
 <br /><br /><br /><br />
 
-<!-- PROJECT 03 & 04 -->
-
 <div align="center">
   <sub><b>02 — EXPERIMENTAL LABS</b></sub>
   <br />
@@ -263,7 +255,6 @@ Currently building <b>@4ratakashi</b>.
 </div>
 
 <table width="100%">
-  <!-- ROW 01: THREE COLUMNS -->
   <tr>
     <td width="33.33%" valign="top">
       <img src="./assets/design-build-1.svg" alt="Artificial Sanctuary" width="100%"><br />
@@ -339,7 +330,7 @@ Currently building <b>@4ratakashi</b>.
 </table>
 
 <div align="center">
-<sub>Explore full visual archive on <a href="https://behance.net/USERNAME">Behance</a> / <a href="https://pinterest.com/USERNAME">Pinterest</a> / <a href="https://instagram.com/USERNAME">Instagram</a> →</sub>
+<sub>Explore full visual archive on <a href="https://behance.net/4ratakashi">Behance</a> / <a href="https://pinterest.com/4ratakashi">Pinterest</a> / <a href="https://instagram.com/4ratakashi">Instagram</a> →</sub>
 </div><br />
 <br /><div align="center">
 <picture>
@@ -360,7 +351,7 @@ Currently building <b>@4ratakashi</b>.
 <sub><b>ELSEWHERE / SOCIAL CHANNELS</b></sub><br /><br />
 <a href="https://github.com/4ratakashi"><img src="https://cdn.simpleicons.org/github/FFFFFF" width="24" alt="GitHub" /></a> &nbsp; <a href="https://github.com/4ratakashi"><b>GitHub</b></a><br /><sub>Code, repositories &amp; experiments</sub><br /><br />
 <a href="https://instagram.com/4ratakashi"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" width="24" alt="Instagram" /></a> &nbsp; <a href="https://instagram.com/4ratakashi"><b>Instagram</b></a><br /><sub>Visual notes &amp; daily fragments</sub><br /><br />
-<a href="https://behance.net/Kairoshi"><img src="https://cdn.simpleicons.org/behance/FFFFFF" width="24" alt="Behance" /></a> &nbsp; <a href="https://behance.net/kairoshi"><b>Behance</b></a><br /><sub>Selected design &amp; visual work</sub><br /><br />
+<a href="https://behance.net/Kairoshi"><img src="https://cdn.simpleicons.org/behance/FFFFFF" width="24" alt="Behance" /></a> &nbsp; <a href="https://behance.net/4ratakashi"><b>Behance</b></a><br /><sub>Selected design &amp; visual work</sub><br /><br />
 <a href="https://pinterest.com/4ratakashi"><img src="https://cdn.simpleicons.org/pinterest/FFFFFF" width="24" alt="Pinterest" /></a> &nbsp; <a href="https://pinterest.com/4ratakashi"><b>Pinterest</b></a><br /><sub>References, moodboards &amp; inspiration</sub><br /><br />
 <a href="https://facebook.com/4ratakashi"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" width="24" alt="Facebook" /></a> &nbsp; <a href="https://facebook.com/4ratakashi"><b>Facebook</b></a><br /><sub>Community &amp; personal updates</sub>
 </td>
