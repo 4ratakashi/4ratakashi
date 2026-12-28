@@ -1,0 +1,11 @@
+{
+  "username": "4ratakashi",
+  "displayName": "Aratakashi Iyamizu",
+  "timezone": "Asia/Jakarta",
+  "outputs": {
+    "directory": "generated",
+    "banner": "banner.svg",
+    "statistics": "statistics.svg",
+    "contributions": "contributions.svg"
+  }
+}

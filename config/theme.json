@@ -1,0 +1,27 @@
+{
+  "colors": {
+    "background": "",
+    "surface": "",
+    "accentPrimary": "",
+    "accentSecondary": "",
+    "textPrimary": "",
+    "textSecondary": "",
+    "border": ""
+  },
+  "typography": {
+    "editorial": {
+      "family": "Oxford",
+      "file": "assets/fonts/oxford.ttf"
+    },
+    "functional": {
+      "family": "Montserrat",
+      "file": {
+        "medium": "assets/fonts/Montserrat-Medium.ttf",
+        "bold": "assets/fonts/Montserrat-Bold.ttf"
+      }
+    }
+  },
+  "spacing": {
+    "base": 8
+  }
+}

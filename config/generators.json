@@ -1,0 +1,20 @@
+{
+  "banner": {
+    "enabled": true,
+    "width": 1280,
+    "height": 400,
+    "image": "assets/images/images.jpeg"
+  },
+  "statistics": {
+    "enabled": true,
+    "width": 800,
+    "height": 300,
+    "metrics": []
+  },
+  "contributions": {
+    "enabled": true,
+    "width": 1280,
+    "height": 200,
+    "animation": false
+  }
+}
