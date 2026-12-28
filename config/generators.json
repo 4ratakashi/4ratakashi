@@ -3,7 +3,15 @@
     "enabled": true,
     "width": 1280,
     "height": 400,
-    "image": "assets/images/images.jpeg"
+    "image": "assets/images/images.jpeg",
+    "text": {
+      "displayName": "ARATAKASHI IYAMIZU",
+      "subtitle": "Solo Product Engineer · AI Systems · Visual Design",
+      "username": "@4ratakashi"
+    },
+    "overlay": {
+      "opacity": 0.55
+    }
   },
   "statistics": {
     "enabled": true,
