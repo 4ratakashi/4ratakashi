@@ -5,6 +5,7 @@ import { rect, text, image, defs, style, clipPath, group } from '../graphics/pri
 import { decorativeLine } from '../graphics/components.js';
 
 const CLIP_ID = 'bannerClip';
+const GRADIENT_ID = 'bannerShade';
 const DECOR_WIDTH = 160;
 
 async function encodeImage(filePath) {
@@ -13,6 +14,19 @@ async function encodeImage(filePath) {
   const ext = filePath.split('.').pop().toLowerCase();
   const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : `image/${ext}`;
   return `data:${mime};base64,${buffer.toString('base64')}`;
+}
+
+function buildGradient(color, { opacity = 1, start = 0.3 } = {}) {
+  const stop = (offset, stopOpacity) => ({
+    tag: 'stop',
+    attrs: { offset, 'stop-color': color, 'stop-opacity': stopOpacity },
+  });
+
+  return {
+    tag: 'linearGradient',
+    attrs: { id: GRADIENT_ID, x1: 0, y1: 0, x2: 0, y2: 1 },
+    children: [stop(start, 0), stop(1, opacity)],
+  };
 }
 
 function buildContent(textConfig, { tokens, typography }, cx, cy) {
@@ -27,7 +41,7 @@ function buildContent(textConfig, { tokens, typography }, cx, cy) {
       width: DECOR_WIDTH,
       stroke: colors.accentPrimary,
       strokeWidth: 1,
-      opacity: 0.8,
+      opacity: 1,
     });
 
   const label = (content, options) =>
@@ -70,10 +84,10 @@ function buildContent(textConfig, { tokens, typography }, cx, cy) {
 }
 
 export async function generateBanner({ theme, config }) {
-  const { width, height, radius = 0, image: imagePath, text: textConfig, overlay, stroke } = config;
+  const { width, height, radius = 0, image: imagePath, text: textConfig, gradient, stroke } = config;
   const { colors } = theme.tokens;
-  const { background, border } = colors;
-  const strokeColor = colors[stroke?.color] ?? stroke?.color ?? border;
+  const { background, accentPrimary } = colors;
+  const strokeColor = colors[stroke?.color] ?? stroke?.color ?? accentPrimary;
   const strokeWidth = stroke?.width ?? 0;
   const inset = strokeWidth / 2;
 
@@ -86,6 +100,7 @@ export async function generateBanner({ theme, config }) {
 
   const definitions = defs([
     clipPath({ id: CLIP_ID }, [rect({ ...frame, rx: radius })]),
+    buildGradient(background, gradient),
     ...(fontCSS ? [style(fontCSS)] : []),
   ]);
 
@@ -94,7 +109,7 @@ export async function generateBanner({ theme, config }) {
     ...(imageDataUri
       ? [image({ ...frame, href: imageDataUri, preserveAspectRatio: 'xMidYMid slice' })]
       : []),
-    rect({ ...frame, fill: background, opacity: overlay?.opacity ?? 0.55 }),
+    rect({ ...frame, fill: `url(#${GRADIENT_ID})` }),
     group({}, buildContent(textConfig, theme, width / 2, height / 2 + 112)),
   ];
 

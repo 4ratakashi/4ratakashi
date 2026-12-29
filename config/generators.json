@@ -15,8 +15,9 @@
       "subtitle": "Learning, creating, repeating.",
       "username": "@4ratakashi"
     },
-    "overlay": {
-      "opacity": 0.55
+    "gradient": {
+      "opacity": 1,
+      "start" : 0.3
     }
   },
   "statistics": {
