@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="./assets/animated.gif" alt="Animated banner" width="100%">
   <img src="./generated/banner.svg" alt="Banner image" width="100%">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
