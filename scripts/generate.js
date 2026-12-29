@@ -4,12 +4,16 @@ import { run } from '../src/core/engine.js';
 import { generateBanner } from '../src/generators/banner.js';
 import { generateStatistics } from '../src/generators/statistics.js';
 import { generateContributions } from '../src/generators/contributions.js';
-import { generateSectionAbout } from '../src/generators/section-about.js';
+import { generateSection } from '../src/generators/section.js';
 
 registerGenerator('banner', generateBanner);
 registerGenerator('statistics', generateStatistics);
 registerGenerator('contributions', generateContributions);
-registerGenerator('sectionAbout', generateSectionAbout);
+registerGenerator('sectionAbout', generateSection);
+registerGenerator('sectionSkills', generateSection);
+registerGenerator('sectionProjects', generateSection);
+registerGenerator('sectionExhibition', generateSection);
+registerGenerator('sectionContact', generateSection);
 
 const context = await createContext();
 await run(context);

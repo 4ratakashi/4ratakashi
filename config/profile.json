@@ -10,6 +10,22 @@
     "sectionAbout": {
       "dark": "section-about/dark.svg",
       "light": "section-about/light.svg"
+    },
+    "sectionSkills": {
+      "dark": "section-skills/dark.svg",
+      "light": "section-skills/light.svg"
+    },
+    "sectionProjects": {
+      "dark": "section-projects/dark.svg",
+      "light": "section-projects/light.svg"
+    },
+    "sectionExhibition": {
+      "dark": "section-exhibition/dark.svg",
+      "light": "section-exhibition/light.svg"
+    },
+    "sectionContact": {
+      "dark": "section-contact/dark.svg",
+      "light": "section-contact/light.svg"
     }
   }
 }
