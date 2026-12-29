@@ -25,5 +25,12 @@
     "width": 1280,
     "height": 200,
     "animation": false
+  },
+  "sectionAbout": {
+    "enabled": true,
+    "width": 900,
+    "height": 190,
+    "label": "ABOUT",
+    "chinese": "序言"
   }
 }

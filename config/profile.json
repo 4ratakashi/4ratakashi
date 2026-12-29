@@ -6,6 +6,10 @@
     "directory": "generated",
     "banner": "banner.svg",
     "statistics": "statistics.svg",
-    "contributions": "contributions.svg"
+    "contributions": "contributions.svg",
+    "sectionAbout": {
+      "dark": "section-about/dark.svg",
+      "light": "section-about/light.svg"
+    }
   }
 }
