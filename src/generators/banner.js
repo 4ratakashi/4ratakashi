@@ -70,8 +70,12 @@ function buildContent(textConfig, { tokens, typography }, cx, cy) {
 }
 
 export async function generateBanner({ theme, config }) {
-  const { width, height, radius = 0, image: imagePath, text: textConfig, overlay } = config;
-  const { background } = theme.tokens.colors;
+  const { width, height, radius = 0, image: imagePath, text: textConfig, overlay, stroke } = config;
+  const { colors } = theme.tokens;
+  const { background, border } = colors;
+  const strokeColor = colors[stroke?.color] ?? stroke?.color ?? border;
+  const strokeWidth = stroke?.width ?? 0;
+  const inset = strokeWidth / 2;
 
   const [fontCSS, imageDataUri] = await Promise.all([
     buildFontCSS(theme),
@@ -96,5 +100,18 @@ export async function generateBanner({ theme, config }) {
 
   const clipped = group({ clipPath: `url(#${CLIP_ID})` }, layers);
 
-  return serialize(createDocument(width, height, [definitions, clipped]));
+  const outline = rect({
+    x: inset,
+    y: inset,
+    width: width - strokeWidth,
+    height: height - strokeWidth,
+    rx: Math.max(radius - inset, 0),
+    fill: 'none',
+    stroke: strokeColor,
+    strokeWidth,
+  });
+
+  const children = [definitions, clipped, ...(strokeWidth > 0 ? [outline] : [])];
+
+  return serialize(createDocument(width, height, children));
 }

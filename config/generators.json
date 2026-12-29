@@ -4,6 +4,10 @@
     "width": 1280,
     "height": 400,
     "radius": 24,
+    "stroke": {
+      "width": 3,
+      "color": "border"
+    },
     "image": "assets/images/images.jpeg",
     "text": {
       "displayName": "ARATAKASHI IYAMIZU",
