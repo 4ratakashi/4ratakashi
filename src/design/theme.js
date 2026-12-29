@@ -8,6 +8,10 @@ export function resolveTheme(themeConfig) {
       family: themeConfig?.typography?.editorial?.family ?? 'serif',
       file: themeConfig?.typography?.editorial?.file ?? null,
     },
+    chinese: {
+      family: themeConfig?.typography?.chinese?.family ?? null,
+      file: themeConfig?.typography?.chinese?.file ?? null,
+    },
     functional: {
       family: themeConfig?.typography?.functional?.family ?? 'sans-serif',
       files: {

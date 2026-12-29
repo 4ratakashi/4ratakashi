@@ -27,6 +27,11 @@ export async function buildFontCSS(theme) {
     blocks.push(fontFaceBlock(theme.typography.editorial.family, 'normal', editorialBase64));
   }
 
+  const chineseBase64 = await encodeFontFile(theme.typography.chinese?.file);
+  if (chineseBase64) {
+    blocks.push(fontFaceBlock(theme.typography.chinese.family, 'normal', chineseBase64));
+  }
+
   const mediumBase64 = await encodeFontFile(theme.typography.functional.files.medium);
   if (mediumBase64) {
     blocks.push(fontFaceBlock(theme.typography.functional.family, '500', mediumBase64));

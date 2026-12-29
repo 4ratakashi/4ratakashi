@@ -18,7 +18,7 @@ export async function generateBanner({ context, theme, config }) {
   const { tokens, typography } = theme;
 
   const cx = width / 2;
-  const cy = height / 2;
+  const cy = height / 2 + 112;
 
   const fontCSS = await buildFontCSS(theme);
   const imageDataUri = await encodeImage(imagePath);
@@ -87,13 +87,29 @@ export async function generateBanner({ context, theme, config }) {
         y: cy - 14,
         content: textConfig.displayName,
         fontFamily: typography.editorial.family,
-        fontSize: 36,
+        fontSize: 48,
         fill: tokens.colors.textPrimary,
         textAnchor: 'middle',
         dominantBaseline: 'middle',
         letterSpacing: 6,
       })
     );
+  }
+
+  if (textConfig?.secondary) {
+    content.push(
+      text({
+        x: cx,
+        y: cy - 64,
+        content: textConfig.secondary,
+        fontFamily: typography.chinese.family,
+        fontSize: 24,
+        fill: tokens.colors.textPrimary,
+        textAnchor: 'middle',
+        dominantBaseline: 'middle',
+        letterSpacing: 4,
+      })
+    )
   }
 
   // Subtitle

@@ -6,7 +6,8 @@
     "image": "assets/images/images.jpeg",
     "text": {
       "displayName": "ARATAKASHI IYAMIZU",
-      "subtitle": "Solo Product Engineer · AI Systems · Visual Design",
+      "secondary": "静水流深",
+      "subtitle": "Learning, creating, repeating.",
       "username": "@4ratakashi"
     },
     "overlay": {

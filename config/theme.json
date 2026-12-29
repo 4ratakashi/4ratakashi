@@ -13,6 +13,12 @@
       "family": "Oxford",
       "file": "assets/fonts/oxford.ttf"
     },
+
+    "chinese": {
+      "family": "BrushChinese",
+      "file": "assets/fonts/brush-chinese.ttf"
+    },
+
     "functional": {
       "family": "Montserrat",
       "file": {
