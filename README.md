@@ -330,9 +330,9 @@ Currently building <b>@4ratakashi</b>.
 </div><br />
 <br /><div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./generated/section-contacts/dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./generated/section-contacts/light.svg">
-  <img src="./generated/section-contacts/light.svg" alt="CONNECT · 联络" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/section-contact/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./generated/section-contact/light.svg">
+  <img src="./generated/section-contact/light.svg" alt="CONNECT · 联络" width="100%">
 </picture>
 </div>
 <table width="100%">
