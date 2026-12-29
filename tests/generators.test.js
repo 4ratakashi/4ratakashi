@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { generateBanner } from '../src/generators/banner.js';
 import { generateStatistics } from '../src/generators/statistics.js';
 import { generateContributions } from '../src/generators/contributions.js';
+import { generateSectionAbout } from '../src/generators/section-about.js';
 import { resolveTheme } from '../src/design/theme.js';
 import { set } from '../src/data/cache.js';
 import fixture from './fixtures/github-data.json' with { type: 'json' };
@@ -248,4 +249,68 @@ test('generateContributions handles empty weeks gracefully', async () => {
   const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
   assert.ok(result.includes('</svg>'));
   assert.ok(result.includes('GITHUB_TOKEN'));
+});
+
+// --- Section About Generator ---
+
+const sectionAboutConfig = {
+  width: 900,
+  height: 190,
+  label: 'about',
+  chinese: '序言',
+};
+
+test('generateSectionAbout returns dark and light variants', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  assert.ok(typeof result.dark === 'string');
+  assert.ok(typeof result.light === 'string');
+});
+
+test('generateSectionAbout dark variant contains white fill', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  assert.ok(result.dark.includes('#ffffff'));
+});
+
+test('generateSectionAbout light variant contains dark fill', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  assert.ok(result.light.includes('#231f20'));
+});
+
+test('generateSectionAbout both variants are valid SVG', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  for (const variant of ['dark', 'light']) {
+    assert.ok(result[variant].startsWith('<?xml'));
+    assert.ok(result[variant].includes('<svg '));
+    assert.ok(result[variant].includes('</svg>'));
+  }
+});
+
+test('generateSectionAbout contains correct dimensions', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  assert.ok(result.dark.includes('width="900"'));
+  assert.ok(result.dark.includes('height="190"'));
+});
+
+test('generateSectionAbout renders label text', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  assert.ok(result.dark.includes('about'));
+  assert.ok(result.light.includes('about'));
+});
+
+test('generateSectionAbout renders chinese text', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  assert.ok(result.dark.includes('序言'));
+  assert.ok(result.light.includes('序言'));
+});
+
+test('generateSectionAbout renders footnote labels', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  assert.ok(!result.dark.includes('PROFILE'));
+  assert.ok(!result.dark.includes('PRACTICE'));
+  assert.ok(!result.dark.includes('ETHOS'));
+});
+
+test('generateSectionAbout renders bracket polylines', async () => {
+  const result = await generateSectionAbout({ context: {}, theme, config: sectionAboutConfig });
+  assert.ok(result.dark.includes('<polyline '));
 });

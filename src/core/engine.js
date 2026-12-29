@@ -2,6 +2,25 @@ import { resolveGenerator, registeredGenerators } from './registry.js';
 import { writeFile } from '../utils/fs.js';
 import path from 'path';
 
+async function writeOutput(outputDir, outputConfig, svg) {
+  // Single output: outputConfig is a filename string.
+  // Multi output: outputConfig is an object { dark: 'file-dark.svg', light: 'file-light.svg' }.
+  if (typeof outputConfig === 'string') {
+    await writeFile(path.join(outputDir, outputConfig), svg);
+    console.log(`  → ${path.join(outputDir, outputConfig)}`);
+    return;
+  }
+
+  for (const [variant, filename] of Object.entries(outputConfig)) {
+    if (!svg[variant]) {
+      console.warn(`  Generator produced no output for variant "${variant}". Skipping.`);
+      continue;
+    }
+    await writeFile(path.join(outputDir, filename), svg[variant]);
+    console.log(`  → ${path.join(outputDir, filename)}`);
+  }
+}
+
 export async function run(context) {
   const { profile, theme, generators: generatorConfigs } = context;
   const outputDir = profile.outputs.directory;
@@ -17,16 +36,15 @@ export async function run(context) {
     if (!config?.enabled) continue;
 
     const generator = resolveGenerator(name);
-    const outputFile = profile.outputs[name];
+    const outputConfig = profile.outputs[name];
 
-    if (!outputFile) {
+    if (!outputConfig) {
       console.warn(`No output path configured for generator "${name}". Skipping.`);
       continue;
     }
 
     console.log(`Generating ${name}...`);
-    const svg = await generator({ context, theme, config });
-    await writeFile(path.join(outputDir, outputFile), svg);
-    console.log(`  → ${path.join(outputDir, outputFile)}`);
+    const result = await generator({ context, theme, config });
+    await writeOutput(outputDir, outputConfig, result);
   }
 }

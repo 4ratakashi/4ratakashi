@@ -68,3 +68,11 @@ export function defs(children = []) {
 export function style(css = '') {
   return { tag: 'style', attrs: {}, children: [{ text: css }] };
 }
+
+export function polyline({ points = '', stroke, strokeWidth, fill = 'none', opacity } = {}) {
+  const attrs = { points, fill };
+  if (stroke !== undefined) attrs.stroke = stroke;
+  if (strokeWidth !== undefined) attrs['stroke-width'] = strokeWidth;
+  if (opacity !== undefined) attrs.opacity = opacity;
+  return { tag: 'polyline', attrs };
+}
