@@ -4,6 +4,7 @@
   "timezone": "Asia/Jakarta",
   "outputs": {
     "directory": "generated",
+    "intro": "intro.svg",
     "banner": "banner.svg",
     "statistics": "statistics.svg",
     "contributions": "contributions.svg",

@@ -2,11 +2,13 @@ import { createContext } from '../src/core/context.js';
 import { registerGenerator } from '../src/core/registry.js';
 import { run } from '../src/core/engine.js';
 import { generateBanner } from '../src/generators/banner.js';
+import { generateIntro } from '../src/generators/intro.js';
 import { generateStatistics } from '../src/generators/statistics.js';
 import { generateContributions } from '../src/generators/contributions.js';
 import { generateSection } from '../src/generators/section.js';
 
 registerGenerator('banner', generateBanner);
+registerGenerator('intro', generateIntro);
 registerGenerator('statistics', generateStatistics);
 registerGenerator('contributions', generateContributions);
 registerGenerator('sectionAbout', generateSection);

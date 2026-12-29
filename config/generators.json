@@ -1,4 +1,33 @@
 {
+  "intro": {
+    "enabled": true,
+    "width": 1280,
+    "height": 400,
+    "radius": 24,
+    "stroke": {
+      "width": 3,
+      "color": "border"
+    },
+    "padding": {
+      "x": 72,
+      "y": 56
+    },
+    "text": {
+      "tagline": "SOLO PRODUCT ENGINEER",
+      "bio": [
+        "Multidisciplinary engineer and visual designer at the intersection of systems",
+        "architecture, full-stack web engineering, and graphic design. Building cohesive,",
+        "self-contained digital products — from infrastructure and AI pipelines",
+        "to typography and 3D presentation."
+      ],
+      "focus": ["AI SYSTEMS", "FULL-STACK WEB", "VISUAL IDENTITY"],
+      "metadata": [
+        { "label": "ROLE", "value": "Solo Product Engineer & Visual Designer" },
+        { "label": "BASED IN", "value": "East Java, Indonesia" },
+        { "label": "ENVIRONMENT", "value": "Arch Linux (Hyprland) · Windows" }
+      ]
+    }
+  },
   "banner": {
     "enabled": true,
     "width": 1280,

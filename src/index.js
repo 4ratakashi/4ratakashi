@@ -2,6 +2,7 @@ export { createContext } from './core/context.js';
 export { registerGenerator, resolveGenerator, registeredGenerators } from './core/registry.js';
 export { run } from './core/engine.js';
 export { generateBanner } from './generators/banner.js';
+export { generateIntro } from './generators/intro.js';
 export { generateStatistics } from './generators/statistics.js';
 export { generateContributions } from './generators/contributions.js';
 export { generateSection } from './generators/section.js';
