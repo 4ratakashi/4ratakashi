@@ -3,9 +3,11 @@ import { registerGenerator } from '../src/core/registry.js';
 import { run } from '../src/core/engine.js';
 import { generateBanner } from '../src/generators/banner.js';
 import { generateStatistics } from '../src/generators/statistics.js';
+import { generateContributions } from '../src/generators/contributions.js';
 
 registerGenerator('banner', generateBanner);
 registerGenerator('statistics', generateStatistics);
+registerGenerator('contributions', generateContributions);
 
 const context = await createContext();
 await run(context);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import { generateBanner } from '../src/generators/banner.js';
 import { generateStatistics } from '../src/generators/statistics.js';
+import { generateContributions } from '../src/generators/contributions.js';
 import { resolveTheme } from '../src/design/theme.js';
 import { set } from '../src/data/cache.js';
 import fixture from './fixtures/github-data.json' with { type: 'json' };
@@ -182,4 +183,69 @@ test('generateStatistics works with empty metrics array', async () => {
     config: { ...statsConfig, metrics: [] },
   });
   assert.ok(result.includes('</svg>'));
+});
+
+// --- Contributions Generator ---
+
+const contribConfig = {
+  width: 1280,
+  height: 200,
+  animation: false,
+};
+
+const contribContext = { profile: { username: '4ratakashi' } };
+
+test('generateContributions produces valid SVG', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
+
+  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
+  assert.equal(typeof result, 'string');
+  assert.ok(result.startsWith('<?xml'));
+  assert.ok(result.includes('<svg '));
+  assert.ok(result.includes('</svg>'));
+});
+
+test('generateContributions has correct dimensions', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
+
+  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
+  assert.ok(result.includes('width="1280"'));
+  assert.ok(result.includes('height="200"'));
+});
+
+test('generateContributions contains header label', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
+
+  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
+  assert.ok(result.includes('CONTRIBUTION ACTIVITY'));
+});
+
+test('generateContributions contains total contributions count', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
+
+  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
+  assert.ok(result.includes(String(fixture.contributions.total)));
+});
+
+test('generateContributions renders cell rects for weeks', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
+
+  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
+  assert.ok(result.includes('<rect '));
+  assert.ok(result.includes('rx="2"'));
+});
+
+test('generateContributions renders month labels', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
+
+  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
+  assert.ok(result.includes('Jan'));
+});
+
+test('generateContributions handles empty weeks gracefully', async () => {
+  await set('contributions_4ratakashi', { total: 0, weeks: [] });
+
+  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
+  assert.ok(result.includes('</svg>'));
+  assert.ok(result.includes('GITHUB_TOKEN'));
 });
