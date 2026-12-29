@@ -3,6 +3,7 @@
     "enabled": true,
     "width": 1280,
     "height": 400,
+    "radius": 24,
     "image": "assets/images/images.jpeg",
     "text": {
       "displayName": "ARATAKASHI IYAMIZU",

@@ -1,9 +1,11 @@
-import { readBinary } from '../utils/fs.js';
-import { fileExists } from '../utils/fs.js';
+import { readBinary, fileExists } from '../utils/fs.js';
 import { buildFontCSS } from '../design/typography.js';
 import { createDocument, serialize } from '../graphics/renderer.js';
 import { rect, text, image, defs, style, clipPath, group } from '../graphics/primitives.js';
 import { decorativeLine } from '../graphics/components.js';
+
+const CLIP_ID = 'bannerClip';
+const DECOR_WIDTH = 160;
 
 async function encodeImage(filePath) {
   if (!filePath || !(await fileExists(filePath))) return null;
@@ -13,155 +15,86 @@ async function encodeImage(filePath) {
   return `data:${mime};base64,${buffer.toString('base64')}`;
 }
 
-export async function generateBanner({ context, theme, config }) {
-  const { width, height, image: imagePath, text: textConfig, overlay } = config;
-  const { tokens, typography } = theme;
+function buildContent(textConfig, { tokens, typography }, cx, cy) {
+  const { colors } = tokens;
+  const { editorial, chinese, functional } = typography;
+  const centered = { x: cx, textAnchor: 'middle', dominantBaseline: 'middle' };
 
-  const cx = width / 2;
-  const cy = height / 2 + 112;
+  const divider = (y) =>
+    decorativeLine({
+      x: cx - DECOR_WIDTH / 2,
+      y,
+      width: DECOR_WIDTH,
+      stroke: colors.accentPrimary,
+      strokeWidth: 1,
+      opacity: 0.8,
+    });
 
-  const fontCSS = await buildFontCSS(theme);
-  const imageDataUri = await encodeImage(imagePath);
+  const label = (content, options) =>
+    content ? [text({ ...centered, ...options, content })] : [];
 
-  const decorLineWidth = 160;
-  const decorLineY = cy - 46;
-  const decorLineY2 = cy + 44;
+  return [
+    divider(cy - 46),
+    ...label(textConfig?.displayName, {
+      y: cy - 14,
+      fontFamily: editorial.family,
+      fontSize: 48,
+      fill: colors.textPrimary,
+      letterSpacing: 6,
+    }),
+    ...label(textConfig?.secondary, {
+      y: cy - 64,
+      fontFamily: chinese.family,
+      fontSize: 24,
+      fill: colors.textPrimary,
+      letterSpacing: 4,
+    }),
+    ...label(textConfig?.subtitle, {
+      y: cy + 18,
+      fontFamily: functional.family,
+      fontSize: 12,
+      fontWeight: '500',
+      fill: colors.textSecondary,
+      letterSpacing: 2,
+    }),
+    divider(cy + 44),
+    ...label(textConfig?.username, {
+      y: cy + 64,
+      fontFamily: functional.family,
+      fontSize: 10,
+      fontWeight: '500',
+      fill: colors.accentSecondary,
+      letterSpacing: 3,
+    }),
+  ];
+}
 
-  const children = [
-    defs([
-      clipPath({ id: 'bannerClip' }, [rect({ x: 0, y: 0, width, height })]),
-      ...(fontCSS ? [style(fontCSS)] : []),
-    ]),
+export async function generateBanner({ theme, config }) {
+  const { width, height, radius = 0, image: imagePath, text: textConfig, overlay } = config;
+  const { background } = theme.tokens.colors;
+
+  const [fontCSS, imageDataUri] = await Promise.all([
+    buildFontCSS(theme),
+    encodeImage(imagePath),
+  ]);
+
+  const frame = { x: 0, y: 0, width, height };
+
+  const definitions = defs([
+    clipPath({ id: CLIP_ID }, [rect({ ...frame, rx: radius })]),
+    ...(fontCSS ? [style(fontCSS)] : []),
+  ]);
+
+  const layers = [
+    rect({ ...frame, fill: background }),
+    ...(imageDataUri
+      ? [image({ ...frame, href: imageDataUri, preserveAspectRatio: 'xMidYMid slice' })]
+      : []),
+    rect({ ...frame, fill: background, opacity: overlay?.opacity ?? 0.55 }),
+    group({}, buildContent(textConfig, theme, width / 2, height / 2 + 112)),
   ];
 
-  // Background fill
-  children.push(rect({ x: 0, y: 0, width, height, fill: tokens.colors.background }));
+  const clipped = group({ clipPath: `url(#${CLIP_ID})` }, layers);
 
-  // Background image
-  if (imageDataUri) {
-    children.push(
-      image({
-        x: 0,
-        y: 0,
-        width,
-        height,
-        href: imageDataUri,
-        preserveAspectRatio: 'xMidYMid slice',
-        clipPath: 'url(#bannerClip)',
-      })
-    );
-  }
-
-  // Dark overlay
-  children.push(
-    rect({
-      x: 0,
-      y: 0,
-      width,
-      height,
-      fill: tokens.colors.background,
-      opacity: overlay?.opacity ?? 0.55,
-    })
-  );
-
-  // Center content group
-  const content = [];
-
-  // Top decorative line
-  content.push(
-    decorativeLine({
-      x: cx - decorLineWidth / 2,
-      y: decorLineY,
-      width: decorLineWidth,
-      stroke: tokens.colors.accentPrimary,
-      strokeWidth: 1,
-      opacity: 0.8,
-    })
-  );
-
-  // Display name
-  if (textConfig?.displayName) {
-    content.push(
-      text({
-        x: cx,
-        y: cy - 14,
-        content: textConfig.displayName,
-        fontFamily: typography.editorial.family,
-        fontSize: 48,
-        fill: tokens.colors.textPrimary,
-        textAnchor: 'middle',
-        dominantBaseline: 'middle',
-        letterSpacing: 6,
-      })
-    );
-  }
-
-  if (textConfig?.secondary) {
-    content.push(
-      text({
-        x: cx,
-        y: cy - 64,
-        content: textConfig.secondary,
-        fontFamily: typography.chinese.family,
-        fontSize: 24,
-        fill: tokens.colors.textPrimary,
-        textAnchor: 'middle',
-        dominantBaseline: 'middle',
-        letterSpacing: 4,
-      })
-    )
-  }
-
-  // Subtitle
-  if (textConfig?.subtitle) {
-    content.push(
-      text({
-        x: cx,
-        y: cy + 18,
-        content: textConfig.subtitle,
-        fontFamily: typography.functional.family,
-        fontSize: 12,
-        fontWeight: '500',
-        fill: tokens.colors.textSecondary,
-        textAnchor: 'middle',
-        dominantBaseline: 'middle',
-        letterSpacing: 2,
-      })
-    );
-  }
-
-  // Bottom decorative line
-  content.push(
-    decorativeLine({
-      x: cx - decorLineWidth / 2,
-      y: decorLineY2,
-      width: decorLineWidth,
-      stroke: tokens.colors.accentPrimary,
-      strokeWidth: 1,
-      opacity: 0.8,
-    })
-  );
-
-  // Username
-  if (textConfig?.username) {
-    content.push(
-      text({
-        x: cx,
-        y: decorLineY2 + 20,
-        content: textConfig.username,
-        fontFamily: typography.functional.family,
-        fontSize: 10,
-        fontWeight: '500',
-        fill: tokens.colors.accentSecondary,
-        textAnchor: 'middle',
-        dominantBaseline: 'middle',
-        letterSpacing: 3,
-      })
-    );
-  }
-
-  children.push(group({}, content));
-
-  const doc = createDocument(width, height, children);
-  return serialize(doc);
+  return serialize(createDocument(width, height, [definitions, clipped]));
 }
