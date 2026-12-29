@@ -1,10 +1,70 @@
 {
   "profile": {
     "username": "4ratakashi",
-    "displayName": "Aratakashi Iyamizu"
+    "displayName": "Aratakashi Iyamizu",
+    "bio": "Solo Product Engineer",
+    "location": "East Java, Indonesia",
+    "publicRepos": 12,
+    "followers": 42,
+    "following": 10,
+    "createdAt": "2021-01-01T00:00:00Z"
   },
-  "repositories": [],
+  "repositories": [
+    {
+      "name": "teraspace",
+      "description": "Core digital ecosystem",
+      "language": "TypeScript",
+      "stars": 8,
+      "forks": 1,
+      "isPrivate": false,
+      "isFork": false,
+      "updatedAt": "2025-01-01T00:00:00Z"
+    },
+    {
+      "name": "MIREI",
+      "description": "Intelligent assistant architecture",
+      "language": "TypeScript",
+      "stars": 5,
+      "forks": 0,
+      "isPrivate": false,
+      "isFork": false,
+      "updatedAt": "2025-01-01T00:00:00Z"
+    },
+    {
+      "name": "monolith-web",
+      "description": "Full-stack web platform",
+      "language": "JavaScript",
+      "stars": 3,
+      "forks": 0,
+      "isPrivate": false,
+      "isFork": false,
+      "updatedAt": "2025-01-01T00:00:00Z"
+    }
+  ],
   "contributions": {
-    "weeks": []
+    "total": 347,
+    "weeks": [
+      {
+        "days": [
+          { "date": "2025-01-06", "count": 0, "level": "NONE" },
+          { "date": "2025-01-07", "count": 3, "level": "FIRST_QUARTILE" },
+          { "date": "2025-01-08", "count": 7, "level": "SECOND_QUARTILE" },
+          { "date": "2025-01-09", "count": 12, "level": "THIRD_QUARTILE" },
+          { "date": "2025-01-10", "count": 18, "level": "FOURTH_QUARTILE" },
+          { "date": "2025-01-11", "count": 2, "level": "FIRST_QUARTILE" },
+          { "date": "2025-01-12", "count": 0, "level": "NONE" }
+        ]
+      }
+    ]
+  },
+  "stats": {
+    "publicRepos": 12,
+    "followers": 42,
+    "totalStars": 16,
+    "totalForks": 1,
+    "topLanguages": [
+      { "language": "TypeScript", "count": 2 },
+      { "language": "JavaScript", "count": 1 }
+    ]
   }
 }
