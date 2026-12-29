@@ -1,17 +1,5 @@
 <div align="center">
   <img src="./generated/banner.svg" alt="Banner image" width="100%">
-<br />
-<br />
-<p>
-Solo Product Engineer.<br />
-Crafting AI systems, full-stack web platforms &amp; visual identities.<br />
-Currently building <b>@4ratakashi</b>.
-</p>
-<p>
-<img src="https://img.shields.io/badge/FOCUS-AI_SYSTEMS-10303A?style=flat-square&labelColor=0D1117" alt="Focus: AI Systems">
-<img src="https://img.shields.io/badge/FOCUS-FULL--STACK_WEB-10303A?style=flat-square&labelColor=0D1117" alt="Focus: Full-Stack Web">
-<img src="https://img.shields.io/badge/FOCUS-VISUAL_IDENTITY-10303A?style=flat-square&labelColor=0D1117" alt="Focus: Visual Identity">
-</p>
 </div>
 
 <div align="center">
@@ -21,24 +9,11 @@ Currently building <b>@4ratakashi</b>.
   <img src="./generated/section-about/light.svg" alt="ABOUT · 自述" width="100%">
 </picture>
 </div>
+
 <div align="center">
-<table width="80%">
-<tr>
-<td align="left">
-<p>Multidisciplinary engineer and visual designer operating at the intersection of systems architecture, full-stack web engineering, and graphic design. Focuses on building cohesive, self-contained digital products from infrastructure and AI pipelines to typography and 3D presentation.</p>
-<p>Currently studying Informatics Engineering while developing independent software ecosystems, autonomous CLI/AI tooling, and visual identity archives under <b>Aratakashi Iyamizu (静流)</b>.</p>
-</td>
-</tr>
-</table>
-<br />
-<table>
-<tr>
-<td valign="top"><sub><code>ROLE</code></sub><br /><sub>Solo Product Engineer &amp; Visual Designer</sub></td>
-<td valign="top"><sub><code>BASED IN</code></sub><br /><sub>East Java, Indonesia</sub></td>
-<td valign="top"><sub><code>ENVIRONMENT</code></sub><br /><sub>Arch Linux (Hyprland) · Windows</sub></td>
-</tr>
-</table>
-</div><br />
+  <img src="./generated/intro.svg" alt="Introduction" width="100%">
+</div>
+
 <br /><div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./generated/section-skills/dark.svg">
