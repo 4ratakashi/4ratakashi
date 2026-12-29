@@ -4,7 +4,7 @@ export { run } from './core/engine.js';
 export { generateBanner } from './generators/banner.js';
 export { generateStatistics } from './generators/statistics.js';
 export { generateContributions } from './generators/contributions.js';
-export { generateSectionAbout } from './generators/section-about.js';
+export { generateSection } from './generators/section.js';
 export { createDocument, serialize } from './graphics/renderer.js';
 export { rect, text, line, image, group, clipPath, defs, style, polyline } from './graphics/primitives.js';
 export { row, column, stack } from './graphics/layouts.js';

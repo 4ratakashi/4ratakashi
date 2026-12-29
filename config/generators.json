@@ -44,6 +44,39 @@
     "width": 900,
     "height": 190,
     "label": "ABOUT",
-    "chinese": "序言"
+    "chinese": "序言",
+    "bracketGap": 103
+  },
+  "sectionSkills": {
+    "enabled": true,
+    "width": 900,
+    "height": 190,
+    "label": "SKILLS",
+    "chinese": "技能",
+    "bracketGap": 96
+  },
+  "sectionProjects": {
+    "enabled": true,
+    "width": 900,
+    "height": 190,
+    "label": "PROJECTS",
+    "chinese": "造物",
+    "bracketGap": 132
+  },
+  "sectionExhibition": {
+    "enabled": true,
+    "width": 900,
+    "height": 190,
+    "label": "EXHIBITS",
+    "chinese": "展品",
+    "bracketGap": 129
+  },
+  "sectionContact": {
+    "enabled": true,
+    "width": 900,
+    "height": 190,
+    "label": "CONTACT",
+    "chinese": "联络",
+    "bracketGap": 147
   }
 }
