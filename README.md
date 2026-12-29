@@ -1,10 +1,5 @@
 <div align="center">
   <img src="./generated/banner.svg" alt="Banner image" width="100%">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img src="./assets/header-light.svg" alt="ARATAKASHI IYAMIZU 静流, Solo Product Engineer, AI Systems and Visual Design" width="100%">
-</picture>
 <br />
 <p>
 Solo Product Engineer.<br />
@@ -20,9 +15,9 @@ Currently building <b>@4ratakashi</b>.
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-about-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-about-light.svg">
-  <img src="./assets/section-about-light.svg" alt="ABOUT · 自述" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/section-about/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./generated/section-about/light.svg">
+  <img src="./generated/section-about/light.svg" alt="ABOUT · 自述" width="100%">
 </picture>
 </div>
 <div align="center">
