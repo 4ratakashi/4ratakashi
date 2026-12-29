@@ -4,8 +4,6 @@ node_modules/
 .env
 .env.local
 
-generated/*.svg
-
 .DS_Store
 Thumbs.db
 
