@@ -6,7 +6,9 @@ import { decorativeLine } from '../graphics/components.js';
 
 const CLIP_ID = 'bannerClip';
 const GRADIENT_ID = 'bannerShade';
-const DECOR_WIDTH = 160;
+const DECOR_WIDTH = 640;
+const GLOW_ID = 'dividerGlow';
+const FADE_ID = 'dividerFade';
 
 async function encodeImage(filePath) {
   if (!filePath || !(await fileExists(filePath))) return null;
@@ -29,42 +31,81 @@ function buildGradient(color, { opacity = 1, start = 0.3 } = {}) {
   };
 }
 
+function buildGlow(blur = 4) {
+  return {
+    tag: 'filter',
+    attrs: { id: GLOW_ID, filterUnits: 'userSpaceOnUse', x: 0, y: 0, width: '100%', height: '100%' },
+    children: [
+      { tag: 'feGaussianBlur', attrs: { in: 'SourceGraphic', stdDeviation: blur, result: 'blur' } },
+      {
+        tag: 'feMerge',
+        attrs: {},
+        children: ['blur', 'blur', 'SourceGraphic'].map((input) => ({
+          tag: 'feMergeNode',
+          attrs: { in: input },
+        })),
+      },
+    ],
+  };
+}
+
+function buildFade(color, cx) {
+  return {
+    tag: 'linearGradient',
+    attrs: {
+      id: FADE_ID,
+      gradientUnits: 'userSpaceOnUse',
+      x1: cx - DECOR_WIDTH / 2,
+      y1: 0,
+      x2: cx + DECOR_WIDTH / 2,
+      y2: 0,
+    },
+    children: [[0, 0], [0.5, 1], [1, 0]].map(([offset, opacity]) => ({
+      tag: 'stop',
+      attrs: { offset, 'stop-color': color, 'stop-opacity': opacity },
+    })),
+  };
+}
+
 function buildContent(textConfig, { tokens, typography }, cx, cy) {
   const { colors } = tokens;
   const { editorial, chinese, functional } = typography;
   const centered = { x: cx, textAnchor: 'middle', dominantBaseline: 'middle' };
 
-  const divider = (y) =>
+const divider = (y) => ({
+  tag: 'g',
+  attrs: { filter: `url(#${GLOW_ID})` },
+  children: [
     decorativeLine({
       x: cx - DECOR_WIDTH / 2,
       y,
       width: DECOR_WIDTH,
-      stroke: colors.accentPrimary,
-      strokeWidth: 1,
-      opacity: 1,
-    });
+      stroke: `url(#${FADE_ID})`,
+      strokeWidth: 2,
+    }),
+  ],
+});
 
   const label = (content, options) =>
     content ? [text({ ...centered, ...options, content })] : [];
 
   return [
-    divider(cy - 46),
     ...label(textConfig?.displayName, {
-      y: cy - 14,
+      y: cy - 4,
       fontFamily: editorial.family,
-      fontSize: 48,
+      fontSize: 44,
       fill: colors.textPrimary,
       letterSpacing: 6,
     }),
     ...label(textConfig?.secondary, {
-      y: cy - 64,
+      y: cy - 50,
       fontFamily: chinese.family,
       fontSize: 24,
       fill: colors.textPrimary,
       letterSpacing: 4,
     }),
     ...label(textConfig?.subtitle, {
-      y: cy + 18,
+      y: cy + 24,
       fontFamily: functional.family,
       fontSize: 12,
       fontWeight: '500',
@@ -101,6 +142,8 @@ export async function generateBanner({ theme, config }) {
   const definitions = defs([
     clipPath({ id: CLIP_ID }, [rect({ ...frame, rx: radius })]),
     buildGradient(background, gradient),
+    buildGlow(),
+    buildFade(colors.accentPrimary, width / 2),
     ...(fontCSS ? [style(fontCSS)] : []),
   ]);
 
