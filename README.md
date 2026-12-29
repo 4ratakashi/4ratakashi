@@ -1,6 +1,7 @@
 <div align="center">
   <img src="./generated/banner.svg" alt="Banner image" width="100%">
 <br />
+<br />
 <p>
 Solo Product Engineer.<br />
 Crafting AI systems, full-stack web platforms &amp; visual identities.<br />
@@ -40,9 +41,9 @@ Currently building <b>@4ratakashi</b>.
 </div><br />
 <br /><div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-skills-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-skills-light.svg">
-  <img src="./assets/section-skills-light.svg" alt="SKILLS · 技能" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/section-skills/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./generated/section-skills/light.svg">
+  <img src="./generated/section-skills/light.svg" alt="SKILLS · 技能" width="100%">
 </picture>
 </div>
 <table width="100%">
@@ -118,9 +119,9 @@ Currently building <b>@4ratakashi</b>.
 <div align="center">
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-projects-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/section-projects-light.svg">
-    <img src="./assets/section-projects-light.svg" alt="WORKS · 作品" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./generated/section-projects/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./generated/section-projects/light.svg">
+    <img src="./generated/section-projects/light.svg" alt="WORKS · 作品" width="100%">
   </picture>
 
   <br /><br />
@@ -243,9 +244,9 @@ Currently building <b>@4ratakashi</b>.
 
 <br /><div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-build-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-build-light.svg">
-  <img src="./assets/section-build-light.svg" alt="EXHIBITS · 展品" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/section-exhibition/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./generated/section-exhibition/light.svg">
+  <img src="./generated/section-exhibition/light.svg" alt="EXHIBITS · 展品" width="100%">
 </picture>
 </div>
 
@@ -329,9 +330,9 @@ Currently building <b>@4ratakashi</b>.
 </div><br />
 <br /><div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-contacts-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-contacts-light.svg">
-  <img src="./assets/section-contacts-light.svg" alt="CONNECT · 联络" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/section-contacts/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./generated/section-contacts/light.svg">
+  <img src="./generated/section-contacts/light.svg" alt="CONNECT · 联络" width="100%">
 </picture>
 </div>
 <table width="100%">
