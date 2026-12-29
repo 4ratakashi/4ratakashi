@@ -17,7 +17,7 @@
     "enabled": true,
     "width": 800,
     "height": 300,
-    "metrics": []
+    "metrics": ["repositories", "stars", "forks", "followers"]
   },
   "contributions": {
     "enabled": true,

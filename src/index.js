@@ -2,6 +2,7 @@ export { createContext } from './core/context.js';
 export { registerGenerator, resolveGenerator, registeredGenerators } from './core/registry.js';
 export { run } from './core/engine.js';
 export { generateBanner } from './generators/banner.js';
+export { generateStatistics } from './generators/statistics.js';
 export { createDocument, serialize } from './graphics/renderer.js';
 export { rect, text, line, image, group, clipPath, defs, style } from './graphics/primitives.js';
 export { row, column, stack } from './graphics/layouts.js';
