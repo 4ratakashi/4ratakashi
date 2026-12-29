@@ -125,7 +125,7 @@ const divider = (y) => ({
 }
 
 export async function generateBanner({ theme, config }) {
-  const { width, height, radius = 0, image: imagePath, text: textConfig, gradient, stroke } = config;
+  const { width, height, radius = 0, image: imagePath, text: textConfig, gradient, stroke, watermark } = config;
   const { colors } = theme.tokens;
   const { background, accentPrimary } = colors;
   const strokeColor = colors[stroke?.color] ?? stroke?.color ?? accentPrimary;
@@ -152,7 +152,7 @@ export async function generateBanner({ theme, config }) {
     ...(imageDataUri
       ? [image({ ...frame, href: imageDataUri, preserveAspectRatio: 'xMidYMid slice' })]
       : []),
-    rect({ ...frame, fill: `url(#${GRADIENT_ID})` }),
+    rect({ ...frame, fill: `url(#${GRADIENT_ID})` }), ...(watermark ? [text({ x: watermark.x ?? width / 2, y: watermark.y ?? height / 2, content: watermark.text, fontFamily: theme.typography.functional.family, fontSize: watermark.size ?? 250, fontWeight: '800', fill: theme.tokens.colors.textPrimary, opacity: watermark.opacity ?? 0.08, textAnchor: 'middle', dominantBaseline: 'alphabetic', letterSpacing: 8 })] : []),
     group({}, buildContent(textConfig, theme, width / 2, height / 2 + 112)),
   ];
 

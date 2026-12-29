@@ -18,6 +18,13 @@
     "gradient": {
       "opacity": 1,
       "start" : 0.3
+    },
+    "watermark": {
+      "text": "ARATAKASHI",
+      "size": 250,
+      "opacity": 0.05,
+      "y": 424,
+      "x": 880
     }
   },
   "statistics": {
