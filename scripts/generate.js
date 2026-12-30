@@ -8,7 +8,8 @@ import { generateContributions } from '../src/generators/contributions.js';
 import { generateSection } from '../src/generators/section.js';
 
 registerGenerator('banner', generateBanner);
-registerGenerator('intro', generateIntro);
+registerGenerator('introPhilosophy', generateIntro);
+registerGenerator('introAbout', generateIntro);
 registerGenerator('statistics', generateStatistics);
 registerGenerator('contributions', generateContributions);
 registerGenerator('sectionAbout', generateSection);

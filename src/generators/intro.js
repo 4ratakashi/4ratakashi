@@ -1,11 +1,30 @@
+import { readBinary, fileExists } from '../utils/fs.js';
 import { buildFontCSS } from '../design/typography.js';
 import { createDocument, serialize } from '../graphics/renderer.js';
-import { rect, text, defs, style, group } from '../graphics/primitives.js';
+import { rect, text, image, defs, style, group, clipPath } from '../graphics/primitives.js';
 import { decorativeLine } from '../graphics/components.js';
 
+const CLIP_ID = 'introClip';
 const GLOW_ID = 'introGlow';
 const FADE_ID = 'introFade';
-const CLIP_ID = 'introClip';
+
+async function encodeImage(filePath) {
+  if (!filePath) return null;
+  if (!(await fileExists(filePath))) {
+    throw new Error(`Intro image not found: ${filePath}`);
+  }
+  const buffer = await readBinary(filePath);
+  const ext = filePath.split('.').pop().toLowerCase();
+  const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : `image/${ext}`;
+  return `data:${mime};base64,${buffer.toString('base64')}`;
+}
+
+// config.colors accepts a theme token name or a raw color value
+function resolvePalette(config, tokens) {
+  const { background = '#FFFFFF', accent = 'accentPrimary', text: body = '#141114' } = config.colors ?? {};
+  const resolve = (value) => tokens.colors[value] ?? value;
+  return { background: resolve(background), accent: resolve(accent), body: resolve(body) };
+}
 
 function buildGlow() {
   return {
@@ -25,7 +44,8 @@ function buildGlow() {
   };
 }
 
-function buildFade(color, width) {
+// Left-to-right fade for the decorative divider lines
+function buildLineFade(color, width) {
   return {
     tag: 'linearGradient',
     attrs: { id: FADE_ID, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: width * 0.5, y2: 0 },
@@ -36,9 +56,7 @@ function buildFade(color, width) {
   };
 }
 
-function metaItem(label, value, x, y, theme) {
-  const { tokens, typography } = theme;
-
+function metaItem(label, value, x, y, { typography }, palette) {
   return group({}, [
     text({
       x,
@@ -46,31 +64,30 @@ function metaItem(label, value, x, y, theme) {
       content: label,
       fontFamily: typography.functional.family,
       fontSize: 9,
-      fontWeight: '500',
-      fill: tokens.colors.accentSecondary,
+      fontWeight: '700',
+      fill: palette.accent,
       letterSpacing: 2,
     }),
     text({
-      x,
-      y: y + 18,
+      x: x + 120,
+      y,
       content: value,
       fontFamily: typography.functional.family,
       fontSize: 11,
       fontWeight: '500',
-      fill: tokens.colors.textSecondary,
+      fill: palette.body,
       letterSpacing: 1,
     }),
   ]);
 }
 
-function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
-  const { tokens, typography } = theme;
+function buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWidth }) {
+  const { typography } = theme;
   const { tagline, bio, metadata = [], focus = [] } = config.text ?? {};
 
   const elements = [];
   let y = paddingY;
 
-  // Tagline
   if (tagline) {
     elements.push(
       text({
@@ -80,14 +97,13 @@ function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
         fontFamily: typography.editorial.family,
         fontSize: 28,
         fontWeight: '700',
-        fill: tokens.colors.textPrimary,
+        fill: palette.accent,
         letterSpacing: 3,
       })
     );
     y += 40;
   }
 
-  // Divider below tagline
   elements.push(
     group({ filter: `url(#${GLOW_ID})` }, [
       decorativeLine({
@@ -101,7 +117,6 @@ function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
   );
   y += 20;
 
-  // Bio lines
   if (bio?.length) {
     for (const line of bio) {
       elements.push(
@@ -112,7 +127,7 @@ function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
           fontFamily: typography.functional.family,
           fontSize: 11.5,
           fontWeight: '500',
-          fill: tokens.colors.textSecondary,
+          fill: palette.body,
           letterSpacing: 0.5,
         })
       );
@@ -121,13 +136,21 @@ function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
     y += 8;
   }
 
-  // Focus badges (inline text tags)
   if (focus?.length) {
     let bx = paddingX;
     for (const item of focus) {
       const badgeWidth = item.length * 7.2 + 20;
       elements.push(
-        rect({ x: bx, y: y - 11, width: badgeWidth, height: 18, rx: 2, fill: tokens.colors.surface })
+        rect({
+          x: bx,
+          y: y - 11,
+          width: badgeWidth,
+          height: 18,
+          rx: 2,
+          fill: 'none',
+          stroke: palette.accent,
+          strokeWidth: 1,
+        })
       );
       elements.push(
         text({
@@ -137,7 +160,7 @@ function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
           fontFamily: typography.functional.family,
           fontSize: 8.5,
           fontWeight: '700',
-          fill: tokens.colors.accentSecondary,
+          fill: palette.accent,
           textAnchor: 'middle',
           letterSpacing: 1.5,
         })
@@ -147,7 +170,6 @@ function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
     y += 32;
   }
 
-  // Metadata row
   if (metadata?.length) {
     elements.push(
       group({ filter: `url(#${GLOW_ID})` }, [
@@ -163,9 +185,9 @@ function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
     );
     y += 20;
 
-    const metaSpacing = 160;
+    // Stacked rows: long values would overlap in fixed-width columns
     metadata.forEach((item, i) => {
-      elements.push(metaItem(item.label, item.value, paddingX + i * metaSpacing, y, theme));
+      elements.push(metaItem(item.label, item.value, paddingX, y + i * 20, theme, palette));
     });
   }
 
@@ -173,40 +195,41 @@ function buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth }) {
 }
 
 export async function generateIntro({ theme, config }) {
-  const { width, height, radius = 0, stroke, padding = {} } = config;
+  const { width, height, radius = 0, stroke, padding = {}, image: imagePath } = config;
   const { colors } = theme.tokens;
+  const palette = resolvePalette(config, theme.tokens);
   const strokeColor = colors[stroke?.color] ?? stroke?.color ?? colors.border;
   const strokeWidth = stroke?.width ?? 0;
   const inset = strokeWidth / 2;
 
-  const paddingX = padding.x ?? 60;
-  const paddingY = padding.y ?? 52;
+  const paddingX = padding.x ?? 72;
+  const paddingY = padding.y ?? 92;
   const columnWidth = width * 0.52;
 
-  const fontCSS = await buildFontCSS(theme);
+  const [fontCSS, imageDataUri] = await Promise.all([
+    buildFontCSS(theme),
+    encodeImage(imagePath),
+  ]);
 
   const frame = { x: 0, y: 0, width, height };
 
   const definitions = defs([
-    {
-      tag: 'clipPath',
-      attrs: { id: CLIP_ID },
-      children: [rect({ ...frame, rx: radius })],
-    },
+    clipPath({ id: CLIP_ID }, [rect({ ...frame, rx: radius })]),
     buildGlow(),
-    buildFade(colors.accentPrimary, columnWidth),
+    buildLineFade(palette.accent, columnWidth),
     ...(fontCSS ? [style(fontCSS)] : []),
   ]);
 
-  const background = rect({ ...frame, fill: colors.background });
+  const layers = [
+    rect({ ...frame, fill: palette.background }),
+    // Full-frame image; "meet" never crops
+    ...(imageDataUri
+      ? [image({ ...frame, href: imageDataUri, preserveAspectRatio: 'xMidYMid meet' })]
+      : []),
+    group({}, buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWidth })),
+  ];
 
-  const content = group(
-    { clipPath: `url(#${CLIP_ID})` },
-    [
-      background,
-      group({}, buildLeftColumn(config, theme, { paddingX, paddingY, columnWidth })),
-    ]
-  );
+  const clipped = group({ clipPath: `url(#${CLIP_ID})` }, layers);
 
   const outline =
     strokeWidth > 0
@@ -222,7 +245,5 @@ export async function generateIntro({ theme, config }) {
         })
       : null;
 
-  const children = [definitions, content, ...(outline ? [outline] : [])];
-
-  return serialize(createDocument(width, height, children));
+  return serialize(createDocument(width, height, [definitions, clipped, ...(outline ? [outline] : [])]));
 }
