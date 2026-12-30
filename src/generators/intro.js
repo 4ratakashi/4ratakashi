@@ -1,12 +1,15 @@
 import { encodeImage } from '../utils/fs.js';
 import { buildFontCSS } from '../design/typography.js';
+import { resolveTokenValue } from '../design/tokens.js';
 import { createDocument, serialize } from '../graphics/renderer.js';
 import { rect, text, image, defs, style, group, clipPath } from '../graphics/primitives.js';
 import { buildGlow, decorativeLine } from '../graphics/components.js';
+import { drawLayers } from '../graphics/layers.js';
 
 const CLIP_ID = 'introClip';
 const GLOW_ID = 'introGlow';
 const FADE_ID = 'introFade';
+const IMG_FADE_ID = 'introImgFade';
 
 function buildLineFade(color, lineX, lineWidth, isRight) {
   const x1 = isRight ? lineX + lineWidth : lineX;
@@ -26,7 +29,7 @@ function buildImageFade(isRight, width) {
   const x2 = isRight ? width * 0.48 : width * 0.52;
   return {
     tag: 'linearGradient',
-    attrs: { id: 'introImgFade', gradientUnits: 'userSpaceOnUse', x1, y1: 0, x2, y2: 0 },
+    attrs: { id: IMG_FADE_ID, gradientUnits: 'userSpaceOnUse', x1, y1: 0, x2, y2: 0 },
     children: [
       { tag: 'stop', attrs: { offset: 0, 'stop-color': '#000000', 'stop-opacity': 0 } },
       { tag: 'stop', attrs: { offset: 1, 'stop-color': '#000000', 'stop-opacity': 1 } },
@@ -36,8 +39,6 @@ function buildImageFade(isRight, width) {
 
 function metaItem(label, value, x, y, theme, palette, isRight) {
   const { typography } = theme;
-  const textAnchor = isRight ? 'end' : 'start';
-  const valueX = isRight ? x - 10 : x + 10;
   const labelAnchor = isRight ? 'end' : 'start';
   return group({}, [
     text({
@@ -95,7 +96,6 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
     y += config.taglineGap ?? 25;
   }
 
-  // Decorative line under tagline — fades away from the text anchor
   elements.push(
     group({ filter: `url(#${GLOW_ID})` }, [
       decorativeLine({
@@ -181,21 +181,32 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
   return elements;
 }
 
+function resolveColor(value, modeTokens, legacyColors, fallback) {
+  if (!value) return fallback;
+  // Try mode tokens first (covers both token names and hex pass-through)
+  try {
+    return resolveTokenValue(value, modeTokens);
+  } catch {
+    // Fall back to legacy colors map (for generators that still use the old 7-key map)
+    return legacyColors[value] ?? value;
+  }
+}
+
 async function buildVariant(config, variant, theme) {
   const { width, height, radius = 0, stroke, padding = {} } = config;
   const variantConfig = config.variants?.[variant] ?? {};
   const imagePath = variantConfig.image ?? config.image ?? null;
   const variantColors = variantConfig.colors ?? {};
 
+  const modeTokens = theme.tokens.modes[variant];
   const { colors } = theme.tokens;
-  const resolve = (v) => (v ? (colors[v] ?? v) : null);
 
-  const background = resolve(variantColors.background) ?? colors.background;
-  const accent = resolve(variantColors.accent) ?? colors.accentPrimary;
-  const body = resolve(variantColors.body) ?? (variant === 'light' ? '#1F1E1D' : colors.textSecondary);
+  const background = resolveColor(variantColors.background, modeTokens, colors, colors.background);
+  const accent = resolveColor(variantColors.accent, modeTokens, colors, colors.accentPrimary);
+  const body = resolveColor(variantColors.body, modeTokens, colors, variant === 'light' ? '#1F1E1D' : colors.textSecondary);
   const palette = { background, accent, body };
 
-  const strokeColor = colors[stroke?.color] ?? stroke?.color ?? colors.border;
+  const strokeColor = resolveColor(stroke?.color, modeTokens, colors, colors.border);
   const strokeWidth = stroke?.width ?? 0;
   const inset = strokeWidth / 2;
 
@@ -207,10 +218,14 @@ async function buildVariant(config, variant, theme) {
   const lineLength = Math.round(columnWidth * 0.55);
   const lineX = isRight ? width - paddingX - lineLength : paddingX;
 
-  const [fontCSS, imageDataUri] = await Promise.all([
-    buildFontCSS(theme),
-    encodeImage(imagePath),
-  ]);
+  const useImageFade = variantConfig.imageFade ?? config.imageFade ?? false;
+
+  const [fontCSS, imageDataUri, { elements: layerElements, filterDefs: layerFilterDefs }] =
+    await Promise.all([
+      buildFontCSS(theme),
+      encodeImage(imagePath),
+      drawLayers(config.layers, variant, theme),
+    ]);
 
   const frame = { x: 0, y: 0, width, height };
 
@@ -218,7 +233,8 @@ async function buildVariant(config, variant, theme) {
     clipPath({ id: CLIP_ID }, [rect({ ...frame, rx: radius })]),
     buildGlow(GLOW_ID, 3),
     buildLineFade(accent, lineX, lineLength, isRight),
-    buildImageFade(isRight, width),
+    ...(useImageFade && imageDataUri ? [buildImageFade(isRight, width)] : []),
+    ...layerFilterDefs,
     ...(fontCSS ? [style(fontCSS)] : []),
   ]);
 
@@ -226,18 +242,19 @@ async function buildVariant(config, variant, theme) {
   const anchorX = isRight ? width - paddingX : paddingX;
   const transform = `translate(${anchorX}, ${paddingY}) scale(${scale}) translate(${-anchorX}, ${-paddingY})`;
 
-  const layers = [
+  const contentLayers = [
     rect({ ...frame, fill: background }),
     ...(imageDataUri
       ? [
           image({ ...frame, href: imageDataUri, preserveAspectRatio: 'xMidYMid slice' }),
-          rect({ ...frame, fill: 'url(#introImgFade)' }),
+          ...(useImageFade ? [rect({ ...frame, fill: `url(#${IMG_FADE_ID})` })] : []),
         ]
       : []),
+    ...layerElements,
     group({ transform }, buildContent(config, theme, palette, { paddingX, paddingY, columnWidth })),
   ];
 
-  const clipped = group({ clipPath: `url(#${CLIP_ID})` }, layers);
+  const clipped = group({ clipPath: `url(#${CLIP_ID})` }, contentLayers);
 
   const outline =
     strokeWidth > 0

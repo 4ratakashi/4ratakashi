@@ -7,6 +7,7 @@
     "radius": 24,
     "scale": 1.25,
     "taglineGap": 22,
+    "imageFade": false,
     "stroke": {
       "width": 3,
       "color": "border"
@@ -19,20 +20,58 @@
       "dark": {
         "image": null,
         "colors": {
-          "background": "#0D1117",
-          "accent": "#C62832",
-          "body": "#AAA2A2"
+          "background": "background",
+          "accent": "accentPrimary",
+          "body": "textSecondary"
         }
       },
       "light": {
-        "image": "assets/images/Philosophy.webp",
+        "image": null,
         "colors": {
-          "background": "#E4E1DC",
-          "accent": "#E43031",
-          "body": "#686564"
+          "background": "background",
+          "accent": "accentPrimary",
+          "body": "textSecondary"
         }
       }
     },
+    "layers": [
+      {
+        "type": "circle",
+        "cx": 1050,
+        "cy": 200,
+        "r": 185,
+        "fill": "graphicRed",
+        "only": "dark",
+        "effects": {
+          "saturate": 0.65,
+          "brightness": 0.55
+        }
+      },
+      {
+        "type": "circle",
+        "cx": 1050,
+        "cy": 200,
+        "r": 185,
+        "fill": "graphicRed",
+        "only": "light",
+        "effects": {
+          "saturate": 0.85,
+          "brightness": 0.82
+        }
+      },
+      {
+        "type": "image",
+        "src": "assets/decorations/alexander-stand.webp",
+        "x": 720,
+        "y": 0,
+        "width": 560,
+        "height": 400,
+        "preserveAspectRatio": "xMidYMax meet",
+        "effects": {
+          "shadow": { "dx": -6, "dy": 0, "blur": 0, "color": "#00000066" }
+        }
+      }
+    ],
     "text": {
       "tagline": "THERE IS NOTHING IMPOSSIBLE",
       "bio": [
@@ -64,6 +103,7 @@
     "variants": {
       "dark": {
         "image": null,
+        "imageFade": false,
         "colors": {
           "background": "#0D1117",
           "accent": "#C62832",
@@ -72,6 +112,7 @@
       },
       "light": {
         "image": "assets/images/About.webp",
+        "imageFade": true,
         "colors": {
           "background": "#E4E1DC",
           "accent": "#E43031",
