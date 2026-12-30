@@ -7,7 +7,6 @@
     "radius": 24,
     "scale": 1.25,
     "taglineGap": 22,
-    "image": "assets/images/Philosophy.webp",
     "stroke": {
       "width": 3,
       "color": "border"
@@ -15,6 +14,24 @@
     "padding": {
       "x": 72,
       "y": 135
+    },
+    "variants": {
+      "dark": {
+        "image": null,
+        "colors": {
+          "background": "#0D1117",
+          "accent": "#C62832",
+          "body": "#AAA2A2"
+        }
+      },
+      "light": {
+        "image": "assets/images/Philosophy.webp",
+        "colors": {
+          "background": "#E4E1DC",
+          "accent": "#E43031",
+          "body": "#686564"
+        }
+      }
     },
     "text": {
       "tagline": "THERE IS NOTHING IMPOSSIBLE",
@@ -36,7 +53,6 @@
     "height": 400,
     "radius": 24,
     "scale": 1.25,
-    "image": "assets/images/About.webp",
     "stroke": {
       "width": 3,
       "color": "border"
@@ -44,6 +60,24 @@
     "padding": {
       "x": 72,
       "y": 76
+    },
+    "variants": {
+      "dark": {
+        "image": null,
+        "colors": {
+          "background": "#0D1117",
+          "accent": "#C62832",
+          "body": "#AAA2A2"
+        }
+      },
+      "light": {
+        "image": "assets/images/About.webp",
+        "colors": {
+          "background": "#E4E1DC",
+          "accent": "#E43031",
+          "body": "#686564"
+        }
+      }
     },
     "text": {
       "tagline": "ARATAKASHI IYAMIZU",
