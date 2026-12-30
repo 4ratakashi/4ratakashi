@@ -45,6 +45,7 @@
       "graphicGray": "#A3A09E",
       "graphicGold": "#98855D",
       "graphicRed": "#E43031",
+      "graphicDarkRed": "#9e222a",
 
       "overlay": "#1F1E1D80",
       "selection": "#E4303126"
@@ -84,6 +85,7 @@
       "graphicGray": "#77777D",
       "graphicGold": "#98855D",
       "graphicRed": "#C62832",
+      "graphicDarkRed": "#9e222a",
 
       "overlay": "#00000080",
       "selection": "#C6283233"

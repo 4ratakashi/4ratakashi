@@ -10,7 +10,7 @@
     "imageFade": false,
     "stroke": {
       "width": 3,
-      "color": "border"
+      "color": "borderSubtle"
     },
     "padding": {
       "x": 72,
@@ -37,10 +37,10 @@
     "layers": [
       {
         "type": "circle",
-        "cx": 1050,
-        "cy": 200,
+        "cx": 1012,
+        "cy": 210,
         "r": 185,
-        "fill": "graphicRed",
+        "fill": "graphicDarkRed",
         "only": "dark",
         "effects": {
           "saturate": 0.65,
@@ -49,8 +49,8 @@
       },
       {
         "type": "circle",
-        "cx": 1050,
-        "cy": 200,
+        "cx": 1012,
+        "cy": 210,
         "r": 185,
         "fill": "graphicRed",
         "only": "light",
@@ -61,14 +61,20 @@
       },
       {
         "type": "image",
-        "src": "assets/decorations/alexander-stand.webp",
-        "x": 720,
-        "y": 0,
-        "width": 560,
-        "height": 400,
-        "preserveAspectRatio": "xMidYMax meet",
+        "flipX": true,
+        "src": "assets/decorations/alexander-pride.webp",
+        "x": 750,
+        "y": 5,
+        "width": 532,
+        "height": 532,
+        "preserveAspectRatio": "xMinYMax meet",
         "effects": {
-          "shadow": { "dx": -6, "dy": 0, "blur": 0, "color": "#00000066" }
+          "shadow": {
+            "dx": 25,
+            "dy": 0,
+            "blur": 0,
+            "color": "graphicBlack"
+          }
         }
       }
     ],
@@ -128,11 +134,24 @@
         "self-contained digital products — from infrastructure and AI pipelines",
         "to typography and 3D presentation."
       ],
-      "focus": ["AI SYSTEMS", "FULL-STACK WEB", "VISUAL IDENTITY"],
+      "focus": [
+        "AI SYSTEMS",
+        "FULL-STACK WEB",
+        "VISUAL IDENTITY"
+      ],
       "metadata": [
-        { "label": "ROLE", "value": "Solo Product Engineer & Visual Designer" },
-        { "label": "BASED IN", "value": "East Java, Indonesia" },
-        { "label": "ENVIRONMENT", "value": "Arch Linux (Hyprland) · Windows" }
+        {
+          "label": "ROLE",
+          "value": "Solo Product Engineer & Visual Designer"
+        },
+        {
+          "label": "BASED IN",
+          "value": "East Java, Indonesia"
+        },
+        {
+          "label": "ENVIRONMENT",
+          "value": "Arch Linux (Hyprland) · Windows"
+        }
       ]
     }
   },
@@ -154,7 +173,7 @@
     },
     "gradient": {
       "opacity": 1,
-      "start" : 0.3
+      "start": 0.3
     },
     "watermark": {
       "text": "ARATAKASHI",
@@ -168,7 +187,12 @@
     "enabled": true,
     "width": 800,
     "height": 300,
-    "metrics": ["repositories", "stars", "forks", "followers"]
+    "metrics": [
+      "repositories",
+      "stars",
+      "forks",
+      "followers"
+    ]
   },
   "contributions": {
     "enabled": true,
