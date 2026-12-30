@@ -1,13 +1,42 @@
+
 {
   "colors": {
-    "background": "#0D1117",
-    "surface": "#171419",
-    "accentPrimary": "#C62832",
-    "accentSecondary": "#E08A83",
-    "textPrimary": "#F5F1EF",
-    "textSecondary": "#AAA2A2",
-    "border": "#6d6d6d"
+    "background": "#E4E1DC",
+    "backgroundSecondary": "#DEDBCF",
+    "backgroundTertiary": "#D3CECA",
+
+    "surface": "#E6E4E2",
+    "surfaceElevated": "#EEECE8",
+    "surfaceMuted": "#DAD7D1",
+    "surfaceInverse": "#1F1E1D",
+
+    "accentPrimary": "#E43031",
+    "accentPrimaryHover": "#C01916",
+    "accentPrimaryMuted": "#DE4355",
+    "accentSecondary": "#98855D",
+    "accentSecondaryMuted": "#B5B2A6",
+
+    "textPrimary": "#1F1E1D",
+    "textSecondary": "#686564",
+    "textTertiary": "#9B988D",
+    "textInverse": "#E4E1DC",
+    "textAccent": "#C01916",
+
+    "border": "#B5B2A6",
+    "borderSubtle": "#D3CECA",
+    "borderStrong": "#686564",
+    "borderAccent": "#E43031",
+
+    "graphicBlack": "#0C0C0B",
+    "graphicCharcoal": "#2B302F",
+    "graphicGray": "#A3A09E",
+    "graphicGold": "#98855D",
+    "graphicRed": "#E43031",
+
+    "overlay": "#1F1E1D80",
+    "selection": "#E4303126"
   },
+
   "typography": {
     "editorial": {
       "family": "Oxford",
@@ -27,6 +56,7 @@
       }
     }
   },
+
   "spacing": {
     "base": 8
   }
