@@ -11,7 +11,11 @@
 </div>
 
 <div align="center">
-  <img src="./generated/intro-philosophy.svg" alt="Philosophy" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/intro-philosophy/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./generated/intro-philosophy/light.svg">
+  <img src="./generated/intro-philosophy/light.svg" alt="Philosophy" width="100%">
+</picture>
 </div>
 
 <div align="center">
