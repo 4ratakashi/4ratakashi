@@ -171,15 +171,76 @@ async function buildLayer(layer, index, variant, modeTokens) {
     if (!mime) throw new Error(`Layer ${index}: unsupported image format ".${ext}".`);
 
     const dataUri = await encodeImage(src);
+    const ix = layer.x ?? 0;
+    const iy = layer.y ?? 0;
+    const iw = layer.width;
+    const ih = layer.height;
+    const par = layer.preserveAspectRatio ?? 'xMidYMid meet';
+
+    const { shadow, ...otherEffects } = effects;
+    const hasOtherEffects = Object.keys(otherEffects).length > 0;
+
+    // Rebuild filterDef without shadow (shadow is handled via layer duplication below)
+    if (shadow) {
+      const rebuiltFilter = hasOtherEffects ? buildLayerFilter(filterId, otherEffects) : null;
+      // Mutate the filterDef reference by replacing it; we return a composite group instead
+      const { dx = 0, dy = 0, color = '#000000' } = shadow;
+
+      // Shadow filter: takes the image, strips color to black, applies configured opacity
+      const shadowFilterId = `${filterId}-shd`;
+      const rawAlpha = color.length === 9 ? color.slice(7, 9) : 'ff';
+      const shadowOpacity = (parseInt(rawAlpha, 16) / 255).toFixed(3);
+      const shadowColor = color.slice(0, 7);
+
+      const shadowFilter = {
+        tag: 'filter',
+        attrs: {
+          id: shadowFilterId,
+          filterUnits: 'userSpaceOnUse',
+          x: ix + Math.min(0, dx) - 1,
+          y: iy + Math.min(0, dy) - 1,
+          width: iw + Math.abs(dx) + 2,
+          height: ih + Math.abs(dy) + 2,
+        },
+        children: [
+          // Flood with shadow color, masked by the image alpha
+          { tag: 'feFlood', attrs: { 'flood-color': shadowColor, 'flood-opacity': shadowOpacity, result: 'flood' } },
+          { tag: 'feComposite', attrs: { in: 'flood', in2: 'SourceAlpha', operator: 'in', result: 'shadow' } },
+        ],
+      };
+
+      const imageAttrs = { x: ix, y: iy, width: iw, height: ih, href: dataUri, preserveAspectRatio: par };
+      if (hasOtherEffects && rebuiltFilter) {
+        imageAttrs.filter = `url(#${filterId})`;
+      }
+
+      element = {
+        tag: 'g',
+        attrs: {},
+        children: [
+          // Shadow copy: same image shifted by dx/dy, rendered through shadow filter
+          { tag: 'image', attrs: { x: ix + dx, y: iy + dy, width: iw, height: ih, href: dataUri, preserveAspectRatio: par, filter: `url(#${shadowFilterId})` } },
+          // Original image on top
+          { tag: 'image', attrs: imageAttrs },
+        ],
+      };
+
+      return {
+        element,
+        filterDef: shadowFilter,
+        extraFilterDefs: hasOtherEffects && rebuiltFilter ? [rebuiltFilter] : [],
+      };
+    }
+
     element = {
       tag: 'image',
       attrs: {
-        x: layer.x ?? 0,
-        y: layer.y ?? 0,
-        width: layer.width,
-        height: layer.height,
+        x: ix,
+        y: iy,
+        width: iw,
+        height: ih,
         href: dataUri,
-        preserveAspectRatio: layer.preserveAspectRatio ?? 'xMidYMid meet',
+        preserveAspectRatio: par,
         ...filterAttr,
       },
     };
@@ -235,6 +296,7 @@ export async function drawLayers(layersDef, variant, theme) {
   for (const result of results) {
     if (!result) continue;
     if (result.filterDef) filterDefs.push(result.filterDef);
+    if (result.extraFilterDefs) filterDefs.push(...result.extraFilterDefs);
     elements.push(result.element);
   }
 
