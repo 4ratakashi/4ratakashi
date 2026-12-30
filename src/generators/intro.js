@@ -44,11 +44,13 @@ function buildGlow() {
   };
 }
 
-// Left-to-right fade for the decorative divider lines
-function buildLineFade(color, width) {
+function buildLineFade(color, columnWidth, cardWidth, isRight) {
+  const length = columnWidth * 0.5;
+  const x1 = isRight ? cardWidth : 0;
+  const x2 = isRight ? cardWidth - length : length;
   return {
     tag: 'linearGradient',
-    attrs: { id: FADE_ID, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: width * 0.5, y2: 0 },
+    attrs: { id: FADE_ID, gradientUnits: 'userSpaceOnUse', x1, y1: 0, x2, y2: 0 },
     children: [
       { tag: 'stop', attrs: { offset: 0, 'stop-color': color, 'stop-opacity': 1 } },
       { tag: 'stop', attrs: { offset: 1, 'stop-color': color, 'stop-opacity': 0 } },
@@ -56,7 +58,9 @@ function buildLineFade(color, width) {
   };
 }
 
-function metaItem(label, value, x, y, { typography }, palette) {
+function metaItem(label, value, x, y, { typography }, palette, isRight) {
+  const textAnchor = isRight ? 'end' : 'start';
+  const valueX = isRight ? x - 120 : x + 120;
   return group({}, [
     text({
       x,
@@ -67,9 +71,10 @@ function metaItem(label, value, x, y, { typography }, palette) {
       fontWeight: '700',
       fill: palette.accent,
       letterSpacing: 2,
+      textAnchor,
     }),
     text({
-      x: x + 120,
+      x: valueX,
       y,
       content: value,
       fontFamily: typography.functional.family,
@@ -77,6 +82,7 @@ function metaItem(label, value, x, y, { typography }, palette) {
       fontWeight: '500',
       fill: palette.body,
       letterSpacing: 1,
+      textAnchor,
     }),
   ]);
 }
@@ -86,12 +92,16 @@ function buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWid
   const { tagline, bio, metadata = [], focus = [] } = config.text ?? {};
 
   const elements = [];
+  const isRight = config.align === 'right';
+  const textAnchor = isRight ? 'end' : 'start';
+  const textX = isRight ? config.width - paddingX : paddingX;
+  const lineX = (length) => (isRight ? textX - length : textX);
   let y = paddingY;
 
   if (tagline) {
     elements.push(
       text({
-        x: paddingX,
+        x: textX,
         y,
         content: tagline,
         fontFamily: typography.editorial.family,
@@ -99,17 +109,17 @@ function buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWid
         fontWeight: '700',
         fill: palette.accent,
         letterSpacing: 3,
+        textAnchor,
       })
     );
-    y += 40;
+    y += config.taglineGap ?? 25;
   }
 
   elements.push(
     group({ filter: `url(#${GLOW_ID})` }, [
       decorativeLine({
-        x: paddingX,
+        x: lineX(columnWidth * 0.55),
         y,
-        width: columnWidth * 0.55,
         stroke: `url(#${FADE_ID})`,
         strokeWidth: 1.5,
       }),
@@ -121,7 +131,7 @@ function buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWid
     for (const line of bio) {
       elements.push(
         text({
-          x: paddingX,
+          x: textX,
           y,
           content: line,
           fontFamily: typography.functional.family,
@@ -129,6 +139,7 @@ function buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWid
           fontWeight: '500',
           fill: palette.body,
           letterSpacing: 0.5,
+          textAnchor,
         })
       );
       y += 17;
@@ -137,7 +148,9 @@ function buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWid
   }
 
   if (focus?.length) {
-    let bx = paddingX;
+    const badgesWidth =
+      focus.reduce((sum, item) => sum + item.length * 7.2 + 20, 0) + (focus.length - 1) * 8;
+      let bx = isRight ? textX - badgesWidth : textX;
     for (const item of focus) {
       const badgeWidth = item.length * 7.2 + 20;
       elements.push(
@@ -174,9 +187,8 @@ function buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWid
     elements.push(
       group({ filter: `url(#${GLOW_ID})` }, [
         decorativeLine({
-          x: paddingX,
+          x: lineX(columnWidth * 0.45),
           y,
-          width: columnWidth * 0.45,
           stroke: `url(#${FADE_ID})`,
           strokeWidth: 1,
           opacity: 0.5,
@@ -185,9 +197,8 @@ function buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWid
     );
     y += 20;
 
-    // Stacked rows: long values would overlap in fixed-width columns
     metadata.forEach((item, i) => {
-      elements.push(metaItem(item.label, item.value, paddingX, y + i * 20, theme, palette));
+      elements.push(metaItem(item.label, item.value, textX, y + i * 20, theme, palette, isRight));
     });
   }
 
@@ -216,17 +227,19 @@ export async function generateIntro({ theme, config }) {
   const definitions = defs([
     clipPath({ id: CLIP_ID }, [rect({ ...frame, rx: radius })]),
     buildGlow(),
-    buildLineFade(palette.accent, columnWidth),
+    buildLineFade(palette.accent, columnWidth, width, config.align === 'right'),
     ...(fontCSS ? [style(fontCSS)] : []),
   ]);
 
+  const scale = config.scale ?? 1;
+  const anchorX = config.align === 'right' ? width - paddingX : paddingX;
+  const transform = `translate(${anchorX}, ${paddingY}) scale(${scale}) translate(${-anchorX}, ${-paddingY})`;
   const layers = [
     rect({ ...frame, fill: palette.background }),
-    // Full-frame image; "meet" never crops
     ...(imageDataUri
       ? [image({ ...frame, href: imageDataUri, preserveAspectRatio: 'xMidYMid meet' })]
       : []),
-    group({}, buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWidth })),
+    group({ transform }, buildLeftColumn(config, theme, palette, { paddingX, paddingY, columnWidth })),
   ];
 
   const clipped = group({ clipPath: `url(#${CLIP_ID})` }, layers);

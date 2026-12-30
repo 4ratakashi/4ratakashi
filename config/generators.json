@@ -1,9 +1,12 @@
 {
   "introPhilosophy": {
     "enabled": true,
+    "align": "left",
     "width": 1280,
     "height": 400,
     "radius": 24,
+    "scale": 1.25,
+    "taglineGap": 22,
     "image": "assets/images/Philosophy.webp",
     "stroke": {
       "width": 3,
@@ -11,7 +14,7 @@
     },
     "padding": {
       "x": 72,
-      "y": 56
+      "y": 135
     },
     "text": {
       "tagline": "THERE IS NOTHING IMPOSSIBLE",
@@ -26,9 +29,11 @@
   },
   "introAbout": {
     "enabled": true,
+    "align": "right",
     "width": 1280,
     "height": 400,
     "radius": 24,
+    "scale": 1.25,
     "image": "assets/images/About.webp",
     "stroke": {
       "width": 3,
@@ -36,10 +41,10 @@
     },
     "padding": {
       "x": 72,
-      "y": 56
+      "y": 76
     },
     "text": {
-      "tagline": "SOLO PRODUCT ENGINEER",
+      "tagline": "ARATAKASHI IYAMIZU",
       "bio": [
         "Multidisciplinary engineer and visual designer at the intersection of systems",
         "architecture, full-stack web engineering, and graphic design. Building cohesive,",
