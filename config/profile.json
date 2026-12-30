@@ -4,6 +4,8 @@
   "timezone": "Asia/Jakarta",
   "outputs": {
     "directory": "generated",
+    "introPhilosophy": "intro-philosophy.svg",
+    "introAbout": "intro-about.svg",
     "banner": "banner.svg",
     "statistics": "statistics.svg",
     "contributions": "contributions.svg",

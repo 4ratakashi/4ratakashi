@@ -1,4 +1,64 @@
 {
+  "introPhilosophy": {
+    "enabled": true,
+    "align": "left",
+    "width": 1280,
+    "height": 400,
+    "radius": 24,
+    "scale": 1.25,
+    "taglineGap": 22,
+    "image": "assets/images/Philosophy.webp",
+    "stroke": {
+      "width": 3,
+      "color": "border"
+    },
+    "padding": {
+      "x": 72,
+      "y": 135
+    },
+    "text": {
+      "tagline": "THERE IS NOTHING IMPOSSIBLE",
+      "bio": [
+        "\"To the man who does not fear death, the one who charges the gap,",
+        " plants his standard in the breach — to him the impossible yields.",
+        " I do not wait for the world to open. I move, and the world opens.\"",
+        "",
+        "Build alone. Build completely. Leave nothing half-finished."
+      ]
+    }
+  },
+  "introAbout": {
+    "enabled": true,
+    "align": "right",
+    "width": 1280,
+    "height": 400,
+    "radius": 24,
+    "scale": 1.25,
+    "image": "assets/images/About.webp",
+    "stroke": {
+      "width": 3,
+      "color": "border"
+    },
+    "padding": {
+      "x": 72,
+      "y": 76
+    },
+    "text": {
+      "tagline": "ARATAKASHI IYAMIZU",
+      "bio": [
+        "Multidisciplinary engineer and visual designer at the intersection of systems",
+        "architecture, full-stack web engineering, and graphic design. Building cohesive,",
+        "self-contained digital products — from infrastructure and AI pipelines",
+        "to typography and 3D presentation."
+      ],
+      "focus": ["AI SYSTEMS", "FULL-STACK WEB", "VISUAL IDENTITY"],
+      "metadata": [
+        { "label": "ROLE", "value": "Solo Product Engineer & Visual Designer" },
+        { "label": "BASED IN", "value": "East Java, Indonesia" },
+        { "label": "ENVIRONMENT", "value": "Arch Linux (Hyprland) · Windows" }
+      ]
+    }
+  },
   "banner": {
     "enabled": true,
     "width": 1280,
