@@ -11,7 +11,11 @@
 </div>
 
 <div align="center">
-  <img src="./generated/intro.svg" alt="Introduction" width="100%">
+  <img src="./generated/intro-philosophy.svg" alt="Philosophy" width="100%">
+</div>
+
+<div align="center">
+  <img src="./generated/intro-about.svg" alt="About" width="100%">
 </div>
 
 <br /><div align="center">
