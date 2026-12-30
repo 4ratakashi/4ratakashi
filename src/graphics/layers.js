@@ -10,53 +10,32 @@ function resolveFill(value, modeTokens) {
   return resolveTokenValue(value, modeTokens);
 }
 
-function buildLayerFilter(filterId, effects) {
-  const { saturate, brightness, tint, shadow } = effects;
+function flipTransform(x, y, width) {
+  return `translate(${x + width}, ${y}) scale(-1, 1)`;
+}
 
-  // Build a feComponentTransfer chain for saturate/brightness,
-  // feFlood+feComposite for tint, feDropShadow for shadow.
+function buildLayerFilter(filterId, effects) {
+  const { saturate, brightness, tint } = effects;
   const primitives = [];
   let lastResult = 'SourceGraphic';
-
-  if (shadow) {
-    const { dx = 0, dy = 0, blur = 0, color = '#000000' } = shadow;
-    // Parse color to rgb components for feDropShadow flood-color
-    primitives.push({
-      tag: 'feDropShadow',
-      attrs: {
-        dx,
-        dy,
-        stdDeviation: blur,
-        'flood-color': color,
-        result: 'shadowed',
-      },
-    });
-    lastResult = 'shadowed';
-  }
 
   if (saturate !== undefined || brightness !== undefined) {
     const sat = saturate ?? 1;
     const bri = brightness ?? 1;
     primitives.push({
       tag: 'feColorMatrix',
-      attrs: {
-        in: lastResult,
-        type: 'saturate',
-        values: sat,
-        result: 'saturated',
-      },
+      attrs: { in: lastResult, type: 'saturate', values: sat, result: 'saturated' },
     });
     lastResult = 'saturated';
 
     if (bri !== 1) {
-      const v = bri;
       primitives.push({
         tag: 'feComponentTransfer',
         attrs: { in: lastResult, result: 'brightened' },
         children: [
-          { tag: 'feFuncR', attrs: { type: 'linear', slope: v } },
-          { tag: 'feFuncG', attrs: { type: 'linear', slope: v } },
-          { tag: 'feFuncB', attrs: { type: 'linear', slope: v } },
+          { tag: 'feFuncR', attrs: { type: 'linear', slope: bri } },
+          { tag: 'feFuncG', attrs: { type: 'linear', slope: bri } },
+          { tag: 'feFuncB', attrs: { type: 'linear', slope: bri } },
         ],
       });
       lastResult = 'brightened';
@@ -64,11 +43,9 @@ function buildLayerFilter(filterId, effects) {
   }
 
   if (tint) {
-    // Parse hex to r,g,b floats in [0,1]
     const r = parseInt(tint.slice(1, 3), 16) / 255;
     const g = parseInt(tint.slice(3, 5), 16) / 255;
     const b = parseInt(tint.slice(5, 7), 16) / 255;
-    // Multiply each channel by the tint color (simple multiply blend)
     primitives.push({
       tag: 'feColorMatrix',
       attrs: {
@@ -78,22 +55,43 @@ function buildLayerFilter(filterId, effects) {
         result: 'tinted',
       },
     });
-    lastResult = 'tinted';
   }
 
   if (primitives.length === 0) return null;
 
   return {
     tag: 'filter',
+    attrs: { id: filterId, filterUnits: 'userSpaceOnUse', x: '-20%', y: '-20%', width: '140%', height: '140%' },
+    children: primitives,
+  };
+}
+
+function buildShadowFilter(filterId, shadow, flipX, modeTokens) {
+  const { dx = 0, dy = 0, color = '#000000' } = shadow;
+
+  let resolvedColor = color;
+  if (modeTokens && color && !color.startsWith('#')) {
+    resolvedColor = resolveTokenValue(color, modeTokens);
+  }
+
+  const rawAlpha = resolvedColor.length === 9 ? resolvedColor.slice(7, 9) : 'ff';
+  const shadowOpacity = (parseInt(rawAlpha, 16) / 255).toFixed(3);
+  const shadowColor = resolvedColor.slice(0, 7);
+
+  return {
+    tag: 'filter',
     attrs: {
       id: filterId,
-      filterUnits: 'userSpaceOnUse',
-      x: '-20%',
-      y: '-20%',
-      width: '140%',
-      height: '140%',
+      filterUnits: 'objectBoundingBox',
+      x: '-5%',
+      y: '-5%',
+      width: '110%',
+      height: '110%',
     },
-    children: primitives,
+    children: [
+      { tag: 'feFlood', attrs: { 'flood-color': shadowColor, 'flood-opacity': shadowOpacity, result: 'flood' } },
+      { tag: 'feComposite', attrs: { in: 'flood', in2: 'SourceAlpha', operator: 'in', result: 'shadow' } },
+    ],
   };
 }
 
@@ -103,17 +101,33 @@ async function loadIconPaths(name) {
     throw new Error(`Icon not found: ${filePath}`);
   }
   const raw = await readFile(filePath);
-  // Extract all <path d="..."/> elements from the icon SVG
   const matches = [...raw.matchAll(/<path[^>]*\sd="([^"]+)"[^>]*\/?>/g)];
   if (matches.length === 0) throw new Error(`No path data found in icon: ${filePath}`);
   return matches.map((m) => m[1]);
 }
 
+function validateLayer(layer, index) {
+  const { type, only, flipX } = layer;
+
+  if (!type) throw new Error(`Layer ${index}: missing required "type".`);
+  if (!SUPPORTED_TYPES.has(type)) throw new Error(`Layer ${index}: unknown type "${type}". Supported: ${[...SUPPORTED_TYPES].join(', ')}.`);
+  if (only !== undefined && only !== 'dark' && only !== 'light') {
+    throw new Error(`Layer ${index}: "only" must be "dark" or "light", got "${only}".`);
+  }
+  if (flipX !== undefined && typeof flipX !== 'boolean') {
+    throw new Error(`Layer ${index}: "flipX" must be a boolean, got ${JSON.stringify(flipX)}.`);
+  }
+  if (flipX && type !== 'image' && type !== 'icon') {
+    throw new Error(`Layer ${index}: "flipX" is only supported on "image" and "icon" types.`);
+  }
+}
+
 async function buildLayer(layer, index, variant, modeTokens) {
-  const { type, only, effects = {} } = layer;
+  validateLayer(layer, index);
+
+  const { type, only, effects = {}, flipX = false } = layer;
 
   if (only && only !== variant) return null;
-  if (!SUPPORTED_TYPES.has(type)) throw new Error(`Unknown layer type: "${type}"`);
 
   const filterId = `lyr-${variant}-${index}-fx`;
   const filterDef = Object.keys(effects).length > 0 ? buildLayerFilter(filterId, effects) : null;
@@ -122,43 +136,18 @@ async function buildLayer(layer, index, variant, modeTokens) {
   let element;
 
   if (type === 'circle') {
-    const fill = resolveFill(layer.fill, modeTokens);
     element = {
       tag: 'circle',
-      attrs: {
-        cx: layer.cx ?? 0,
-        cy: layer.cy ?? 0,
-        r: layer.r ?? 0,
-        fill,
-        ...filterAttr,
-      },
+      attrs: { cx: layer.cx ?? 0, cy: layer.cy ?? 0, r: layer.r ?? 0, fill: resolveFill(layer.fill, modeTokens), ...filterAttr },
     };
   } else if (type === 'rect') {
-    const fill = resolveFill(layer.fill, modeTokens);
-    element = {
-      tag: 'rect',
-      attrs: {
-        x: layer.x ?? 0,
-        y: layer.y ?? 0,
-        width: layer.width ?? 0,
-        height: layer.height ?? 0,
-        rx: layer.rx ?? undefined,
-        fill,
-        ...filterAttr,
-      },
-    };
+    const attrs = { x: layer.x ?? 0, y: layer.y ?? 0, width: layer.width ?? 0, height: layer.height ?? 0, fill: resolveFill(layer.fill, modeTokens), ...filterAttr };
+    if (layer.rx !== undefined) attrs.rx = layer.rx;
+    element = { tag: 'rect', attrs };
   } else if (type === 'text') {
-    const fill = resolveFill(layer.fill, modeTokens);
     element = {
       tag: 'text',
-      attrs: {
-        x: layer.x ?? 0,
-        y: layer.y ?? 0,
-        'font-size': layer.fontSize ?? 14,
-        'font-family': layer.fontFamily ?? 'sans-serif',
-        fill,
-        ...filterAttr,
-      },
+      attrs: { x: layer.x ?? 0, y: layer.y ?? 0, 'font-size': layer.fontSize ?? 14, 'font-family': layer.fontFamily ?? 'sans-serif', fill: resolveFill(layer.fill, modeTokens), ...filterAttr },
       children: [{ text: String(layer.content ?? '') }],
     };
   } else if (type === 'image') {
@@ -167,8 +156,7 @@ async function buildLayer(layer, index, variant, modeTokens) {
     if (!(await fileExists(src))) throw new Error(`Layer image not found: ${src}`);
 
     const ext = src.split('.').pop().toLowerCase();
-    const mime = MIME[ext];
-    if (!mime) throw new Error(`Layer ${index}: unsupported image format ".${ext}".`);
+    if (!MIME[ext]) throw new Error(`Layer ${index}: unsupported image format ".${ext}".`);
 
     const dataUri = await encodeImage(src);
     const ix = layer.x ?? 0;
@@ -179,93 +167,56 @@ async function buildLayer(layer, index, variant, modeTokens) {
 
     const { shadow, ...otherEffects } = effects;
     const hasOtherEffects = Object.keys(otherEffects).length > 0;
+    const otherFilterDef = hasOtherEffects ? buildLayerFilter(filterId, otherEffects) : null;
 
-    // Rebuild filterDef without shadow (shadow is handled via layer duplication below)
+    const baseTransform = flipX ? flipTransform(ix, iy, iw) : undefined;
+
+    const imageAttrs = flipX
+      ? { x: 0, y: 0, width: iw, height: ih, href: dataUri, preserveAspectRatio: par, transform: baseTransform }
+      : { x: ix, y: iy, width: iw, height: ih, href: dataUri, preserveAspectRatio: par };
+    if (hasOtherEffects && otherFilterDef) imageAttrs.filter = `url(#${filterId})`;
+
     if (shadow) {
-      const rebuiltFilter = hasOtherEffects ? buildLayerFilter(filterId, otherEffects) : null;
-      // Mutate the filterDef reference by replacing it; we return a composite group instead
-      const { dx = 0, dy = 0, color = '#000000' } = shadow;
-
-      // Shadow filter: takes the image, strips color to black, applies configured opacity
       const shadowFilterId = `${filterId}-shd`;
-      const rawAlpha = color.length === 9 ? color.slice(7, 9) : 'ff';
-      const shadowOpacity = (parseInt(rawAlpha, 16) / 255).toFixed(3);
-      const shadowColor = color.slice(0, 7);
+      const { dx = 0, dy = 0 } = shadow;
 
-      const shadowFilter = {
-        tag: 'filter',
-        attrs: {
-          id: shadowFilterId,
-          filterUnits: 'userSpaceOnUse',
-          x: ix + Math.min(0, dx) - 1,
-          y: iy + Math.min(0, dy) - 1,
-          width: iw + Math.abs(dx) + 2,
-          height: ih + Math.abs(dy) + 2,
-        },
-        children: [
-          // Flood with shadow color, masked by the image alpha
-          { tag: 'feFlood', attrs: { 'flood-color': shadowColor, 'flood-opacity': shadowOpacity, result: 'flood' } },
-          { tag: 'feComposite', attrs: { in: 'flood', in2: 'SourceAlpha', operator: 'in', result: 'shadow' } },
-        ],
-      };
-
-      const imageAttrs = { x: ix, y: iy, width: iw, height: ih, href: dataUri, preserveAspectRatio: par };
-      if (hasOtherEffects && rebuiltFilter) {
-        imageAttrs.filter = `url(#${filterId})`;
-      }
-
+      const shadowImageAttrs = flipX
+        ? { x: 0, y: 0, width: iw, height: ih, href: dataUri, preserveAspectRatio: par, transform: flipTransform(ix - dx, iy + dy, iw), filter: `url(#${shadowFilterId})` }
+        : { x: ix + dx, y: iy + dy, width: iw, height: ih, href: dataUri, preserveAspectRatio: par, filter: `url(#${shadowFilterId})` };
       element = {
         tag: 'g',
         attrs: {},
         children: [
-          // Shadow copy: same image shifted by dx/dy, rendered through shadow filter
-          { tag: 'image', attrs: { x: ix + dx, y: iy + dy, width: iw, height: ih, href: dataUri, preserveAspectRatio: par, filter: `url(#${shadowFilterId})` } },
-          // Original image on top
+          { tag: 'image', attrs: shadowImageAttrs },
           { tag: 'image', attrs: imageAttrs },
         ],
       };
 
       return {
         element,
-        filterDef: shadowFilter,
-        extraFilterDefs: hasOtherEffects && rebuiltFilter ? [rebuiltFilter] : [],
+        filterDef: buildShadowFilter(shadowFilterId, shadow, flipX, modeTokens),
+        extraFilterDefs: otherFilterDef ? [otherFilterDef] : [],
       };
     }
 
-    element = {
-      tag: 'image',
-      attrs: {
-        x: ix,
-        y: iy,
-        width: iw,
-        height: ih,
-        href: dataUri,
-        preserveAspectRatio: par,
-        ...filterAttr,
-      },
-    };
+    element = { tag: 'image', attrs: imageAttrs };
   } else if (type === 'icon') {
     const name = layer.name;
     if (!name) throw new Error(`Layer ${index}: icon type requires "name".`);
-    const fill = resolveFill(layer.fill, modeTokens);
     const paths = await loadIconPaths(name);
     const size = layer.size ?? 24;
     const ix = layer.x ?? 0;
     const iy = layer.y ?? 0;
     const scale = size / 24;
 
-    const pathElements = paths.map((d) => ({
-      tag: 'path',
-      attrs: { d, fill },
-    }));
+    const baseTransform = flipX
+      ? `translate(${ix + size}, 0) scale(-${scale}, ${scale})`
+      : `translate(${ix}, ${iy}) scale(${scale})`;
 
     element = {
       tag: 'g',
-      attrs: {
-        transform: `translate(${ix}, ${iy}) scale(${scale})`,
-        ...filterAttr,
-      },
-      children: pathElements,
+      attrs: { transform: baseTransform, ...filterAttr },
+      children: paths.map((d) => ({ tag: 'path', attrs: { d, fill: resolveFill(layer.fill, modeTokens) } })),
     };
   }
 

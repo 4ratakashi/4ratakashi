@@ -93,7 +93,7 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
         textAnchor,
       })
     );
-    y += config.taglineGap ?? 25;
+    y += config.taglineGap ?? 23;
   }
 
   elements.push(
@@ -107,7 +107,7 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
       }),
     ])
   );
-  y += 20;
+  y += 28;
 
   for (const line of bio) {
     elements.push(
