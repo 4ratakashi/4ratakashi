@@ -1,22 +1,14 @@
-import { readBinary, fileExists } from '../utils/fs.js';
+import { encodeImage } from '../utils/fs.js';
 import { buildFontCSS } from '../design/typography.js';
 import { createDocument, serialize } from '../graphics/renderer.js';
 import { rect, text, image, defs, style, clipPath, group } from '../graphics/primitives.js';
-import { decorativeLine } from '../graphics/components.js';
+import { buildGlow, decorativeLine } from '../graphics/components.js';
 
 const CLIP_ID = 'bannerClip';
 const GRADIENT_ID = 'bannerShade';
 const DECOR_WIDTH = 640;
 const GLOW_ID = 'dividerGlow';
 const FADE_ID = 'dividerFade';
-
-async function encodeImage(filePath) {
-  if (!filePath || !(await fileExists(filePath))) return null;
-  const buffer = await readBinary(filePath);
-  const ext = filePath.split('.').pop().toLowerCase();
-  const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : `image/${ext}`;
-  return `data:${mime};base64,${buffer.toString('base64')}`;
-}
 
 function buildGradient(color, { opacity = 1, start = 0.3 } = {}) {
   const stop = (offset, stopOpacity) => ({
@@ -28,24 +20,6 @@ function buildGradient(color, { opacity = 1, start = 0.3 } = {}) {
     tag: 'linearGradient',
     attrs: { id: GRADIENT_ID, x1: 0, y1: 0, x2: 0, y2: 1 },
     children: [stop(start, 0), stop(1, opacity)],
-  };
-}
-
-function buildGlow(blur = 4) {
-  return {
-    tag: 'filter',
-    attrs: { id: GLOW_ID, filterUnits: 'userSpaceOnUse', x: 0, y: 0, width: '100%', height: '100%' },
-    children: [
-      { tag: 'feGaussianBlur', attrs: { in: 'SourceGraphic', stdDeviation: blur, result: 'blur' } },
-      {
-        tag: 'feMerge',
-        attrs: {},
-        children: ['blur', 'blur', 'SourceGraphic'].map((input) => ({
-          tag: 'feMergeNode',
-          attrs: { in: input },
-        })),
-      },
-    ],
   };
 }
 
@@ -142,7 +116,7 @@ export async function generateBanner({ theme, config }) {
   const definitions = defs([
     clipPath({ id: CLIP_ID }, [rect({ ...frame, rx: radius })]),
     buildGradient(background, gradient),
-    buildGlow(),
+    buildGlow(GLOW_ID),
     buildFade(colors.accentPrimary, width / 2),
     ...(fontCSS ? [style(fontCSS)] : []),
   ]);

@@ -1,5 +1,23 @@
 import { line, rect, text, group } from './primitives.js';
 
+export function buildGlow(id, blur = 4) {
+  return {
+    tag: 'filter',
+    attrs: { id, filterUnits: 'userSpaceOnUse', x: 0, y: 0, width: '100%', height: '100%' },
+    children: [
+      { tag: 'feGaussianBlur', attrs: { in: 'SourceGraphic', stdDeviation: blur, result: 'blur' } },
+      {
+        tag: 'feMerge',
+        attrs: {},
+        children: ['blur', 'blur', 'SourceGraphic'].map((input) => ({
+          tag: 'feMergeNode',
+          attrs: { in: input },
+        })),
+      },
+    ],
+  };
+}
+
 export function decorativeLine({
   x = 0,
   y = 0,

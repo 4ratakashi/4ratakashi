@@ -7,7 +7,7 @@
     "radius": 24,
     "scale": 1.25,
     "taglineGap": 22,
-    "image": "assets/images/Philosophy.webp",
+    "imageFade": false,
     "stroke": {
       "width": 3,
       "color": "border"
@@ -16,14 +16,72 @@
       "x": 72,
       "y": 135
     },
+    "variants": {
+      "dark": {
+        "image": null,
+        "colors": {
+          "background": "background",
+          "accent": "accentPrimary",
+          "body": "textSecondary"
+        }
+      },
+      "light": {
+        "image": null,
+        "colors": {
+          "background": "background",
+          "accent": "accentPrimary",
+          "body": "textSecondary"
+        }
+      }
+    },
+    "layers": [
+      {
+        "type": "circle",
+        "cx": 1050,
+        "cy": 200,
+        "r": 185,
+        "fill": "graphicRed",
+        "only": "dark",
+        "effects": {
+          "saturate": 0.65,
+          "brightness": 0.55
+        }
+      },
+      {
+        "type": "circle",
+        "cx": 1050,
+        "cy": 200,
+        "r": 185,
+        "fill": "graphicRed",
+        "only": "light",
+        "effects": {
+          "saturate": 0.85,
+          "brightness": 0.82
+        }
+      },
+      {
+        "type": "image",
+        "src": "assets/decorations/alexander-stand.webp",
+        "x": 720,
+        "y": 0,
+        "width": 560,
+        "height": 400,
+        "preserveAspectRatio": "xMidYMax meet",
+        "effects": {
+          "shadow": { "dx": -6, "dy": 0, "blur": 0, "color": "#00000066" }
+        }
+      }
+    ],
     "text": {
       "tagline": "THERE IS NOTHING IMPOSSIBLE",
       "bio": [
-        "\"To the man who does not fear death, the one who charges the gap,",
-        " plants his standard in the breach — to him the impossible yields.",
-        " I do not wait for the world to open. I move, and the world opens.\"",
+        "\"To the one who charges the gap without hesitation,",
+        "plants his standard in the breach — to him, the impossible yields.",
+        "I do not wait for the world to open. I move, and the world opens.\"",
         "",
-        "Build alone. Build completely. Leave nothing half-finished."
+        "Build alone. Build completely. Leave nothing half-finished.",
+        "Every line, every edge, every detail is deliberate.",
+        "The work stands on its own — quiet, sharp, and undeniable."
       ]
     }
   },
@@ -34,7 +92,6 @@
     "height": 400,
     "radius": 24,
     "scale": 1.25,
-    "image": "assets/images/About.webp",
     "stroke": {
       "width": 3,
       "color": "border"
@@ -42,6 +99,26 @@
     "padding": {
       "x": 72,
       "y": 76
+    },
+    "variants": {
+      "dark": {
+        "image": null,
+        "imageFade": false,
+        "colors": {
+          "background": "#0D1117",
+          "accent": "#C62832",
+          "body": "#AAA2A2"
+        }
+      },
+      "light": {
+        "image": "assets/images/About.webp",
+        "imageFade": true,
+        "colors": {
+          "background": "#E4E1DC",
+          "accent": "#E43031",
+          "body": "#686564"
+        }
+      }
     },
     "text": {
       "tagline": "ARATAKASHI IYAMIZU",

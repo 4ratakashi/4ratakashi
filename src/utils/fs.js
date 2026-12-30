@@ -26,3 +26,14 @@ export async function fileExists(filePath) {
     return false;
   }
 }
+
+export async function encodeImage(filePath) {
+  if (!filePath) return null;
+  if (!(await fileExists(filePath))) {
+    throw new Error(`Image not found: ${filePath}`);
+  }
+  const buffer = await readBinary(filePath);
+  const ext = filePath.split('.').pop().toLowerCase();
+  const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : `image/${ext}`;
+  return `data:${mime};base64,${buffer.toString('base64')}`;
+}
