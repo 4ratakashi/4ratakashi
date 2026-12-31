@@ -37,31 +37,30 @@ function buildImageFade(isRight, width) {
   };
 }
 
-function metaItem(label, value, x, y, theme, palette, isRight) {
-  const { typography } = theme;
-  const labelAnchor = isRight ? 'end' : 'start';
+function metaItem(label, value, { left, right, y }, theme, palette) {
+  const { family } = theme.typography.functional;
   return group({}, [
     text({
-      x: isRight ? x - (label.length * 6.5 + value.length * 7 + 20) : x,
+      x: left,
       y,
       content: label,
-      fontFamily: typography.functional.family,
+      fontFamily: family,
       fontSize: 9,
       fontWeight: '700',
       fill: palette.accent,
       letterSpacing: 2,
-      textAnchor: labelAnchor,
+      textAnchor: 'start',
     }),
     text({
-      x: isRight ? x - label.length * 6.5 - 14 : x + label.length * 6.5 + 14,
+      x: right,
       y,
       content: value,
-      fontFamily: typography.functional.family,
+      fontFamily: family,
       fontSize: 11,
       fontWeight: '500',
       fill: palette.body,
       letterSpacing: 0.5,
-      textAnchor: labelAnchor,
+      textAnchor: 'end',
     }),
   ]);
 }
@@ -128,11 +127,14 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
 
   if (bio.length) y += 8;
 
+  let tableWidth = lineLength;
+
   if (focus.length) {
     const badgeGap = 8;
     const badgeHeight = 18;
     const badgeWidths = focus.map((item) => item.length * 7.2 + 20);
     const totalWidth = badgeWidths.reduce((sum, w) => sum + w, 0) + (focus.length - 1) * badgeGap;
+    tableWidth = totalWidth;
     let bx = isRight ? textX - totalWidth : textX;
 
     for (let i = 0; i < focus.length; i++) {
@@ -153,28 +155,29 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
       );
       bx += bw + badgeGap;
     }
-    y += 32;
+    y += 24;
   }
 
   if (metadata.length) {
-    const sepLineLength = Math.round(columnWidth * 0.45);
-    const sepX = isRight ? textX - sepLineLength : textX;
+    const tableX = isRight ? textX - tableWidth : textX;
     elements.push(
       group({ filter: `url(#${GLOW_ID})` }, [
         decorativeLine({
-          x: sepX,
+          x: tableX,
           y,
-          width: sepLineLength,
+          width: tableWidth,
           stroke: `url(#${FADE_ID})`,
           strokeWidth: 1,
           opacity: 0.5,
         }),
       ])
     );
-    y += 20;
+    y += 26;
 
     for (let i = 0; i < metadata.length; i++) {
-      elements.push(metaItem(metadata[i].label, metadata[i].value, textX, y + i * 20, theme, palette, isRight));
+      const { label, value } = metadata[i];
+      const position = { left: tableX, right: tableX + tableWidth, y: y + i * 20 };
+      elements.push(metaItem(label, value, position, theme, palette));
     }
   }
 
@@ -183,11 +186,9 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
 
 function resolveColor(value, modeTokens, legacyColors, fallback) {
   if (!value) return fallback;
-  // Try mode tokens first (covers both token names and hex pass-through)
   try {
     return resolveTokenValue(value, modeTokens);
   } catch {
-    // Fall back to legacy colors map (for generators that still use the old 7-key map)
     return legacyColors[value] ?? value;
   }
 }
@@ -203,7 +204,7 @@ async function buildVariant(config, variant, theme) {
 
   const background = resolveColor(variantColors.background, modeTokens, colors, colors.background);
   const accent = resolveColor(variantColors.accent, modeTokens, colors, colors.accentPrimary);
-  const body = resolveColor(variantColors.body, modeTokens, colors, variant === 'light' ? '#1F1E1D' : colors.textSecondary);
+  const body = resolveColor(variantColors.body, modeTokens, colors, colors.textSecondary);
   const palette = { background, accent, body };
 
   const strokeColor = resolveColor(stroke?.color, modeTokens, colors, colors.border);

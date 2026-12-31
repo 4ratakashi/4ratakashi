@@ -19,7 +19,11 @@
 </div>
 
 <div align="center">
-  <img src="./generated/intro-about.svg" alt="About" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/intro-about/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./generated/intro-about/light.svg">
+  <img src="./generated/intro-about/light.svg" alt="About" width="100%">
+</picture>
 </div>
 
 <br /><div align="center">
