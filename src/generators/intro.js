@@ -78,18 +78,34 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
   const elements = [];
   let y = paddingY;
 
-if (tagline) {
-  elements.push(
-    text({ x: textX, y, content: tagline, fontFamily: typography.editorial.family, fontSize: 28, fontWeight: '700', fill: palette.accent, letterSpacing: 3, textAnchor })
-  );
-  y += config.taglineGap ?? 23;
-  elements.push(
-    group({ filter: `url(#${GLOW_ID})` }, [
-      decorativeLine({ x: lineX, y, width: lineLength, stroke: `url(#${FADE_ID})`, strokeWidth: 1.5 }),
-    ])
-  );
-  y += 28;
-}
+  if (tagline) {
+    elements.push(
+      text({
+        x: textX,
+        y,
+        content: tagline,
+        fontFamily: typography.editorial.family,
+        fontSize: 28,
+        fontWeight: '700',
+        fill: palette.accent,
+        letterSpacing: 3,
+        textAnchor,
+      })
+    );
+    y += config.taglineGap ?? 23;
+    elements.push(
+      group({ filter: `url(#${GLOW_ID})` }, [
+        decorativeLine({
+          x: lineX,
+          y,
+          width: lineLength,
+          stroke: `url(#${FADE_ID})`,
+          strokeWidth: 1.5,
+        }),
+      ])
+    );
+    y += 28;
+  }
 
   for (const line of bio) {
     elements.push(

@@ -147,7 +147,17 @@ async function buildLayer(layer, index, variant, modeTokens) {
   } else if (type === 'text') {
     element = {
       tag: 'text',
-      attrs: { x: layer.x ?? 0, y: layer.y ?? 0, 'font-size': layer.fontSize ?? 14, 'font-family': layer.fontFamily ?? 'sans-serif', fill: resolveFill(layer.fill, modeTokens), ...filterAttr },
+      attrs: {
+        x: layer.x ?? 0,
+        y: layer.y ?? 0,
+        'font-size': layer.fontSize ?? 14,
+        'font-family': layer.fontFamily ?? 'sans-serif',
+        'font-weight': layer.fontWeight,
+        'letter-spacing': layer.letterSpacing,
+        'text-anchor': layer.textAnchor,
+        fill: resolveFill(layer.fill, modeTokens),
+        ...filterAttr,
+      },
       children: [{ text: String(layer.content ?? '') }],
     };
   } else if (type === 'image') {
@@ -209,42 +219,35 @@ async function buildLayer(layer, index, variant, modeTokens) {
     const iy = layer.y ?? 0;
     const scale = size / 24;
 
-const baseTransform = flipX
-  ? `translate(${ix + size}, ${iy}) scale(-${scale}, ${scale})`
-  : `translate(${ix}, ${iy}) scale(${scale})`;
+    const baseTransform = flipX
+      ? `translate(${ix + size}, ${iy}) scale(-${scale}, ${scale})`
+      : `translate(${ix}, ${iy}) scale(${scale})`;
 
-const pad = layer.padding ?? Math.round(size * 0.33);
-const backdrop = layer.tile
-  ? [{
-      tag: 'rect',
-      attrs: { x: ix - pad, y: iy - pad, width: size + pad * 2, height: size + pad * 2, rx: pad, fill: resolveFill(layer.tile, modeTokens) },
-    }]
-  : [];
+    const pad = layer.padding ?? Math.round(size * 0.33);
+    const backdrop = layer.tile
+      ? [{
+          tag: 'rect',
+          attrs: { x: ix - pad, y: iy - pad, width: size + pad * 2, height: size + pad * 2, rx: pad, fill: resolveFill(layer.tile, modeTokens) },
+        }]
+      : [];
 
-element = {
-  tag: 'g',
-  attrs: { opacity: layer.opacity, ...filterAttr },
-  children: [
-    ...backdrop,
-    {
+    element = {
       tag: 'g',
-      attrs: { transform: baseTransform },
-      children: paths.map((d) => ({ tag: 'path', attrs: { d, fill: resolveFill(layer.fill, modeTokens) } })),
-    },
-  ],
-};
-}
+      attrs: { opacity: layer.opacity, ...filterAttr },
+      children: [
+        ...backdrop,
+        {
+          tag: 'g',
+          attrs: { transform: baseTransform },
+          children: paths.map((d) => ({ tag: 'path', attrs: { d, fill: resolveFill(layer.fill, modeTokens) } })),
+        },
+      ],
+    };
+  }
+
   return { element, filterDef };
 }
 
-/**
- * Draws decoration layers for one variant.
- *
- * @param {Array} layersDef - The "layers" array from generator config.
- * @param {string} variant - "dark" or "light".
- * @param {object} theme - Resolved theme (from resolveTheme).
- * @returns {Promise<{ elements: Array, filterDefs: Array }>}
- */
 export async function drawLayers(layersDef, variant, theme) {
   if (!layersDef || layersDef.length === 0) return { elements: [], filterDefs: [] };
 
