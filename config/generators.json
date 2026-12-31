@@ -98,9 +98,10 @@
     "height": 400,
     "radius": 24,
     "scale": 1.25,
+    "taglineGap": 22,
     "stroke": {
       "width": 3,
-      "color": "border"
+      "color": "borderSubtle"
     },
     "padding": {
       "x": 72,
@@ -109,23 +110,63 @@
     "variants": {
       "dark": {
         "image": null,
-        "imageFade": false,
         "colors": {
-          "background": "#0D1117",
-          "accent": "#C62832",
-          "body": "#AAA2A2"
+          "background": "background",
+          "accent": "accentPrimary",
+          "body": "textSecondary"
         }
       },
       "light": {
-        "image": "assets/images/About.webp",
-        "imageFade": true,
+        "image": null,
         "colors": {
-          "background": "#E4E1DC",
-          "accent": "#E43031",
-          "body": "#686564"
+          "background": "background",
+          "accent": "accentPrimary",
+          "body": "textSecondary"
         }
       }
     },
+    "layers": [
+      {
+        "type": "circle",
+        "cx": 268,
+        "cy": 210,
+        "r": 185,
+        "fill": "graphicDarkRed",
+        "only": "dark",
+        "effects": {
+          "saturate": 0.65,
+          "brightness": 0.55
+        }
+      },
+      {
+        "type": "circle",
+        "cx": 268,
+        "cy": 210,
+        "r": 185,
+        "fill": "graphicRed",
+        "only": "light",
+        "effects": {
+          "saturate": 0.85,
+          "brightness": 0.82
+        }
+      },
+      {
+        "type": "image",
+        "src": "assets/decorations/alexander-pride-extended.webp",
+        "x": -72,
+        "y": -450,
+        "width": 1200,
+        "height": 1200,
+        "preserveAspectRatio": "xMinYMax meet",
+        "effects": {
+          "shadow": {
+            "dx": 20,
+            "dy": 0,
+            "color": "graphicBlack"
+          }
+        }
+      }
+    ],
     "text": {
       "tagline": "ARATAKASHI IYAMIZU",
       "bio": [
