@@ -70,7 +70,7 @@
         "preserveAspectRatio": "xMinYMax meet",
         "effects": {
           "shadow": {
-            "dx": 25,
+            "dx": 20,
             "dy": 0,
             "blur": 0,
             "color": "graphicBlack"
