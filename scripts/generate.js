@@ -10,6 +10,7 @@ import { generateSection } from '../src/generators/section.js';
 registerGenerator('banner', generateBanner);
 registerGenerator('introPhilosophy', generateIntro);
 registerGenerator('introAbout', generateIntro);
+registerGenerator('introSkills', generateIntro);
 registerGenerator('statistics', generateStatistics);
 registerGenerator('contributions', generateContributions);
 registerGenerator('sectionAbout', generateSection);

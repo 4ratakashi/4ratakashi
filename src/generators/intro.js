@@ -93,20 +93,19 @@ function buildContent(config, theme, palette, { paddingX, paddingY, columnWidth 
       })
     );
     y += config.taglineGap ?? 23;
+    elements.push(
+      group({ filter: `url(#${GLOW_ID})` }, [
+        decorativeLine({
+          x: lineX,
+          y,
+          width: lineLength,
+          stroke: `url(#${FADE_ID})`,
+          strokeWidth: 1.5,
+        }),
+      ])
+    );
+    y += 28;
   }
-
-  elements.push(
-    group({ filter: `url(#${GLOW_ID})` }, [
-      decorativeLine({
-        x: lineX,
-        y,
-        width: lineLength,
-        stroke: `url(#${FADE_ID})`,
-        strokeWidth: 1.5,
-      }),
-    ])
-  );
-  y += 28;
 
   for (const line of bio) {
     elements.push(
