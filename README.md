@@ -33,32 +33,11 @@
   <img src="./generated/section-skills/light.svg" alt="SKILLS · 技能" width="100%">
 </picture>
 </div>
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
-<sub><b>01 / ENGINEERING &amp; WEB</b></sub><br /><br />
-<img src="https://skillicons.dev/icons?i=ts,js,go,php,nextjs,react,tailwind,laravel,nestjs,prisma" alt="TypeScript, JavaScript, Go, PHP, Next.js, React, Tailwind CSS, Laravel, NestJS and Prisma" /><br />
-<sub>TypeScript · JavaScript · Go · PHP · Next.js · React · Inertia.js · Tailwind CSS · Laravel · NestJS · Prisma</sub>
-</td>
-<td width="50%" valign="top">
-<sub><b>02 / DATA, INFRA &amp; AI</b></sub><br /><br />
-<img src="https://skillicons.dev/icons?i=postgres,mysql,redis,docker,ollama" alt="PostgreSQL, MySQL, Redis, Docker and Ollama" /><br />
-<sub>PostgreSQL · MySQL · Redis · Docker · Ollama (Local LLMs) · Gemini · Groq · OpenRouter APIs · REST &amp; Webhooks</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<sub><b>03 / SYSTEMS &amp; WORKFLOW</b></sub><br /><br />
-<img src="https://skillicons.dev/icons?i=linux,git,github,vercel,bash" alt="Linux, Git, GitHub, Vercel and Bash" /><br />
-<sub>Arch Linux · Hyprland (Wayland) · Git · Vercel · Multi-Agent CLI Workflows</sub>
-</td>
-<td width="50%" valign="top">
-<sub><b>04 / DESIGN, VISUAL &amp; 3D</b></sub><br /><br />
-<img src="https://skillicons.dev/icons?i=figma,ps,ai,blender" alt="Figma, Adobe Photoshop, Adobe Illustrator and Blender" /><br />
-<sub>Figma · Adobe Photoshop · Adobe Illustrator · Blender · Clip Studio Paint · Inkscape · UI/UX · Typography Systems</sub>
-</td>
-</tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/intro-skills/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./generated/intro-skills/light.svg">
+  <img src="./generated/intro-skills/light.svg" alt="Skills: TypeScript, JavaScript, Go, PHP, Next.js, React, Tailwind CSS, Laravel, NestJS, PostgreSQL, MySQL, Redis, Docker, Linux and Figma" width="100%">
+</picture>
 <div align="center">
 
 <div align="center">
