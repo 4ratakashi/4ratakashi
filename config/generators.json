@@ -277,7 +277,8 @@
         "y": 110,
         "size": 56,
         "fill": "accentPrimary",
-        "opacity": 0.65
+        "opacity": 0.65,
+        "float": true
       },
       {
         "type": "icon",
@@ -286,7 +287,8 @@
         "y": 380,
         "size": 56,
         "fill": "accentPrimaryHover",
-        "opacity": 0.65
+        "opacity": 0.65,
+        "float": true
       },
       {
         "type": "icon",
@@ -295,7 +297,8 @@
         "y": 400,
         "size": 56,
         "fill": "accentPrimary",
-        "opacity": 0.65
+        "opacity": 0.65,
+        "float": true
       },
       {
         "type": "icon",
@@ -304,7 +307,8 @@
         "y": 610,
         "size": 56,
         "fill": "accentPrimaryHover",
-        "opacity": 0.65
+        "opacity": 0.65,
+        "float": true
       },
       {
         "type": "icon",
@@ -313,7 +317,8 @@
         "y": 720,
         "size": 56,
         "fill": "accentPrimary",
-        "opacity": 0.65
+        "opacity": 0.65,
+        "float": true
       },
       {
         "type": "image",
@@ -337,7 +342,8 @@
         "x": 150,
         "y": 200,
         "size": 76,
-        "fill": "accentPrimaryHover"
+        "fill": "accentPrimaryHover",
+        "float": true
       },
       {
         "type": "icon",
@@ -345,7 +351,8 @@
         "x": 390,
         "y": 130,
         "size": 76,
-        "fill": "accentPrimary"
+        "fill": "accentPrimary",
+        "float": true
       },
       {
         "type": "icon",
@@ -353,7 +360,8 @@
         "x": 820,
         "y": 150,
         "size": 76,
-        "fill": "accentPrimaryHover"
+        "fill": "accentPrimaryHover",
+        "float": true
       },
       {
         "type": "icon",
@@ -361,7 +369,8 @@
         "x": 1060,
         "y": 250,
         "size": 76,
-        "fill": "accentPrimary"
+        "fill": "accentPrimary",
+        "float": true
       },
       {
         "type": "icon",
@@ -369,7 +378,8 @@
         "x": 90,
         "y": 460,
         "size": 76,
-        "fill": "accentPrimaryHover"
+        "fill": "accentPrimaryHover",
+        "float": true
       },
       {
         "type": "icon",
@@ -377,7 +387,8 @@
         "x": 1080,
         "y": 530,
         "size": 76,
-        "fill": "accentPrimary"
+        "fill": "accentPrimary",
+        "float": true
       },
       {
         "type": "icon",
@@ -385,7 +396,8 @@
         "x": 110,
         "y": 790,
         "size": 76,
-        "fill": "accentPrimaryHover"
+        "fill": "accentPrimaryHover",
+        "float": true
       },
       {
         "type": "icon",
@@ -393,7 +405,8 @@
         "x": 1040,
         "y": 900,
         "size": 76,
-        "fill": "accentPrimary"
+        "fill": "accentPrimary",
+        "float": true
       },
       {
         "type": "icon",
@@ -401,7 +414,8 @@
         "x": 210,
         "y": 1040,
         "size": 76,
-        "fill": "accentPrimaryHover"
+        "fill": "accentPrimaryHover",
+        "float": true
       },
       {
         "type": "icon",
@@ -409,7 +423,8 @@
         "x": 960,
         "y": 1110,
         "size": 76,
-        "fill": "accentPrimary"
+        "fill": "accentPrimary",
+        "float": true
       }
     ]
   },

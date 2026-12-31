@@ -122,6 +122,26 @@ function validateLayer(layer, index) {
   }
 }
 
+function buildFloat(float, index) {
+  const options = float === true ? {} : float;
+  const { distance = 30, duration = 4 + (index % 4), delay = (index * 1.7) % duration } = options;
+
+  return {
+    tag: 'animateTransform',
+    attrs: {
+      attributeName: 'transform',
+      type: 'translate',
+      values: `0 0; 0 ${-distance}; 0 0`,
+      keyTimes: '0;0.5;1',
+      calcMode: 'spline',
+      keySplines: '0.45 0 0.55 1;0.45 0 0.55 1',
+      dur: `${duration}s`,
+      begin: `-${delay.toFixed(2)}s`,
+      repeatCount: 'indefinite',
+    },
+  };
+}
+
 async function buildLayer(layer, index, variant, modeTokens) {
   validateLayer(layer, index);
 
@@ -236,6 +256,7 @@ async function buildLayer(layer, index, variant, modeTokens) {
       attrs: { opacity: layer.opacity, ...filterAttr },
       children: [
         ...backdrop,
+        ...(layer.float ? [buildFloat(layer.float, index)] : []),
         {
           tag: 'g',
           attrs: { transform: baseTransform },
