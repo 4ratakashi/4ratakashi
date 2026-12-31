@@ -209,17 +209,31 @@ async function buildLayer(layer, index, variant, modeTokens) {
     const iy = layer.y ?? 0;
     const scale = size / 24;
 
-    const baseTransform = flipX
-      ? `translate(${ix + size}, 0) scale(-${scale}, ${scale})`
-      : `translate(${ix}, ${iy}) scale(${scale})`;
+const baseTransform = flipX
+  ? `translate(${ix + size}, ${iy}) scale(-${scale}, ${scale})`
+  : `translate(${ix}, ${iy}) scale(${scale})`;
 
-    element = {
+const pad = layer.padding ?? Math.round(size * 0.33);
+const backdrop = layer.tile
+  ? [{
+      tag: 'rect',
+      attrs: { x: ix - pad, y: iy - pad, width: size + pad * 2, height: size + pad * 2, rx: pad, fill: resolveFill(layer.tile, modeTokens) },
+    }]
+  : [];
+
+element = {
+  tag: 'g',
+  attrs: { opacity: layer.opacity, ...filterAttr },
+  children: [
+    ...backdrop,
+    {
       tag: 'g',
-      attrs: { transform: baseTransform, ...filterAttr },
+      attrs: { transform: baseTransform },
       children: paths.map((d) => ({ tag: 'path', attrs: { d, fill: resolveFill(layer.fill, modeTokens) } })),
-    };
-  }
-
+    },
+  ],
+};
+}
   return { element, filterDef };
 }
 

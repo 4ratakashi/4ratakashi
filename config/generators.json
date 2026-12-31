@@ -196,6 +196,42 @@
       ]
     }
   },
+
+"introSkills": {
+  "enabled": true,
+  "width": 1280,
+  "height": 1280,
+  "radius": 24,
+  "stroke": { "width": 3, "color": "borderSubtle" },
+  "variants": {
+    "dark": { "colors": { "background": "background" } },
+    "light": { "colors": { "background": "surface" } }
+  },
+  "layers": [
+    { "type": "circle", "cx": 659, "cy": 669, "r": 350, "fill": "graphicDarkRed", "only": "dark" },
+    { "type": "circle", "cx": 659, "cy": 669, "r": 350, "fill": "graphicRed", "only": "light" },
+
+{ "type": "icon", "name": "nestjs", "x": 620, "y": 110, "size": 56, "fill": "accentPrimary", "opacity": 0.65 },
+{ "type": "icon", "name": "go", "x": 300, "y": 380, "size": 56, "fill": "accentPrimaryHover", "opacity": 0.65 },
+{ "type": "icon", "name": "php", "x": 960, "y": 400, "size": 56, "fill": "accentPrimary", "opacity": 0.65 },
+{ "type": "icon", "name": "mysql", "x": 200, "y": 610, "size": 56, "fill": "accentPrimaryHover", "opacity": 0.65 },
+{ "type": "icon", "name": "redis", "x": 1040, "y": 720, "size": 56, "fill": "accentPrimary", "opacity": 0.65 },
+
+{ "type": "image", "src": "assets/decorations/alexander-stand.webp", "x": -100, "y": -210, "width": 1500, "height": 1500, "effects": { "brightness": 1.6, "shadow": { "dx": 25, "dy": 0, "color": "graphicBlack" } } },
+
+{ "type": "icon", "name": "typescript", "x": 150, "y": 200, "size": 76, "fill": "accentPrimaryHover" },
+{ "type": "icon", "name": "react", "x": 390, "y": 130, "size": 76, "fill": "accentPrimary" },
+{ "type": "icon", "name": "nextdotjs", "x": 820, "y": 150, "size": 76, "fill": "accentPrimaryHover" },
+{ "type": "icon", "name": "docker", "x": 1060, "y": 250, "size": 76, "fill": "accentPrimary" },
+{ "type": "icon", "name": "javascript", "x": 90, "y": 460, "size": 76, "fill": "accentPrimaryHover" },
+{ "type": "icon", "name": "laravel", "x": 1080, "y": 530, "size": 76, "fill": "accentPrimary" },
+{ "type": "icon", "name": "tailwindcss", "x": 110, "y": 790, "size": 76, "fill": "accentPrimaryHover" },
+{ "type": "icon", "name": "linux", "x": 1040, "y": 900, "size": 76, "fill": "accentPrimary" },
+{ "type": "icon", "name": "postgresql", "x": 210, "y": 1040, "size": 76, "fill": "accentPrimaryHover" },
+{ "type": "icon", "name": "figma", "x": 960, "y": 1110, "size": 76, "fill": "accentPrimary" }
+  ]
+},
+
   "banner": {
     "enabled": true,
     "width": 1280,

@@ -12,6 +12,7 @@
       "dark": "intro-about/dark.svg",
       "light": "intro-about/light.svg"
     },
+    "introSkills": { "dark": "intro-skills/dark.svg", "light": "intro-skills/light.svg" },
     "banner": "banner.svg",
     "statistics": "statistics.svg",
     "contributions": "contributions.svg",
