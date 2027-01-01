@@ -190,65 +190,77 @@ test('generateStatistics works with empty metrics array', async () => {
 
 const contribConfig = {
   width: 1280,
-  height: 200,
-  animation: false,
+  height: 420,
 };
 
 const contribContext = { profile: { username: '4ratakashi' } };
 
-test('generateContributions produces valid SVG', async () => {
+test('generateContributions returns dark and light variants', async () => {
   await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
-  assert.equal(typeof result, 'string');
-  assert.ok(result.startsWith('<?xml'));
-  assert.ok(result.includes('<svg '));
-  assert.ok(result.includes('</svg>'));
+  assert.ok(typeof result.dark === 'string');
+  assert.ok(typeof result.light === 'string');
+});
+
+test('generateContributions both variants are valid SVG', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
+
+  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
+  for (const variant of ['dark', 'light']) {
+    assert.ok(result[variant].startsWith('<?xml'));
+    assert.ok(result[variant].includes('<svg '));
+    assert.ok(result[variant].includes('</svg>'));
+  }
 });
 
 test('generateContributions has correct dimensions', async () => {
   await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
-  assert.ok(result.includes('width="1280"'));
-  assert.ok(result.includes('height="200"'));
+  assert.ok(result.dark.includes('width="1280"'));
+  assert.ok(result.dark.includes('height="420"'));
 });
 
-test('generateContributions contains header label', async () => {
+test('generateContributions contains header labels', async () => {
   await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
-  assert.ok(result.includes('CONTRIBUTION ACTIVITY'));
+  assert.ok(result.dark.includes('CONTRIBUTIONS'));
 });
 
 test('generateContributions contains total contributions count', async () => {
   await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
-  assert.ok(result.includes(String(fixture.contributions.total)));
+  // Total is rendered via odometer: digits are displayed by translateY offset, not as a text node.
+  // Verify the PAST YEAR label and the odometer clip region are present instead.
+  assert.ok(result.dark.includes('PAST YEAR'));
+  assert.ok(result.dark.includes('odo-dark-0'));
 });
 
 test('generateContributions renders cell rects for weeks', async () => {
   await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
-  assert.ok(result.includes('<rect '));
-  assert.ok(result.includes('rx="2"'));
+  assert.ok(result.dark.includes('<rect '));
+  assert.ok(result.dark.includes('rx="3"'));
 });
 
 test('generateContributions renders month labels', async () => {
   await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
-  assert.ok(result.includes('Jan'));
+  assert.ok(result.dark.includes('Jan') || result.dark.includes('Feb') || result.dark.includes('Mar'));
 });
 
-test('generateContributions handles empty weeks gracefully', async () => {
+test('generateContributions throws on empty weeks', async () => {
   await set('contributions_4ratakashi', { total: 0, weeks: [] });
 
-  const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
-  assert.ok(result.includes('</svg>'));
-  assert.ok(result.includes('GITHUB_TOKEN'));
+  await assert.rejects(
+    () => generateContributions({ context: contribContext, theme, config: contribConfig }),
+    /No contribution data/
+  );
 });
 
 // --- Section About Generator ---

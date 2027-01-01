@@ -2,6 +2,7 @@
   "username": "4ratakashi",
   "displayName": "Aratakashi Iyamizu",
   "timezone": "Asia/Jakarta",
+  "contributions": { "dark": "contributions/dark.svg", "light": "contributions/light.svg" },
   "outputs": {
     "directory": "generated",
     "introPhilosophy": {
@@ -15,7 +16,10 @@
     "introSkills": { "dark": "intro-skills/dark.svg", "light": "intro-skills/light.svg" },
     "banner": "banner.svg",
     "statistics": "statistics.svg",
-    "contributions": "contributions.svg",
+    "contributions": {
+      "dark": "contributions/dark.svg",
+      "light": "contributions/light.svg"
+    },
     "sectionAbout": {
       "dark": "section-about/dark.svg",
       "light": "section-about/light.svg"
