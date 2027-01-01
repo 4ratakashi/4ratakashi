@@ -36,14 +36,14 @@ jobs:
 
       - name: Generate assets
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
         run: npm run generate
 
       - name: Commit generated assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add generated/banner.svg generated/statistics.svg generated/contributions.svg
+          git add generated/
           git diff --staged --quiet || git commit -m "chore(generated): update profile assets [skip ci]"
 
       - name: Push changes
