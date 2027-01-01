@@ -113,77 +113,64 @@ test('generateBanner works without text config', async () => {
 // --- Statistics ---
 
 const statsConfig = {
-  width: 800,
+  width: 1280,
   height: 300,
-  metrics: ['repositories', 'stars', 'forks', 'followers'],
 };
 
 const statsContext = { profile: { username: '4ratakashi' } };
 
-test('generateStatistics produces valid SVG', async () => {
-  await set('profile_4ratakashi', fixture.profile);
-  await set('repos_4ratakashi', fixture.repositories);
+test('generateStatistics returns dark and light variants', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateStatistics({ context: statsContext, theme, config: statsConfig });
-  assert.equal(typeof result, 'string');
-  assert.ok(result.startsWith('<?xml'));
-  assert.ok(result.includes('<svg '));
-  assert.ok(result.includes('</svg>'));
+  assert.ok(typeof result.dark === 'string');
+  assert.ok(typeof result.light === 'string');
+});
+
+test('generateStatistics both variants are valid SVG', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
+
+  const result = await generateStatistics({ context: statsContext, theme, config: statsConfig });
+  for (const variant of ['dark', 'light']) {
+    assert.ok(result[variant].startsWith('<?xml'));
+    assert.ok(result[variant].includes('<svg '));
+    assert.ok(result[variant].includes('</svg>'));
+  }
 });
 
 test('generateStatistics has correct dimensions', async () => {
-  await set('profile_4ratakashi', fixture.profile);
-  await set('repos_4ratakashi', fixture.repositories);
+  await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateStatistics({ context: statsContext, theme, config: statsConfig });
-  assert.ok(result.includes('width="800"'));
-  assert.ok(result.includes('height="300"'));
+  assert.ok(result.dark.includes('width="1280"'));
+  assert.ok(result.dark.includes('height="300"'));
 });
 
-test('generateStatistics contains surface background', async () => {
-  await set('profile_4ratakashi', fixture.profile);
-  await set('repos_4ratakashi', fixture.repositories);
+test('generateStatistics contains header labels', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateStatistics({ context: statsContext, theme, config: statsConfig });
-  assert.ok(result.includes('fill="#171419"'));
+  assert.ok(result.dark.includes('ACTIVITY STATISTICS'));
+  assert.ok(result.dark.includes('記録'));
 });
 
-test('generateStatistics contains GITHUB STATISTICS header', async () => {
-  await set('profile_4ratakashi', fixture.profile);
-  await set('repos_4ratakashi', fixture.repositories);
+test('generateStatistics contains all four metric captions', async () => {
+  await set('contributions_4ratakashi', fixture.contributions);
 
   const result = await generateStatistics({ context: statsContext, theme, config: statsConfig });
-  assert.ok(result.includes('GITHUB STATISTICS'));
+  assert.ok(result.dark.includes('DAILY AVERAGE'));
+  assert.ok(result.dark.includes('PEAK MONTH'));
+  assert.ok(result.dark.includes('ACTIVITY RATE'));
+  assert.ok(result.dark.includes('LONGEST GAP'));
 });
 
-test('generateStatistics renders metric values from fixture', async () => {
-  await set('profile_4ratakashi', fixture.profile);
-  await set('repos_4ratakashi', fixture.repositories);
+test('generateStatistics throws on empty weeks', async () => {
+  await set('contributions_4ratakashi', { total: 0, weeks: [] });
 
-  const result = await generateStatistics({ context: statsContext, theme, config: statsConfig });
-  assert.ok(result.includes(String(fixture.stats.publicRepos)));
-  assert.ok(result.includes(String(fixture.stats.totalStars)));
-});
-
-test('generateStatistics renders top languages', async () => {
-  await set('profile_4ratakashi', fixture.profile);
-  await set('repos_4ratakashi', fixture.repositories);
-
-  const result = await generateStatistics({ context: statsContext, theme, config: statsConfig });
-  assert.ok(result.includes('TOP LANGUAGES'));
-  assert.ok(result.includes(fixture.stats.topLanguages[0].language));
-});
-
-test('generateStatistics works with empty metrics array', async () => {
-  await set('profile_4ratakashi', fixture.profile);
-  await set('repos_4ratakashi', fixture.repositories);
-
-  const result = await generateStatistics({
-    context: statsContext,
-    theme,
-    config: { ...statsConfig, metrics: [] },
-  });
-  assert.ok(result.includes('</svg>'));
+  await assert.rejects(
+    () => generateStatistics({ context: statsContext, theme, config: statsConfig }),
+    /No contribution data/
+  );
 });
 
 // --- Contributions Generator ---

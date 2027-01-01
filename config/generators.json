@@ -458,14 +458,8 @@
   },
   "statistics": {
     "enabled": true,
-    "width": 800,
-    "height": 300,
-    "metrics": [
-      "repositories",
-      "stars",
-      "forks",
-      "followers"
-    ]
+    "width": 1280,
+    "height": 300
   },
   "contributions": {
     "enabled": true,
