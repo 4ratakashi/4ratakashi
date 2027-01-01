@@ -1,180 +1,186 @@
 import { buildFontCSS } from '../design/typography.js';
 import { fetchContributions } from '../data/github.js';
 import { createDocument, serialize } from '../graphics/renderer.js';
-import { rect, text, defs, style, group } from '../graphics/primitives.js';
-import { decorativeLine } from '../graphics/components.js';
+
+const PAD = 48;
+const GRID_X = 76;
+const GRID_Y = 224;
+const GAP = 5;
+const DIGIT_H = 52;
 
 const LEVEL_OPACITY = {
-  NONE: 0.08,
   FIRST_QUARTILE: 0.3,
-  SECOND_QUARTILE: 0.55,
-  THIRD_QUARTILE: 0.8,
-  FOURTH_QUARTILE: 1.0,
+  SECOND_QUARTILE: 0.52,
+  THIRD_QUARTILE: 0.76,
+  FOURTH_QUARTILE: 1,
 };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MOTION_CSS = `
+.ink { animation: ink .7s ease-out both; }
+.ember { animation: ember 3.2s ease-in-out infinite; }
+.roll { animation: roll 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ripple 6s ease-out infinite; }
+.seal { transform-box: fill-box; transform-origin: center; animation: stamp .5s cubic-bezier(.3,1.4,.5,1) 2s both; }
+@keyframes ink { from { opacity: 0; } }
+@keyframes ember { 50% { opacity: .55; } }
+@keyframes roll { from { transform: translateY(0); } }
+@keyframes ripple { 0% { opacity: .5; transform: scale(.2); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes stamp { from { opacity: 0; transform: scale(2.2) rotate(-12deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ink, .ember, .roll, .ripple, .seal { animation: none; }
+}`;
 
-const DAY_LABELS = [
-  { index: 1, label: 'M' },
-  { index: 3, label: 'W' },
-  { index: 5, label: 'F' },
-];
+const el = (tag, attrs, children = []) => ({ tag, attrs, children });
+const label = (content, attrs) => el('text', attrs, [{ text: String(content) }]);
 
-function cellColor(level, accentColor) {
-  const opacity = LEVEL_OPACITY[level] ?? LEVEL_OPACITY.NONE;
-  return { fill: accentColor, opacity };
+function summarize(days) {
+  let longest = 0;
+  let run = 0;
+  for (const day of days) {
+    run = day.count > 0 ? run + 1 : 0;
+    longest = Math.max(longest, run);
+  }
+
+  // An empty today does not break the streak yet.
+  let i = days.length - 1;
+  if (days[i]?.count === 0) i--;
+  let current = 0;
+  while (i >= 0 && days[i].count > 0) {
+    current++;
+    i--;
+  }
+
+  return { longest, current, best: Math.max(0, ...days.map((d) => d.count)) };
 }
 
-function buildGrid(weeks, { x, y, cellSize, gap, theme }) {
-  const { tokens } = theme;
-  const cells = [];
+function odometer(value, { x, y, id, fill, family }) {
+  const digits = [...String(value)];
+  const step = 24;
 
-  for (let w = 0; w < weeks.length; w++) {
-    for (let d = 0; d < weeks[w].days.length; d++) {
-      const day = weeks[w].days[d];
-      const { fill, opacity } = cellColor(day.level, tokens.colors.accentPrimary);
-      cells.push(
-        rect({
-          x: x + w * (cellSize + gap),
-          y: y + d * (cellSize + gap),
-          width: cellSize,
-          height: cellSize,
-          fill,
+  return el('g', {}, [
+    el('clipPath', { id }, [el('rect', { x, y: y - 40, width: digits.length * step, height: DIGIT_H })]),
+    el('g', { 'clip-path': `url(#${id})`, 'font-family': family, 'font-size': 44, fill, 'text-anchor': 'middle' },
+      digits.map((digit, i) =>
+        el('g', {
+          class: 'roll',
+          style: `transform: translateY(${-Number(digit) * DIGIT_H}px); animation-delay: ${i * 0.12}s`,
+        }, Array.from({ length: 10 }, (_, n) => label(n, { x: x + i * step + step / 2, y: y + n * DIGIT_H })))
+      )),
+  ]);
+}
+
+function buildStats(items, variant, colors, typography) {
+  return items.flatMap(([caption, value], i) => {
+    const x = PAD + i * 230;
+    return [
+      odometer(value, { x, y: 132, id: `odo-${variant}-${i}`, fill: colors.textPrimary, family: typography.editorial.family }),
+      label(caption, {
+        x, y: 162, fill: colors.textSecondary, 'font-family': typography.functional.family,
+        'font-size': 10, 'font-weight': 500, 'letter-spacing': 2,
+      }),
+    ];
+  });
+}
+
+function buildGrid(weeks, pitch, colors) {
+  const size = pitch - GAP;
+
+  return weeks.map((week, w) =>
+    el('g', { class: 'ink', style: `animation-delay: ${(w * 0.025).toFixed(3)}s` },
+      week.days.map((day) => {
+        const opacity = LEVEL_OPACITY[day.level];
+        const cell = el('rect', {
+          x: GRID_X + w * pitch,
+          y: GRID_Y + new Date(day.date).getUTCDay() * pitch,
+          width: size,
+          height: size,
+          rx: 3,
+          fill: opacity ? colors.accentPrimary : colors.borderSubtle,
           opacity,
-          rx: 2,
-        })
-      );
-    }
-  }
-
-  return group({}, cells);
+        });
+        if (day.level !== 'FOURTH_QUARTILE') return cell;
+        return el('g', { class: 'ember', style: `animation-delay: ${(w % 8) * 0.4}s` }, [cell]);
+      })));
 }
 
-function buildMonthLabels(weeks, { x, y, cellSize, gap, theme }) {
-  const { tokens, typography } = theme;
-  const labels = [];
-  let lastMonth = -1;
+function buildAxis(weeks, pitch, colors, family) {
+  const attrs = { fill: colors.textSecondary, 'font-family': family, 'font-size': 10, 'font-weight': 500 };
 
-  for (let w = 0; w < weeks.length; w++) {
-    if (!weeks[w].days.length) continue;
-    const month = new Date(weeks[w].days[0].date).getMonth();
-    if (month !== lastMonth) {
-      labels.push(
-        text({
-          x: x + w * (cellSize + gap),
-          y,
-          content: MONTH_NAMES[month],
-          fontFamily: typography.functional.family,
-          fontSize: 9,
-          fontWeight: '500',
-          fill: tokens.colors.textSecondary,
-          dominantBaseline: 'auto',
-        })
-      );
-      lastMonth = month;
-    }
-  }
+  const starts = [];
+  weeks.forEach((week, w) => {
+    const month = new Date(week.days[0].date).getUTCMonth();
+    if (starts.at(-1)?.month !== month) starts.push({ month, w });
+  });
 
-  return group({}, labels);
+  const months = starts
+    .filter(({ w }, i) => (starts[i + 1]?.w ?? weeks.length) - w >= 3)
+    .map(({ month, w }) => label(MONTHS[month], { ...attrs, x: GRID_X + w * pitch, y: GRID_Y - 10 }));
+
+  const days = [[1, 'M'], [3, 'W'], [5, 'F']].map(([row, name]) =>
+    label(name, { ...attrs, x: PAD, y: GRID_Y + row * pitch + pitch / 2 }));
+
+  return [...months, ...days];
 }
 
-function buildDayLabels({ x, y, cellSize, gap, theme }) {
-  const { tokens, typography } = theme;
-  return group(
-    {},
-    DAY_LABELS.map(({ index, label }) =>
-      text({
-        x,
-        y: y + index * (cellSize + gap) + cellSize / 2,
-        content: label,
-        fontFamily: typography.functional.family,
-        fontSize: 9,
-        fontWeight: '500',
-        fill: tokens.colors.textSecondary,
-        textAnchor: 'middle',
-        dominantBaseline: 'middle',
-      })
-    )
-  );
+function buildVariant(variant, { width, height }, theme, contributions, fontCSS) {
+  const colors = theme.tokens.modes[variant];
+  const { typography } = theme;
+  const weeks = contributions.weeks.filter((week) => week.days.length);
+  const stats = summarize(weeks.flatMap((week) => week.days));
+  const pitch = (width - GRID_X - PAD + GAP) / weeks.length;
+  const chinese = typography.chinese.family ?? typography.editorial.family;
+
+  const ripples = [0, 2, 4].map((delay) =>
+    el('circle', {
+      class: 'ripple', style: `animation-delay: ${delay}s`,
+      cx: 120, cy: 120, r: 110, fill: 'none', stroke: colors.accentPrimary, 'stroke-width': 1,
+    }));
+
+  return serialize(createDocument(width, height, [
+    el('style', {}, [{ text: `${fontCSS}\n${MOTION_CSS}` }]),
+    el('clipPath', { id: `card-${variant}` }, [el('rect', { width, height, rx: 24 })]),
+    el('g', { 'clip-path': `url(#card-${variant})` }, [
+      el('rect', { width, height, fill: colors.background }),
+      ...ripples,
+      label('足迹', { x: PAD, y: 66, fill: colors.accentPrimary, 'font-family': chinese, 'font-size': 38 }),
+      label('CONTRIBUTIONS', {
+        x: PAD + 96, y: 62, fill: colors.textPrimary,
+        'font-family': typography.editorial.family, 'font-size': 26, 'letter-spacing': 5,
+      }),
+      ...buildStats([
+        ['PAST YEAR', contributions.total],
+        ['LONGEST STREAK', stats.longest],
+        ['CURRENT STREAK', stats.current],
+        ['BEST DAY', stats.best],
+      ], variant, colors, typography),
+      el('line', { x1: PAD, y1: 186, x2: width - PAD, y2: 186, stroke: colors.borderSubtle }),
+      ...buildAxis(weeks, pitch, colors, typography.functional.family),
+      ...buildGrid(weeks, pitch, colors),
+      el('g', { class: 'seal' }, [
+        el('rect', { x: width - PAD - 60, y: 40, width: 60, height: 60, rx: 6, fill: colors.accentPrimary }),
+        label('静', {
+          x: width - PAD - 30, y: 85, fill: colors.background, 'text-anchor': 'middle',
+          'font-family': chinese, 'font-size': 42,
+        }),
+      ]),
+    ]),
+    el('rect', {
+      x: 1.5, y: 1.5, width: width - 3, height: height - 3, rx: 22.5,
+      fill: 'none', stroke: colors.borderSubtle, 'stroke-width': 3,
+    }),
+  ]));
 }
 
 export async function generateContributions({ context, theme, config }) {
-  const { width, height } = config;
-  const { tokens, typography } = theme;
-  const { profile } = context;
+  const [contributions, fontCSS] = await Promise.all([
+    fetchContributions(context.profile.username),
+    buildFontCSS(theme),
+  ]);
+  if (!contributions.weeks.length) throw new Error('No contribution data. Is GITHUB_TOKEN set?');
 
-  const contributions = await fetchContributions(profile.username);
-  const fontCSS = await buildFontCSS(theme);
-
-  const pad = 40;
-  const headerY = 44;
-  const dividerY = 62;
-
-  const cellSize = 10;
-  const gap = 3;
-  const dayLabelX = pad + 10;
-  const gridX = pad + 24;
-  const gridY = 78;
-  const monthLabelY = gridY + 7 * (cellSize + gap) + 14;
-
-  const totalLabel = contributions.total > 0
-    ? `${contributions.total} contributions`
-    : 'No contribution data';
-
-  const children = [
-    defs([...(fontCSS ? [style(fontCSS)] : [])]),
-
-    rect({ x: 0, y: 0, width, height, fill: tokens.colors.surface }),
-    rect({
-      x: 0.5, y: 0.5,
-      width: width - 1, height: height - 1,
-      fill: 'none', stroke: tokens.colors.border, strokeWidth: 1,
-    }),
-
-    text({
-      x: pad, y: headerY,
-      content: 'CONTRIBUTION ACTIVITY',
-      fontFamily: typography.functional.family,
-      fontSize: 10, fontWeight: '500',
-      fill: tokens.colors.textSecondary,
-      letterSpacing: 3, dominantBaseline: 'auto',
-    }),
-
-    text({
-      x: width - pad, y: headerY,
-      content: totalLabel,
-      fontFamily: typography.functional.family,
-      fontSize: 10, fontWeight: '500',
-      fill: tokens.colors.accentSecondary,
-      textAnchor: 'end', dominantBaseline: 'auto',
-    }),
-
-    decorativeLine({
-      x: pad, y: dividerY,
-      width: width - pad * 2,
-      stroke: tokens.colors.border, strokeWidth: 1,
-    }),
-  ];
-
-  if (contributions.weeks.length > 0) {
-    children.push(
-      buildDayLabels({ x: dayLabelX, y: gridY, cellSize, gap, theme }),
-      buildGrid(contributions.weeks, { x: gridX, y: gridY, cellSize, gap, theme }),
-      buildMonthLabels(contributions.weeks, { x: gridX, y: monthLabelY, cellSize, gap, theme })
-    );
-  } else {
-    children.push(
-      text({
-        x: width / 2, y: height / 2,
-        content: 'Contribution data requires GITHUB_TOKEN.',
-        fontFamily: typography.functional.family,
-        fontSize: 11, fontWeight: '500',
-        fill: tokens.colors.textSecondary,
-        textAnchor: 'middle', dominantBaseline: 'middle',
-      })
-    );
-  }
-
-  const doc = createDocument(width, height, children);
-  return serialize(doc);
+  return {
+    dark: buildVariant('dark', config, theme, contributions, fontCSS),
+    light: buildVariant('light', config, theme, contributions, fontCSS),
+  };
 }

@@ -470,8 +470,7 @@
   "contributions": {
     "enabled": true,
     "width": 1280,
-    "height": 200,
-    "animation": false
+    "height": 420
   },
   "sectionAbout": {
     "enabled": true,

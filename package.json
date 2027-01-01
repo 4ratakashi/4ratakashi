@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "generate": "node scripts/generate.js",
+    "generate": "node --env-file-if-exists=.env scripts/generate.js",
     "validate": "node --test tests/*.test.js",
     "test": "node --test tests/*.test.js"
   },
