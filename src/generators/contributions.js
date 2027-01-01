@@ -14,21 +14,50 @@ const LEVEL_OPACITY = {
   THIRD_QUARTILE: 0.76,
   FOURTH_QUARTILE: 1,
 };
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+// Animation timing sequence (seconds):
+// 0.0s  — background + border fade in
+// 0.3s  — header text draws in
+// 0.5s  — separator line draws
+// 0.7s  — stat counters roll
+// 0.9s  — contribution grid bleeds in (staggered per column)
+// 2.0s  — hanko seal stamps
+// loop  — ripples, ember glow, grain ambient
+
 const MOTION_CSS = `
-.ink { animation: ink .7s ease-out both; }
+.bg-fade { animation: bg-fade .6s ease-out both; }
+.border-fade { animation: bg-fade .8s ease-out both; }
+.header-draw { opacity: 0; animation: header-draw .7s ease-out .3s both; }
+.line-draw { stroke-dashoffset: 1200; animation: line-draw .6s ease-out .5s both; }
+.stat-block { animation: stat-fade .5s ease-out both; }
+.ink { animation: ink-bleed .5s ease-out both; }
 .ember { animation: ember 3.2s ease-in-out infinite; }
+.ember-glow { animation: ember-glow 3.2s ease-in-out infinite; }
 .roll { animation: roll 1.6s cubic-bezier(.2,.8,.2,1) both; }
-.ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ripple 6s ease-out infinite; }
-.seal { transform-box: fill-box; transform-origin: center; animation: stamp .5s cubic-bezier(.3,1.4,.5,1) 2s both; }
-@keyframes ink { from { opacity: 0; } }
+.seal { transform-box: fill-box; transform-origin: center; animation: stamp .55s cubic-bezier(.3,1.6,.4,1) 2s both; }
+.seal-spread { opacity: 0; transform-box: fill-box; transform-origin: center; animation: seal-spread .4s ease-out 2.45s both; }
+
+@keyframes bg-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes header-draw { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes line-draw { to { stroke-dashoffset: 0; } }
+@keyframes stat-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ink-bleed { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
 @keyframes ember { 50% { opacity: .55; } }
+@keyframes ember-glow { 50% { opacity: .7; } }
 @keyframes roll { from { transform: translateY(0); } }
-@keyframes ripple { 0% { opacity: .5; transform: scale(.2); } 100% { opacity: 0; transform: scale(1); } }
-@keyframes stamp { from { opacity: 0; transform: scale(2.2) rotate(-12deg); } }
+@keyframes stamp { from { opacity: 0; transform: scale(2.4) rotate(-14deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+@keyframes seal-spread { from { opacity: .35; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .ink, .ember, .roll, .ripple, .seal { animation: none; }
+  .bg-fade, .border-fade, .header-draw, .line-draw, .stat-block,
+  .ink, .ember, .ember-glow, .roll, .seal, .seal-spread {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
 }`;
 
 const el = (tag, attrs, children = []) => ({ tag, attrs, children });
@@ -42,7 +71,6 @@ function summarize(days) {
     longest = Math.max(longest, run);
   }
 
-  // An empty today does not break the streak yet.
   let i = days.length - 1;
   if (days[i]?.count === 0) i--;
   let current = 0;
@@ -54,17 +82,17 @@ function summarize(days) {
   return { longest, current, best: Math.max(0, ...days.map((d) => d.count)) };
 }
 
-function odometer(value, { x, y, id, fill, family }) {
+function odometer(value, { x, y, id, fill, family, delay }) {
   const digits = [...String(value)];
   const step = 24;
 
-  return el('g', {}, [
+  return el('g', { class: 'stat-block', style: `animation-delay: ${delay}s` }, [
     el('clipPath', { id }, [el('rect', { x, y: y - 40, width: digits.length * step, height: DIGIT_H })]),
     el('g', { 'clip-path': `url(#${id})`, 'font-family': family, 'font-size': 44, fill, 'text-anchor': 'middle' },
       digits.map((digit, i) =>
         el('g', {
           class: 'roll',
-          style: `transform: translateY(${-Number(digit) * DIGIT_H}px); animation-delay: ${i * 0.12}s`,
+          style: `transform: translateY(${-Number(digit) * DIGIT_H}px); animation-delay: ${delay + i * 0.12}s`,
         }, Array.from({ length: 10 }, (_, n) => label(n, { x: x + i * step + step / 2, y: y + n * DIGIT_H })))
       )),
   ]);
@@ -73,12 +101,15 @@ function odometer(value, { x, y, id, fill, family }) {
 function buildStats(items, variant, colors, typography) {
   return items.flatMap(([caption, value], i) => {
     const x = PAD + i * 230;
+    const delay = 0.7 + i * 0.08;
     return [
-      odometer(value, { x, y: 132, id: `odo-${variant}-${i}`, fill: colors.textPrimary, family: typography.editorial.family }),
-      label(caption, {
-        x, y: 162, fill: colors.textSecondary, 'font-family': typography.functional.family,
-        'font-size': 10, 'font-weight': 500, 'letter-spacing': 2,
-      }),
+      odometer(value, { x, y: 132, id: `odo-${variant}-${i}`, fill: colors.textPrimary, family: typography.editorial.family, delay }),
+      el('g', { class: 'stat-block', style: `animation-delay: ${delay + 0.05}s` }, [
+        label(caption, {
+          x, y: 162, fill: colors.textSecondary, 'font-family': typography.functional.family,
+          'font-size': 10, 'font-weight': 500, 'letter-spacing': 2,
+        }),
+      ]),
     ];
   });
 }
@@ -87,7 +118,10 @@ function buildGrid(weeks, pitch, colors) {
   const size = pitch - GAP;
 
   return weeks.map((week, w) =>
-    el('g', { class: 'ink', style: `animation-delay: ${(w * 0.025).toFixed(3)}s` },
+    el('g', {
+      class: 'ink',
+      style: `transform-origin: ${GRID_X + w * pitch}px ${GRID_Y}px; animation-delay: ${(0.9 + w * 0.022).toFixed(3)}s`,
+    },
       week.days.map((day) => {
         const opacity = LEVEL_OPACITY[day.level];
         const cell = el('rect', {
@@ -99,8 +133,24 @@ function buildGrid(weeks, pitch, colors) {
           fill: opacity ? colors.accentPrimary : colors.borderSubtle,
           opacity,
         });
+
         if (day.level !== 'FOURTH_QUARTILE') return cell;
-        return el('g', { class: 'ember', style: `animation-delay: ${(w % 8) * 0.4}s` }, [cell]);
+
+        return el('g', { class: 'ember', style: `animation-delay: ${(w % 8) * 0.4}s` }, [
+          el('rect', {
+            x: GRID_X + w * pitch - 2,
+            y: GRID_Y + new Date(day.date).getUTCDay() * pitch - 2,
+            width: size + 4,
+            height: size + 4,
+            rx: 4,
+            fill: colors.accentPrimary,
+            opacity: 0.35,
+            filter: 'url(#glow-ember)',
+            class: 'ember-glow',
+            style: `animation-delay: ${(w % 8) * 0.4 + 0.2}s`,
+          }),
+          cell,
+        ]);
       })));
 }
 
@@ -123,6 +173,29 @@ function buildAxis(weeks, pitch, colors, family) {
   return [...months, ...days];
 }
 
+function buildDefs(colors) {
+  return el('defs', {}, [
+    // Ember glow filter for FOURTH_QUARTILE cells
+    el('filter', { id: 'glow-ember', x: '-50%', y: '-50%', width: '200%', height: '200%' }, [
+      el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 3, result: 'blur' }),
+      el('feMerge', {}, [
+        el('feMergeNode', { in: 'blur' }),
+        el('feMergeNode', { in: 'blur' }),
+        el('feMergeNode', { in: 'SourceGraphic' }),
+      ]),
+    ]),
+    // Washi grain texture (static, very subtle)
+    el('filter', { id: 'grain' }, [
+      el('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.65', numOctaves: 3, stitchTiles: 'stitch', result: 'noise' }),
+      el('feColorMatrix', { type: 'saturate', values: 0, in: 'noise', result: 'gray' }),
+      el('feBlend', { in: 'SourceGraphic', in2: 'gray', mode: 'overlay', result: 'blended' }),
+      el('feComponentTransfer', { in: 'blended' }, [
+        el('feFuncA', { type: 'linear', slope: 0.04 }),
+      ]),
+    ]),
+  ]);
+}
+
 function buildVariant(variant, { width, height }, theme, contributions, fontCSS) {
   const colors = theme.tokens.modes[variant];
   const { typography } = theme;
@@ -130,44 +203,91 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
   const stats = summarize(weeks.flatMap((week) => week.days));
   const pitch = (width - GRID_X - PAD + GAP) / weeks.length;
   const chinese = typography.chinese.family ?? typography.editorial.family;
+  const lineWidth = width - PAD * 2;
 
-  const ripples = [0, 2, 4].map((delay) =>
-    el('circle', {
-      class: 'ripple', style: `animation-delay: ${delay}s`,
-      cx: 120, cy: 120, r: 110, fill: 'none', stroke: colors.accentPrimary, 'stroke-width': 1,
-    }));
+
+
+  const sealX = width - PAD - 60;
 
   return serialize(createDocument(width, height, [
+    buildDefs(colors),
     el('style', {}, [{ text: `${fontCSS}\n${MOTION_CSS}` }]),
     el('clipPath', { id: `card-${variant}` }, [el('rect', { width, height, rx: 24 })]),
     el('g', { 'clip-path': `url(#card-${variant})` }, [
-      el('rect', { width, height, fill: colors.background }),
-      ...ripples,
-      label('足迹', { x: PAD, y: 66, fill: colors.accentPrimary, 'font-family': chinese, 'font-size': 38 }),
-      label('CONTRIBUTIONS', {
-        x: PAD + 96, y: 62, fill: colors.textPrimary,
-        'font-family': typography.editorial.family, 'font-size': 26, 'letter-spacing': 5,
+
+      // Background
+      el('rect', { class: 'bg-fade', width, height, fill: colors.background }),
+
+      // Grain texture overlay
+      el('rect', { width, height, fill: colors.textPrimary, opacity: 0.03, filter: 'url(#grain)' }),
+
+      // Header — character + title
+      label('足迹', {
+        class: 'header-draw',
+        x: PAD, y: 66,
+        fill: colors.accentPrimary,
+        'font-family': chinese,
+        'font-size': 38,
       }),
+      label('CONTRIBUTIONS', {
+        class: 'header-draw',
+        style: 'animation-delay: 0.38s',
+        x: PAD + 96, y: 62,
+        fill: colors.textPrimary,
+        'font-family': typography.editorial.family,
+        'font-size': 26,
+        'letter-spacing': 5,
+      }),
+
+      // Stats
       ...buildStats([
         ['PAST YEAR', contributions.total],
         ['LONGEST STREAK', stats.longest],
         ['CURRENT STREAK', stats.current],
         ['BEST DAY', stats.best],
       ], variant, colors, typography),
-      el('line', { x1: PAD, y1: 186, x2: width - PAD, y2: 186, stroke: colors.borderSubtle }),
+
+      // Separator line — drawn left to right
+      el('line', {
+        class: 'line-draw',
+        x1: PAD, y1: 186,
+        x2: PAD + lineWidth, y2: 186,
+        stroke: colors.borderSubtle,
+        'stroke-width': 1,
+        'stroke-dasharray': lineWidth,
+      }),
+
+      // Contribution axis labels
       ...buildAxis(weeks, pitch, colors, typography.functional.family),
+
+      // Contribution grid
       ...buildGrid(weeks, pitch, colors),
+
+      // Hanko seal + ink spread
+      el('g', { class: 'seal-spread' }, [
+        el('rect', { x: sealX - 4, y: 36, width: 68, height: 68, rx: 8, fill: colors.accentPrimary }),
+      ]),
       el('g', { class: 'seal' }, [
-        el('rect', { x: width - PAD - 60, y: 40, width: 60, height: 60, rx: 6, fill: colors.accentPrimary }),
+        el('rect', { x: sealX, y: 40, width: 60, height: 60, rx: 6, fill: colors.accentPrimary }),
         label('静', {
-          x: width - PAD - 30, y: 85, fill: colors.background, 'text-anchor': 'middle',
-          'font-family': chinese, 'font-size': 42,
+          x: sealX + 30, y: 85,
+          fill: colors.background,
+          'text-anchor': 'middle',
+          'font-family': chinese,
+          'font-size': 42,
         }),
       ]),
     ]),
+
+    // Border — fades in with background
     el('rect', {
-      x: 1.5, y: 1.5, width: width - 3, height: height - 3, rx: 22.5,
-      fill: 'none', stroke: colors.borderSubtle, 'stroke-width': 3,
+      class: 'border-fade',
+      x: 1.5, y: 1.5,
+      width: width - 3, height: height - 3,
+      rx: 22.5,
+      fill: 'none',
+      stroke: colors.borderSubtle,
+      'stroke-width': 3,
     }),
   ]));
 }
