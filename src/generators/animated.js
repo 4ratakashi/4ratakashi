@@ -165,124 +165,143 @@ function buildFallingLeaves(colors, rand, count, originX, originXSpread, originY
 
 // ─── Stars ────────────────────────────────────────────────────────────────────
 
-/**
- * Each star travels at 45° (rotate 45 on its group).
- * Shape: tapered tail (wide at back, 0 at tip) with a radialGradient ekor,
- * plus a small glowing head circle.
- * Impact: flash rect + splash lines + ripples timed to arrive at water.
- */
+// Debris: small sparks left behind the head, fading quickly.
+function debrisEl(offset, r, col) {
+  return el('circle', {
+    class: 'debris',
+    cx: -offset, cy: 0, r,
+    fill: col,
+  });
+}
+
 function buildStars(colors, variant) {
-  // [impactX, impactY, delay, tailLen, headR, duration]
+  // cycle: total period (flight + pause). flight phase = 0%–88% of cycle.
+  // ix stays in the open sky corridor (roughly x 180–620).
   const starDefs = [
-    { ix: 210, iy: WATER_Y, delay: 0.3,  tail: 115, head: 3.2, dur: 3.2 },
-    { ix: 480, iy: WATER_Y, delay: 3.1,  tail: 90,  head: 2.6, dur: 2.8 },
-    { ix: 340, iy: WATER_Y, delay: 6.5,  tail: 130, head: 3.8, dur: 3.6 },
+    { ix: 215, delay: 0.0,  tail: 200, hw: 2.8, gw: 7.0, cycle: 9.0  },
+    { ix: 480, delay: 2.8,  tail: 180, hw: 2.2, gw: 5.5, cycle: 11.0 },
+    { ix: 340, delay: 6.2,  tail: 230, hw: 3.2, gw: 8.0, cycle: 8.0  },
+    { ix: 580, delay: 1.5,  tail: 190, hw: 2.5, gw: 6.2, cycle: 13.0 },
+    { ix: 160, delay: 9.0,  tail: 210, hw: 2.9, gw: 7.4, cycle: 10.5 },
+    { ix: 420, delay: 4.6,  tail: 260, hw: 3.5, gw: 9.0, cycle: 12.0 },
   ];
 
+  // Flight occupies 0%–88% of the cycle; impact is at 80%.
+  const FLIGHT_END  = 88;
+  const IMPACT_PCT  = 80;
+
+  // Color palette per variant.
+  const coreColor  = variant === 'dark' ? colors.textPrimary      : colors.graphicDarkRed;
+  const glowColor  = variant === 'dark' ? colors.accentSecondary  : colors.graphicGold;
+  const flashColor = variant === 'dark' ? colors.textPrimary      : colors.accentPrimary;
+  const rippleColor = colors.accentPrimary;
+
   const nodes = [];
-  const suffix = variant;
 
-  starDefs.forEach(({ ix, iy, delay, tail, head, dur }, i) => {
-    const gradId = `sg${i}-${suffix}`;
-    const glowId = `glow${i}-${suffix}`;
-    const splashId = `splash${i}-${suffix}`;
-    const flashId  = `flash${i}-${suffix}`;
+  starDefs.forEach(({ ix, delay, tail, hw, gw, cycle }, i) => {
+    const iy = WATER_Y;
+    const suffix = `${i}-${variant}`;
 
-    // travel distance along 45° so star starts top-left and ends at impact
-    // At 45° rotation on the group, local X axis maps to (1,1)/√2 in canvas.
-    // We translate the group so that at translateX(0) the head sits at impact.
-    const travel = Math.round(tail + 260 + i * 30);
+    // travel: how far the head must move along local X to arrive from off-screen.
+    // Group is rotated 45° at (ix, iy), so local-X=0 means head at (ix, iy).
+    const travel = tail + 300 + i * 20;
 
-    // Gradient: transparent at x=-tail → bright at x=0 (head)
+    // Gradient IDs
+    const gradCore = `gc${suffix}`;
+    const gradGlow = `gg${suffix}`;
+
     nodes.push(el('defs', {}, [
-      el('linearGradient', { id: gradId, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
-        el('stop', { offset: '0%',   'stop-color': colors.textPrimary, 'stop-opacity': '0' }),
-        el('stop', { offset: '70%',  'stop-color': colors.accentSecondary, 'stop-opacity': '0.6' }),
-        el('stop', { offset: '100%', 'stop-color': colors.textPrimary, 'stop-opacity': '1' }),
+      // Core gradient: transparent at pangkal (left) → coreColor at kepala (right)
+      el('linearGradient', { id: gradCore, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
+        el('stop', { offset: '0%',   'stop-color': coreColor, 'stop-opacity': '0' }),
+        el('stop', { offset: '60%',  'stop-color': coreColor, 'stop-opacity': '0.7' }),
+        el('stop', { offset: '100%', 'stop-color': coreColor, 'stop-opacity': '1' }),
       ]),
-      el('filter', { id: glowId, x: '-100%', y: '-100%', width: '300%', height: '300%' }, [
-        el('feGaussianBlur', { stdDeviation: '2.5', result: 'blur' }),
-        el('feMerge', {}, [
-          el('feMergeNode', { in: 'blur' }),
-          el('feMergeNode', { in: 'SourceGraphic' }),
-        ]),
+      // Glow gradient: same direction, wider polygon, lower opacity
+      el('linearGradient', { id: gradGlow, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
+        el('stop', { offset: '0%',   'stop-color': glowColor, 'stop-opacity': '0' }),
+        el('stop', { offset: '55%',  'stop-color': glowColor, 'stop-opacity': '0.25' }),
+        el('stop', { offset: '100%', 'stop-color': glowColor, 'stop-opacity': '0.5' }),
       ]),
     ]));
 
-    // Star group: rotated 45°, positioned so head arrives at (ix, iy)
+    // Star body: group rotated 45°, head at local (0,0) = canvas (ix, iy).
+    // transform-origin at x=0 (the head) so scaleX elongates the tail leftward.
     nodes.push(
       el('g', { transform: `translate(${ix},${iy}) rotate(45)` }, [
         el('g', {
-          class: `star-move`,
-          style: `--travel:${travel}px;animation-duration:${dur}s;animation-delay:${delay}s`,
+          class: 'star-move',
+          style: `--travel:${travel}px;animation-duration:${cycle}s;animation-delay:${delay}s`,
         }, [
-          // Tail: tapered polygon from (-tail,−halfW) to (0,0)
+          // Glow layer: wide, semi-transparent
           el('polygon', {
-            points: `-${tail},-${(head * 0.4).toFixed(1)} -${tail},${(head * 0.4).toFixed(1)} 0,0`,
-            fill: `url(#${gradId})`,
+            points: `-${tail},${gw} -${tail},-${gw} 0,0`,
+            fill: `url(#${gradGlow})`,
+            opacity: '0.38',
           }),
-          // Glowing head
-          el('circle', {
-            r: head,
-            fill: colors.textPrimary,
-            filter: `url(#${glowId})`,
+          // Core layer: thin, bright
+          el('polygon', {
+            points: `-${tail},${hw} -${tail},-${hw} 0,0`,
+            fill: `url(#${gradCore})`,
           }),
+          // Debris: 3 sparks behind the head, fade out quickly
+          debrisEl(tail * 0.12, 1.4, coreColor),
+          debrisEl(tail * 0.22, 1.1, glowColor),
+          debrisEl(tail * 0.35, 0.9, coreColor),
         ]),
       ])
     );
 
-    // Impact effects fire when the star head arrives at water (82% of dur).
-    // CSS keyframes for flash/splash/ripple use 0% as the impact moment,
-    // so we offset their delay to: starDelay + dur * 0.82.
-    // To keep the cycle in sync with the star, we subtract one full dur
-    // so the first trigger lands exactly when the star does, then repeats.
-    const impactOffset = (delay + dur * 0.82 - dur).toFixed(2);
+    // Impact effects: all inside translate(ix, iy) so scale origin = impact point.
+    // impactOffset = delay + cycle*(IMPACT_PCT/100) - cycle
+    // Subtracting one cycle makes the first trigger coincide with the first flight.
+    const impactOffset = (delay + cycle * (IMPACT_PCT / 100) - cycle).toFixed(2);
 
-    // Flash at impact point
+    // Flash: flat ellipse at water surface, animates only opacity + scaleX.
     nodes.push(
-      el('rect', {
-        id: flashId,
-        class: 'star-flash',
-        x: ix - 18, y: iy - 18, width: 36, height: 36,
-        rx: 18,
-        fill: colors.textPrimary,
-        style: `animation-duration:${dur}s;animation-delay:${impactOffset}s`,
-      })
+      el('g', { transform: `translate(${ix},${iy})` }, [
+        el('ellipse', {
+          class: 'star-flash',
+          cx: 0, cy: 0, rx: 28, ry: 5,
+          fill: flashColor,
+          style: `animation-duration:${cycle}s;animation-delay:${impactOffset}s`,
+        }),
+      ])
     );
 
-    // Splash lines (3 lines radiating from impact)
-    const splashAngles = [-55, -80, -105];
+    // Splash: 3 lines from (0,0) inside translate container.
+    const splashAngles = [-52, -80, -108];
     nodes.push(
       el('g', {
-        id: splashId,
+        transform: `translate(${ix},${iy})`,
         class: 'star-splash',
-        style: `animation-duration:${dur}s;animation-delay:${impactOffset}s`,
+        style: `animation-duration:${cycle}s;animation-delay:${impactOffset}s`,
       }, splashAngles.map((ang) => {
         const rad = (ang * Math.PI) / 180;
-        const len = 14 + Math.abs(ang + 80) * 0.3;
+        const len = 12 + Math.abs(ang + 80) * 0.25;
         return el('line', {
-          x1: ix, y1: iy,
-          x2: (ix + Math.cos(rad) * len).toFixed(1),
-          y2: (iy + Math.sin(rad) * len).toFixed(1),
-          stroke: colors.textPrimary,
-          'stroke-width': '1.5',
+          x1: 0, y1: 0,
+          x2: (Math.cos(rad) * len).toFixed(1),
+          y2: (Math.sin(rad) * len).toFixed(1),
+          stroke: flashColor,
+          'stroke-width': '1.4',
           'stroke-linecap': 'round',
         });
       }))
     );
 
-    // Ripples: 3 ellipses staggered after impact
+    // Ripples: 3 ellipses staggered from impactOffset
     for (let r = 0; r < 3; r++) {
-      const rDelay = (parseFloat(impactOffset) + r * 0.38).toFixed(2);
+      const rDelay = (parseFloat(impactOffset) + r * 0.42).toFixed(2);
       nodes.push(
         el('ellipse', {
           class: 'ripple',
           cx: ix, cy: iy,
-          rx: 72, ry: 11,
+          rx: 68, ry: 10,
           fill: 'none',
-          stroke: colors.accentPrimary,
-          'stroke-width': 1.2,
-          style: `animation-duration:${dur}s;animation-delay:${rDelay}s`,
+          stroke: rippleColor,
+          'stroke-width': 1.1,
+          style: `animation-duration:${cycle}s;animation-delay:${rDelay}s`,
         })
       );
     }
@@ -322,8 +341,8 @@ function buildCSS() {
 .sway-right-front{animation:sway-rf 6.5s ease-in-out infinite alternate;transform-origin:1080px 230px}
 .sway-left-back{animation:sway-lb 11s ease-in-out infinite alternate;transform-origin:195px 260px}
 .sway-left-front{animation:sway-lf 7.8s ease-in-out infinite alternate;transform-origin:195px 260px}
-.reflect-right{animation:sway-rb 9s ease-in-out infinite alternate;transform-origin:1080px ${(H * 2 - 230)}px}
-.reflect-left{animation:sway-lb 11s ease-in-out infinite alternate;transform-origin:195px ${(H * 2 - 260)}px}
+.reflect-right{animation:sway-rb 9s ease-in-out infinite alternate;transform-origin:1080px ${H * 2 - 230}px}
+.reflect-left{animation:sway-lb 11s ease-in-out infinite alternate;transform-origin:195px ${H * 2 - 260}px}
 @keyframes sway-rb{from{transform:rotate(-.5deg)}to{transform:rotate(.6deg)}}
 @keyframes sway-rf{from{transform:rotate(-.8deg)}to{transform:rotate(.9deg)}}
 @keyframes sway-lb{from{transform:rotate(.4deg)}to{transform:rotate(-.5deg)}}
@@ -340,40 +359,52 @@ function buildCSS() {
   100%{transform:translate(var(--dx),var(--dy)) rotate(400deg);opacity:0}
 }
 
-.star-move{opacity:0;animation:star-fly ease-in infinite}
+.star-move{
+  opacity:0;
+  transform-origin:0px 0px;
+  animation:star-fly cubic-bezier(.4,0,.8,1) infinite;
+}
 @keyframes star-fly{
-  0%  {transform:translateX(calc(-1 * var(--travel)));opacity:0}
-  5%  {opacity:1}
-  82% {transform:translateX(0);opacity:1}
-  83% {transform:translateX(0);opacity:0}
-  100%{transform:translateX(0);opacity:0}
+  0%  {transform:translateX(calc(-1 * var(--travel))) scaleX(.12);opacity:0}
+  4%  {opacity:1}
+  60% {transform:translateX(calc(var(--travel)*-.18)) scaleX(.92);opacity:1}
+  80% {transform:translateX(0) scaleX(1);opacity:1}
+  88% {transform:translateX(0) scaleX(.28);opacity:0}
+  100%{transform:translateX(0) scaleX(.28);opacity:0}
 }
 
-.star-flash{opacity:0;animation:star-flash-anim ease-out infinite}
-@keyframes star-flash-anim{
-  0%      {opacity:0;transform:scale(.1)}
-  4%      {opacity:.9;transform:scale(1)}
-  12%,100%{opacity:0;transform:scale(1.4)}
+.debris{opacity:0;transform-origin:0px 0px;animation:debris-fade ease-out infinite}
+@keyframes debris-fade{
+  0%  {opacity:0}
+  4%  {opacity:.75}
+  22%,100%{opacity:0}
 }
 
-.star-splash{opacity:0;animation:star-splash-anim ease-out infinite}
-@keyframes star-splash-anim{
+.star-flash{opacity:0;transform-box:fill-box;transform-origin:center;animation:flash-ellipse ease-out infinite}
+@keyframes flash-ellipse{
+  0%      {opacity:0;transform:scaleX(.15)}
+  3%      {opacity:.85;transform:scaleX(1)}
+  10%,100%{opacity:0;transform:scaleX(1.5)}
+}
+
+.star-splash{opacity:0;transform-box:fill-box;transform-origin:center;animation:splash-lines ease-out infinite}
+@keyframes splash-lines{
   0%      {opacity:0;transform:scale(.2)}
   3%      {opacity:1;transform:scale(1)}
-  12%,100%{opacity:0;transform:scale(1.1)}
+  11%,100%{opacity:0;transform:scale(1.05)}
 }
 
 .ripple{opacity:0;transform-box:fill-box;transform-origin:center;animation:ripple-anim ease-out infinite}
 @keyframes ripple-anim{
   0%  {transform:scale(.05);opacity:0}
-  2%  {opacity:.75}
+  2%  {opacity:.7}
   22%,100%{transform:scale(1);opacity:0}
 }
 
 @media(prefers-reduced-motion:reduce){
   .sway-right-back,.sway-right-front,.sway-left-back,.sway-left-front,
   .reflect-right,.reflect-left,.right-leaf,.left-leaf,
-  .star-move,.star-flash,.star-splash,.ripple{animation:none;opacity:0}
+  .star-move,.debris,.star-flash,.star-splash,.ripple{animation:none;opacity:0}
   .sway-right-back,.sway-right-front,.sway-left-back,.sway-left-front,
   .reflect-right,.reflect-left{opacity:1}
 }
