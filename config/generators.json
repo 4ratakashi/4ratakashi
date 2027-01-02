@@ -130,42 +130,6 @@
         "only": "light"
       },
       {
-        "type": "text",
-        "content": "WHAT",
-        "x": 645,
-        "y": 500,
-        "fontSize": 145,
-        "fontFamily": "Oxford",
-        "fontWeight": "700",
-        "letterSpacing": 6,
-        "textAnchor": "middle",
-        "fill": "textInverse"
-      },
-      {
-        "type": "text",
-        "content": "I'M",
-        "x": 825,
-        "y": 830,
-        "fontSize": 168,
-        "fontFamily": "Oxford",
-        "fontWeight": "700",
-        "letterSpacing": 6,
-        "textAnchor": "middle",
-        "fill": "textInverse"
-      },
-      {
-        "type": "text",
-        "content": "LEARNING",
-        "x": 650,
-        "y": 650,
-        "fontSize": 140,
-        "fontFamily": "Oxford",
-        "fontWeight": "700",
-        "letterSpacing": 6,
-        "textAnchor": "middle",
-        "fill": "textInverse"
-      },
-      {
         "type": "icon",
         "name": "nestjs",
         "x": 620,
