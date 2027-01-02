@@ -1,7 +1,7 @@
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./generated/closing/dark.svg">
-  <img src="./generated/closing/light.svg" alt="Banner animated" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/animated/dark.svg">
+  <img src="./generated/animated/light.svg" alt="Banner animated" width="100%">
 </picture>
 
 <picture>

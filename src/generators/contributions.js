@@ -17,15 +17,6 @@ const LEVEL_OPACITY = {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// Animation timing sequence (seconds):
-// 0.0s  — background + border fade in
-// 0.3s  — header text draws in
-// 0.5s  — separator line draws
-// 0.7s  — stat counters roll
-// 0.9s  — contribution grid bleeds in (staggered per column)
-// 2.0s  — hanko seal stamps
-// loop  — ripples, ember glow, grain ambient
-
 const MOTION_CSS = `
 .bg-fade { animation: bg-fade .6s ease-out both; }
 .border-fade { animation: bg-fade .8s ease-out both; }
@@ -175,7 +166,6 @@ function buildAxis(weeks, pitch, colors, family) {
 
 function buildDefs(colors) {
   return el('defs', {}, [
-    // Ember glow filter for FOURTH_QUARTILE cells
     el('filter', { id: 'glow-ember', x: '-50%', y: '-50%', width: '200%', height: '200%' }, [
       el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 3, result: 'blur' }),
       el('feMerge', {}, [
@@ -184,7 +174,6 @@ function buildDefs(colors) {
         el('feMergeNode', { in: 'SourceGraphic' }),
       ]),
     ]),
-    // Washi grain texture (static, very subtle)
     el('filter', { id: 'grain' }, [
       el('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.65', numOctaves: 3, stitchTiles: 'stitch', result: 'noise' }),
       el('feColorMatrix', { type: 'saturate', values: 0, in: 'noise', result: 'gray' }),
@@ -204,9 +193,6 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
   const pitch = (width - GRID_X - PAD + GAP) / weeks.length;
   const chinese = typography.chinese.family ?? typography.editorial.family;
   const lineWidth = width - PAD * 2;
-
-
-
   const sealX = width - PAD - 60;
 
   return serialize(createDocument(width, height, [
@@ -214,14 +200,8 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
     el('style', {}, [{ text: `${fontCSS}\n${MOTION_CSS}` }]),
     el('clipPath', { id: `card-${variant}` }, [el('rect', { width, height, rx: 24 })]),
     el('g', { 'clip-path': `url(#card-${variant})` }, [
-
-      // Background
       el('rect', { class: 'bg-fade', width, height, fill: colors.background }),
-
-      // Grain texture overlay
       el('rect', { width, height, fill: colors.textPrimary, opacity: 0.03, filter: 'url(#grain)' }),
-
-      // Header — character + title
       label('足迹', {
         class: 'header-draw',
         x: PAD, y: 66,
@@ -238,16 +218,12 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
         'font-size': 26,
         'letter-spacing': 5,
       }),
-
-      // Stats
       ...buildStats([
         ['PAST YEAR', contributions.total],
         ['LONGEST STREAK', stats.longest],
         ['CURRENT STREAK', stats.current],
         ['BEST DAY', stats.best],
       ], variant, colors, typography),
-
-      // Separator line — drawn left to right
       el('line', {
         class: 'line-draw',
         x1: PAD, y1: 186,
@@ -256,14 +232,8 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
         'stroke-width': 1,
         'stroke-dasharray': lineWidth,
       }),
-
-      // Contribution axis labels
       ...buildAxis(weeks, pitch, colors, typography.functional.family),
-
-      // Contribution grid
       ...buildGrid(weeks, pitch, colors),
-
-      // Hanko seal + ink spread
       el('g', { class: 'seal-spread' }, [
         el('rect', { x: sealX - 4, y: 36, width: 68, height: 68, rx: 8, fill: colors.accentPrimary }),
       ]),
@@ -278,8 +248,6 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
         }),
       ]),
     ]),
-
-    // Border — fades in with background
     el('rect', {
       class: 'border-fade',
       x: 1.5, y: 1.5,

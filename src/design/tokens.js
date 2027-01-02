@@ -37,18 +37,6 @@ export function resolveTokens(themeConfig) {
   });
 }
 
-/**
- * Resolves a fill value to a concrete color string.
- *
- * Accepts:
- *   - "none"       → returned as-is
- *   - "#rrggbb"    → returned as-is
- *   - token name   → looked up in modeTokens; throws if unknown
- *
- * @param {string} value - Fill value or token name.
- * @param {object} modeTokens - Token map for the active variant (tokens.modes.dark/light).
- * @returns {string}
- */
 export function resolveTokenValue(value, modeTokens) {
   if (!value || value === 'none') return value;
   if (value.startsWith('#')) return value;

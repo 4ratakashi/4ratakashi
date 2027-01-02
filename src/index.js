@@ -6,6 +6,7 @@ export { generateIntro } from './generators/intro.js';
 export { generateStatistics } from './generators/statistics.js';
 export { generateContributions } from './generators/contributions.js';
 export { generateSection } from './generators/section.js';
+export { generateClosing } from './generators/animated.js';
 export { createDocument, serialize } from './graphics/renderer.js';
 export { rect, text, line, image, group, clipPath, defs, style, polyline } from './graphics/primitives.js';
 export { row, column, stack } from './graphics/layouts.js';

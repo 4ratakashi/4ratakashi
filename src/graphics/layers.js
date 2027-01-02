@@ -1,5 +1,4 @@
-import { readFile, fileExists } from '../utils/fs.js';
-import { encodeImage } from '../utils/fs.js';
+import { readFile, fileExists, encodeImage } from '../utils/fs.js';
 import { resolveTokenValue } from '../design/tokens.js';
 
 const SUPPORTED_TYPES = new Set(['circle', 'rect', 'text', 'image', 'icon']);
