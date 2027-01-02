@@ -1,180 +1,141 @@
 # Contributing
 
-Thank you for your interest in contributing to Aratakashi Profile Engine.
+This document covers the development workflow and contribution standards for Aratakashi Profile Engine.
 
-This document explains the development workflow, contribution standards, and expectations for changes made to this repository.
+## Philosophy
 
-## 1. Development Philosophy
+The project prioritizes simplicity, modularity, and a consistent visual identity. Contributions should address actual requirements without introducing unnecessary abstractions or unrelated changes.
 
-The project prioritizes:
+## Prerequisites
 
-- Simplicity over unnecessary complexity.
-- Modular and maintainable architecture.
-- Consistent visual identity.
-- Reusable SVG components.
-- Clear separation of responsibilities.
-- Incremental development.
-- Verifiable implementations.
+- Node.js 22 or later
+- npm
+- Git
 
-Contributions should solve actual requirements without introducing unnecessary abstractions.
-
-## 2. Prerequisites
-
-Before starting development, ensure that you have:
-
-- Node.js 22 or a compatible supported version.
-- npm.
-- Git.
-- Basic JavaScript ES Modules knowledge.
-- Basic SVG knowledge.
-
-## 3. Getting Started
-
-Clone the repository:
+## Setup
 
 ```bash
 git clone <repository-url>
 cd aratakashi-profile-engine
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Review the project documentation before making changes.
+Copy `.env.example` to `.env` and set your GitHub token:
 
-## 4. Development Workflow
+```bash
+GITHUB_TOKEN=your_github_token_here
+```
 
-Follow this general process:
+A token with `read:user` scope is required to fetch contribution data via the GitHub GraphQL API.
 
-1. Understand the task.
-2. Review relevant documentation.
-3. Inspect the current implementation.
-4. Identify affected modules.
-5. Implement the required changes.
-6. Run relevant tests.
-7. Validate generated assets.
-8. Review the final changes.
-9. Update documentation when necessary.
+## Project Structure
 
-Keep changes focused on the requested task.
+```
+src/
+  core/         Application engine, context, and generator registry.
+  data/         GitHub API client and response cache.
+  design/       Design tokens, theme resolution, and typography.
+  generators/   Individual asset generators.
+  graphics/     Reusable SVG primitives, components, layouts, and layer renderer.
+  utils/        Filesystem utilities.
+config/
+  generators.json   Per-generator visual configuration.
+  profile.json      Profile identity and output path mapping.
+  theme.json        Color tokens and typography settings.
+scripts/
+  generate.js       Entry point — registers generators and runs the pipeline.
+generated/          SVG output. Not committed directly; produced by npm run generate.
+```
 
-## 5. Code Standards
+## Commands
 
-- Use JavaScript ES Modules.
-- Follow established naming conventions.
-- Keep functions focused and readable.
-- Reuse existing graphics components.
-- Avoid unnecessary dependencies.
-- Avoid excessive comments.
-- Handle errors explicitly.
-- Preserve existing behavior unless a change is required.
+| Command | Purpose |
+|---|---|
+| `npm run generate` | Run all registered generators and write SVG output. |
+| `npm test` | Run the automated test suite. |
 
-Refer to `docs/development.md` for additional standards.
+## Active Generators
 
-## 6. Design Contributions
+| Key | Output |
+|---|---|
+| `banner` | `generated/banner.svg` |
+| `animated` | `generated/animated/{dark,light}.svg` |
+| `introPhilosophy` | `generated/intro-philosophy/{dark,light}.svg` |
+| `introSkills` | `generated/intro-skills/{dark,light}.svg` |
+| `contributions` | `generated/contributions/{dark,light}.svg` |
 
-All visual contributions must follow `docs/design-system.md`.
+All generators are registered in `scripts/generate.js` and configured in `config/generators.json`.
 
-Before introducing new visual elements:
+## Development Workflow
 
-- Check existing design tokens.
-- Reuse available graphics components.
-- Follow established typography rules.
-- Preserve the established visual identity.
-- Avoid unrelated visual styles.
-- Verify generated SVG output.
+1. Read the relevant documentation in `docs/` before making changes.
+2. Inspect the current implementation for the affected module.
+3. Implement the change with the minimum necessary scope.
+4. Run `npm test` and confirm all tests pass.
+5. Run `npm run generate` and inspect the SVG output visually.
+6. Update documentation if behavior, configuration, or architecture changes.
 
-Visual changes should be reviewed in their actual rendering context.
+## Code Standards
 
-## 7. Testing Requirements
+- ES Modules throughout.
+- `const` by default; `let` only when reassignment is necessary.
+- Functions focused on a single responsibility.
+- Reuse existing graphics primitives and shared components before creating new ones.
+- No comments for obvious code. Comments only for non-obvious logic or constraints.
+- Errors must fail clearly — do not silently suppress exceptions or return misleading fallbacks.
 
-Before submitting changes:
+See `docs/development.md` for the full coding standards reference.
 
-- Run relevant tests.
-- Validate generated SVG files.
-- Check asset references.
-- Verify affected generators.
-- Inspect visual changes when applicable.
+## Design Contributions
 
-Do not claim that tests have passed unless they were actually executed.
+Visual changes must follow `docs/design-system.md`.
 
-## 8. Commit Convention
+The established visual identity — dark backgrounds, crimson accents, white typography, Japanese-editorial composition — must be preserved. Do not introduce new design directions without prior discussion.
 
-The project follows Conventional Commits.
+All visual changes must be inspected in their actual SVG rendering context before submission.
 
-Format:
+## Commit Convention
 
-```text
+The project follows [Conventional Commits](https://www.conventionalcommits.org/).
+
+```
 <type>(<scope>): <description>
 ```
 
+| Type | When to use |
+|---|---|
+| `feat` | New functionality |
+| `fix` | Bug fixes |
+| `refactor` | Internal restructuring without behavior change |
+| `docs` | Documentation only |
+| `test` | Tests only |
+| `chore` | Maintenance, dependencies |
+| `perf` | Performance improvements |
+
 Examples:
 
-```text
-feat(banner): implement configurable banner layout
-
-fix(graphics): correct SVG text alignment
-
-refactor(core): simplify generation pipeline
-
-docs(architecture): update module responsibilities
-
-test(generators): add rendering tests
-
-chore(deps): update development dependencies
+```
+feat(animated): add falling leaf particle system
+fix(contributions): handle empty weeks from API gracefully
+refactor(layers): consolidate filter builder functions
+docs(generators): document introSkills configuration options
 ```
 
-Common commit types:
+## Git Policy
 
-| Type | Purpose |
-|---|---|
-| `feat` | New functionality. |
-| `fix` | Bug fixes. |
-| `refactor` | Internal restructuring. |
-| `docs` | Documentation changes. |
-| `test` | Test-related changes. |
-| `chore` | Maintenance. |
-| `style` | Non-functional formatting. |
-| `perf` | Performance improvements. |
+All destructive or publishing operations — staging, committing, pushing, branching, rebasing, resetting — require explicit authorization from the repository owner.
 
-## 9. Git Safety
+Read `docs/git.md` before performing any Git operation beyond inspection.
 
-All Git operations must follow `docs/git.md`.
+## Pull Requests
 
-AI agents must not independently stage, commit, push, rewrite history, or perform destructive operations.
+A pull request should cover one logical change. Include:
 
-Explicit authorization from the repository owner is required.
+- A clear title and description of what changed and why.
+- Test results confirming all tests pass.
+- Generated SVG previews for any visual change.
+- Documentation updates if applicable.
 
-Existing uncommitted user changes must always be preserved.
+## License
 
-## 10. Pull Request Guidelines
-
-When submitting a pull request, provide:
-
-- A clear title.
-- A description of the changes.
-- The reason for the changes.
-- Relevant test results.
-- Screenshots or generated SVG previews for visual changes.
-- Documentation updates when applicable.
-
-Keep pull requests focused on one logical change.
-
-## 11. Documentation Requirements
-
-Changes affecting architecture, functionality, configuration, or workflows must include corresponding documentation updates.
-
-Documentation must describe actual implemented behavior.
-
-Avoid duplicating information across documents.
-
-## 12. Final Principles
-
-Keep contributions focused, maintainable, and consistent with the existing project.
-
-Avoid unrelated changes and unnecessary architectural complexity.
-
-Thank you for helping improve Aratakashi Profile Engine.
+By contributing, you agree that your contributions will be licensed under the [MIT License](./LICENSE).
