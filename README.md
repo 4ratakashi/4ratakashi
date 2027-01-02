@@ -1,15 +1,20 @@
 <div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/closing/dark.svg">
+  <img src="./generated/closing/light.svg" alt="Banner animated" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./generated/contributions/dark.svg">
+  <img src="./generated/contributions/light.svg" alt="GitHub contributions in the past year" width="100%">
+</picture>
+
   <img src="./generated/banner.svg" alt="Banner image" width="100%">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./generated/intro-philosophy/dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./generated/intro-philosophy/light.svg">
   <img src="./generated/intro-philosophy/light.svg" alt="Philosophy" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./generated/contributions/dark.svg">
-  <img src="./generated/contributions/light.svg" alt="GitHub contributions in the past year" width="100%">
 </picture>
 
 <picture>
