@@ -223,7 +223,102 @@ function buildFallingLeaves(colors, rand, count, originX, originXSpread, originY
   });
 }
 
-// ─── Stars ────────────────────────────────────────────────────────────────────
+// ─── Sky layer ────────────────────────────────────────────────────────────────
+
+function buildSkyDark(colors, variant) {
+  const rand = seeded(73);
+  const nodes = [];
+
+  // Nebula ellipses — left cluster and right cluster, centre kept clear.
+  // Positions stay in x 30–370 (left) and x 910–1250 (right), y 15–220.
+  const nebulaDefs = [
+    { cx: 110, cy:  80, rx: 155, ry: 52, col: colors.graphicRed,          op: 0.13, dx:  12, dy:  5, dur: 42 },
+    { cx: 260, cy: 160, rx: 120, ry: 38, col: colors.graphicDarkRed,       op: 0.10, dx:  -9, dy:  7, dur: 55 },
+    { cx:  55, cy: 195, rx:  90, ry: 30, col: colors.accentPrimaryMuted,   op: 0.08, dx:   8, dy: -4, dur: 38 },
+    { cx: 980, cy:  70, rx: 165, ry: 58, col: colors.graphicDarkRed,       op: 0.14, dx: -13, dy:  6, dur: 48 },
+    { cx:1160, cy: 185, rx: 105, ry: 36, col: colors.accentPrimaryMuted,   op: 0.09, dx:  10, dy: -5, dur: 35 },
+  ];
+
+  nebulaDefs.forEach(({ cx, cy, rx, ry, col, op, dx, dy, dur }, i) => {
+    const gid = `sky-rg${i}-${variant}`;
+    nodes.push(el('defs', {}, [
+      el('radialGradient', { id: gid, cx: '50%', cy: '50%', r: '50%' }, [
+        el('stop', { offset: '0%',   'stop-color': col, 'stop-opacity': op.toFixed(2) }),
+        el('stop', { offset: '100%', 'stop-color': col, 'stop-opacity': '0' }),
+      ]),
+    ]));
+    nodes.push(
+      el('g', {
+        class: 'sky-nebula',
+        style: `--dx:${dx}px;--dy:${dy}px;animation-duration:${dur}s`,
+      }, [
+        el('ellipse', { cx, cy, rx, ry, fill: `url(#${gid})` }),
+      ])
+    );
+  });
+
+  // Twinkling stars — spread across full sky width, avoid water area.
+  const starData = Array.from({ length: 26 }, (_, i) => {
+    const x    = Math.round(30 + rand() * 1220);
+    const y    = Math.round(10 + rand() * 255);
+    const r    = (0.8 + rand() * 0.8).toFixed(1);
+    const opLo = (0.25 + rand() * 0.25).toFixed(2);
+    const opHi = (0.55 + rand() * 0.35).toFixed(2);
+    const dur  = (2.2 + rand() * 2.8).toFixed(1);
+    const del  = (rand() * 4).toFixed(1);
+    return { x, y, r, opLo, opHi, dur, del };
+  });
+
+  starData.forEach(({ x, y, r, opLo, opHi, dur, del }) => {
+    nodes.push(
+      el('circle', {
+        class: 'sky-star',
+        cx: x, cy: y, r,
+        fill: colors.textPrimary,
+        style: `--op-lo:${opLo};--op-hi:${opHi};animation-duration:${dur}s;animation-delay:-${del}s`,
+      })
+    );
+  });
+
+  return nodes;
+}
+
+function buildSkyLight(colors, variant) {
+  const rand = seeded(91);
+  const nodes = [];
+
+  // Ink-wash clouds — very flat ellipses, left and right only.
+  const cloudDefs = [
+    { cx: 150, cy:  65, rx: 240, ry: 18, dx:  8, dy:  3, dur: 52 },
+    { cx:  80, cy: 155, rx: 165, ry: 14, dx: -7, dy:  4, dur: 44 },
+    { cx:1100, cy:  90, rx: 210, ry: 22, dx: -9, dy: -3, dur: 58 },
+    { cx:1050, cy: 195, rx: 145, ry: 12, dx:  6, dy:  5, dur: 40 },
+  ];
+
+  cloudDefs.forEach(({ cx, cy, rx, ry, dx, dy, dur }, i) => {
+    const gid  = `sky-cg${i}-${variant}`;
+    const op   = 0.06 + rand() * 0.04;
+    const col  = i % 2 === 0 ? colors.textSecondary : colors.borderSubtle;
+    nodes.push(el('defs', {}, [
+      el('linearGradient', { id: gid, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
+        el('stop', { offset: '0%',   'stop-color': col, 'stop-opacity': '0' }),
+        el('stop', { offset: '40%',  'stop-color': col, 'stop-opacity': op.toFixed(2) }),
+        el('stop', { offset: '60%',  'stop-color': col, 'stop-opacity': op.toFixed(2) }),
+        el('stop', { offset: '100%', 'stop-color': col, 'stop-opacity': '0' }),
+      ]),
+    ]));
+    nodes.push(
+      el('g', {
+        class: 'sky-cloud',
+        style: `--dx:${dx}px;--dy:${dy}px;animation-duration:${dur}s`,
+      }, [
+        el('ellipse', { cx, cy, rx, ry, fill: `url(#${gid})` }),
+      ])
+    );
+  });
+
+  return nodes;
+}
 
 const STAR_DEFS = [
   // far
@@ -419,41 +514,199 @@ function buildStarImpacts(colors, variant) {
 
 // ─── Reflection ───────────────────────────────────────────────────────────────
 
-function buildReflection(rightId, leftId) {
-  // Mirror Y about WATER_Y: scale(1,-1) then translate back
-  return el('g', {
-    transform: `translate(0,${WATER_Y * 2}) scale(1,-1)`,
-    opacity: 0.18,
-  }, [
-    el('g', { class: 'reflect-right' }, [el('use', { href: `#${rightId}` })]),
-    el('g', { class: 'reflect-left' },  [el('use', { href: `#${leftId}` })]),
+function buildReflection(rightId, leftId, variant) {
+  const filterId = `reflect-blur-${variant}`;
+  // Mirror Y about WATER_Y: scale(1,-1) then translate back.
+  // feGaussianBlur stdDeviation=1.8 simulates imperfect water surface.
+  return el('g', {}, [
+    el('defs', {}, [
+      el('filter', {
+        id: filterId,
+        filterUnits: 'userSpaceOnUse',
+        x: 0, y: WATER_Y,
+        width: W, height: H - WATER_Y,
+      }, [
+        el('feGaussianBlur', { stdDeviation: '1.8 0.8' }),
+      ]),
+    ]),
+    el('g', {
+      transform: `translate(0,${WATER_Y * 2 + 20}) scale(1,-1)`,
+      opacity: 0.22,
+      filter: `url(#${filterId})`,
+    }, [
+      el('g', { class: 'reflect-right' }, [el('use', { href: `#${rightId}` })]),
+      el('g', { class: 'reflect-left' },  [el('use', { href: `#${leftId}` })]),
+    ]),
   ]);
 }
 
-// ─── Water surface ────────────────────────────────────────────────────────────
+// ─── Water body ───────────────────────────────────────────────────────────────
 
-function buildWaterSurface(colors) {
-  return el('rect', {
-    x: 0, y: WATER_Y,
-    width: W, height: H - WATER_Y,
-    fill: withAlpha(colors.background, 0.55),
+function buildWaterBody(colors, variant) {
+  const gradId = `water-grad-${variant}`;
+  const isDark = variant === 'dark';
+  const colorTop    = isDark ? 'rgba(5, 10, 20, 0.9)'    : 'rgba(180, 190, 205, 0.95)';
+  const colorBottom = isDark ? 'rgba(3,7,15,1.00)'     : 'rgba(150,165,185,1.00)';
+
+  return [
+    el('defs', {}, [
+      el('linearGradient', { id: gradId, x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, [
+        el('stop', { offset: '0%',   'stop-color': colorTop }),
+        el('stop', { offset: '100%', 'stop-color': colorBottom }),
+      ]),
+    ]),
+    el('rect', {
+      x: 0, y: 300,
+      width: W, height: H - 300,
+      fill: `url(#${gradId})`,
+    }),
+  ];
+}
+
+// ─── Trunk surface lines ──────────────────────────────────────────────────────
+
+function buildTrunkSurfaceLines(colors, variant) {
+  const stroke = variant === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.4)';
+  return [
+    el('line', { x1: 1055, y1: WATER_Y, x2: 1115, y2: WATER_Y, stroke, 'stroke-width': 1 }),
+    el('line', { x1: 177,  y1: WATER_Y, x2: 207,  y2: WATER_Y, stroke, 'stroke-width': 1 }),
+  ];
+}
+
+// ─── Trunk ripples ────────────────────────────────────────────────────────────
+
+function buildTrunkRipples(colors, variant) {
+  const waterClipId = `wc-${variant}`;
+  const nodes = [];
+
+  const sets = [
+    { cx: 1085, cy: WATER_Y, rx: 45, ry: 7, count: 3, sw: 0.9, opScale: 1.0,  baseDur: 6, gapDur: 2 },
+    { cx: 192,  cy: WATER_Y, rx: 25, ry: 5, count: 2, sw: 0.7, opScale: 0.6,  baseDur: 6, gapDur: 2 },
+  ];
+
+  sets.forEach(({ cx, cy, rx, ry, count, sw, opScale, baseDur, gapDur }) => {
+    const ripples = Array.from({ length: count }, (_, i) =>
+      el('ellipse', {
+        class: 'trunk-ripple',
+        cx, cy, rx, ry,
+        fill: 'none',
+        stroke: colors.borderSubtle,
+        'stroke-width': sw,
+        opacity: opScale.toFixed(1),
+        style: `animation-duration:${baseDur}s;animation-delay:-${(i * gapDur).toFixed(0)}s`,
+      })
+    );
+    nodes.push(el('g', { 'clip-path': `url(#${waterClipId})` }, ripples));
   });
+
+  return nodes;
+}
+
+// ─── Water shimmer ────────────────────────────────────────────────────────────
+
+function buildWaterShimmer(colors, variant) {
+  const rand = seeded(variant === 'dark' ? 37 : 59);
+  const stroke = variant === 'dark' ? colors.textPrimary : colors.textSecondary;
+  const lines = [];
+
+  for (let i = 0; i < 9; i++) {
+    const x1  = Math.round(40  + rand() * (W - 80));
+    const y   = Math.round(WATER_Y + 8 + rand() * (H - WATER_Y - 20));
+    const len = Math.round(15 + rand() * 20);
+    const cls = i % 2 === 0 ? 'shimmer-a' : 'shimmer-b';
+    const dur = (6 + rand() * 3).toFixed(1);
+    const del = -(rand() * parseFloat(dur)).toFixed(1);
+
+    lines.push(
+      el('line', {
+        class: cls,
+        x1, y1: y, x2: x1 + len, y2: y,
+        stroke,
+        'stroke-width': 1,
+        'stroke-linecap': 'round',
+        style: `animation-duration:${dur}s;animation-delay:${del}s`,
+      })
+    );
+  }
+
+  return lines;
+}
+
+// ─── Floating leaves ──────────────────────────────────────────────────────────
+
+function buildFloatingLeaves(colors, variant) {
+  const rand = seeded(variant === 'dark' ? 19 : 43);
+  const reds = [colors.graphicRed, colors.graphicDarkRed, colors.accentPrimary];
+  const leaves = [];
+
+  const zones = [
+    { cx: 1085, spread: 65, count: 5 },
+    { cx: 192,  spread: 45, count: 3 },
+  ];
+
+  zones.forEach(({ cx, spread, count }) => {
+    for (let i = 0; i < count; i++) {
+      const x   = Math.round(cx + (rand() - 0.5) * spread * 2);
+      const y   = (WATER_Y + 2 + rand() * 3).toFixed(1);
+      const col = reds[Math.floor(rand() * reds.length)];
+      const sc  = (0.5 + rand() * 0.2).toFixed(2);
+      const op  = (0.5 + rand() * 0.25).toFixed(2);
+      const dx  = Math.round((rand() - 0.5) * 40);
+      const rot = Math.round((rand() - 0.5) * 15);
+      const dur = (8 + rand() * 4).toFixed(1);
+      const del = -(rand() * parseFloat(dur)).toFixed(1);
+
+      leaves.push(
+        el('path', {
+          class: 'float-leaf',
+          d: 'M0-8C6-5 6 3 0 8C-6 3-6-5 0-8Z',
+          fill: col,
+          opacity: op,
+          transform: `translate(${x},${y}) scale(${sc})`,
+          style: `--fdx:${dx}px;--frot:${rot}deg;animation-duration:${dur}s;animation-delay:${del}s`,
+        })
+      );
+    }
+  });
+
+  return leaves;
 }
 
 // ─── CSS ──────────────────────────────────────────────────────────────────────
 
 function buildCSS() {
   return `
-.sway-right-back{animation:sway-rb 9s ease-in-out infinite alternate;transform-origin:1080px 230px}
-.sway-right-front{animation:sway-rf 6.5s ease-in-out infinite alternate;transform-origin:1080px 230px}
-.sway-left-back{animation:sway-lb 11s ease-in-out infinite alternate;transform-origin:195px 260px}
-.sway-left-front{animation:sway-lf 7.8s ease-in-out infinite alternate;transform-origin:195px 260px}
-.reflect-right{animation:sway-rb 9s ease-in-out infinite alternate;transform-origin:1080px ${H * 2 - 230}px}
-.reflect-left{animation:sway-lb 11s ease-in-out infinite alternate;transform-origin:195px ${H * 2 - 260}px}
-@keyframes sway-rb{from{transform:rotate(-.5deg)}to{transform:rotate(.6deg)}}
-@keyframes sway-rf{from{transform:rotate(-.8deg)}to{transform:rotate(.9deg)}}
-@keyframes sway-lb{from{transform:rotate(.4deg)}to{transform:rotate(-.5deg)}}
-@keyframes sway-lf{from{transform:rotate(.7deg)}to{transform:rotate(-.8deg)}}
+.sway-right-back{animation:sway-rb 9s ease-in-out infinite alternate;transform-origin:1085px 347px}
+.sway-right-front{animation:sway-rf 6s ease-in-out infinite alternate;transform-origin:1085px 347px}
+.sway-left-back{animation:sway-lb 11s ease-in-out infinite alternate;transform-origin:192px 301px}
+.sway-left-front{animation:sway-lf 7.5s ease-in-out infinite alternate;transform-origin:192px 301px}
+.reflect-right{animation:sway-rb 9s ease-in-out infinite alternate;transform-origin:1085px ${H * 2 - 347}px}
+.reflect-left{animation:sway-lb 11s ease-in-out infinite alternate;transform-origin:192px ${H * 2 - 301}px}
+@keyframes sway-rb{
+  0%  {transform:rotate(-.4deg) translateX(0)}
+  30% {transform:rotate( .7deg) translateX(1px)}
+  55% {transform:rotate( .3deg) translateX(.5px)}
+  80% {transform:rotate( .9deg) translateX(1.5px)}
+  100%{transform:rotate( .6deg) translateX(1px)}
+}
+@keyframes sway-rf{
+  0%  {transform:rotate(-.6deg) translateX(0)}
+  35% {transform:rotate(1.1deg) translateX(1.5px)}
+  60% {transform:rotate( .5deg) translateX(.8px)}
+  100%{transform:rotate(1.2deg) translateX(2px)}
+}
+@keyframes sway-lb{
+  0%  {transform:rotate( .3deg) translateX(0)}
+  25% {transform:rotate(-.6deg) translateX(-.8px)}
+  60% {transform:rotate(-.2deg) translateX(-.4px)}
+  100%{transform:rotate(-.8deg) translateX(-1px)}
+}
+@keyframes sway-lf{
+  0%  {transform:rotate( .5deg) translateX(0)}
+  40% {transform:rotate(-.9deg) translateX(-1px)}
+  70% {transform:rotate(-.4deg) translateX(-.6px)}
+  100%{transform:rotate(-1.0deg) translateX(-1.5px)}
+}
 
 .right-leaf,.left-leaf{opacity:0;animation:fall-leaf linear infinite}
 .right-leaf{animation-duration:var(--dur)}
@@ -464,6 +717,18 @@ function buildCSS() {
   48% {transform:translate(calc(var(--dx)*.45),calc(var(--dy)*.5)) rotate(190deg);opacity:.75}
   88% {opacity:.6}
   100%{transform:translate(var(--dx),var(--dy)) rotate(400deg);opacity:0}
+}
+
+.sky-nebula{animation:sky-drift ease-in-out infinite alternate}
+.sky-cloud{animation:sky-drift ease-in-out infinite alternate}
+@keyframes sky-drift{
+  from{transform:translate(0,0)}
+  to{transform:translate(var(--dx),var(--dy))}
+}
+.sky-star{animation:twinkle ease-in-out infinite alternate}
+@keyframes twinkle{
+  from{opacity:var(--op-lo)}
+  to{opacity:var(--op-hi)}
 }
 
 .star-move{
@@ -536,13 +801,55 @@ function buildCSS() {
   40%,100% {transform:scale(1);opacity:0}
 }
 
+.trunk-ripple{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:trunk-ripple-anim ease-out infinite;
+}
+@keyframes trunk-ripple-anim{
+  0%  {transform:scale(.2);opacity:0}
+  10% {opacity:.6}
+  80% {transform:scale(1.4);opacity:0}
+  100%{transform:scale(1.4);opacity:0}
+}
+
+.shimmer-a{
+  opacity:0;
+  animation:shimmer-a ease-in-out infinite alternate;
+}
+@keyframes shimmer-a{
+  0%  {transform:translateX(0);opacity:0}
+  30% {opacity:.35}
+  100%{transform:translateX(12px);opacity:0}
+}
+.shimmer-b{
+  opacity:0;
+  animation:shimmer-b ease-in-out infinite alternate;
+}
+@keyframes shimmer-b{
+  0%  {transform:translateX(0);opacity:0}
+  30% {opacity:.28}
+  100%{transform:translateX(-10px);opacity:0}
+}
+
+.float-leaf{
+  animation:float-leaf ease-in-out infinite alternate;
+}
+@keyframes float-leaf{
+  from{transform-box:fill-box;transform:translateX(0) rotate(0deg)}
+  to{transform-box:fill-box;transform:translateX(var(--fdx)) rotate(var(--frot))}
+}
+
 @media(prefers-reduced-motion:reduce){
   .sway-right-back,.sway-right-front,.sway-left-back,.sway-left-front,
   .reflect-right,.reflect-left,.right-leaf,.left-leaf,
   .star-move,.star-tail,.star-head,.star-head-core,
-  .star-flash,.star-splash,.ripple{animation:none;opacity:0}
+  .star-flash,.star-splash,.ripple,
+  .trunk-ripple,.shimmer-a,.shimmer-b,.float-leaf,
+  .sky-nebula,.sky-cloud,.sky-star{animation:none;opacity:0}
   .sway-right-back,.sway-right-front,.sway-left-back,.sway-left-front,
-  .reflect-right,.reflect-left{opacity:1}
+  .reflect-right,.reflect-left,
+  .sky-nebula,.sky-cloud,.sky-star{opacity:1}
 }
 `.trim();
 }
@@ -565,12 +872,14 @@ function buildVariant(variant, config, theme) {
   // Faint left-side accent glow
   const glowLeft  = buildGlow( 192, 240,  80, colors.graphicDarkRed, 14, bloomOp * 0.7, `gl-lt-${variant}`);
 
-  // Right tree: large, close-up, tajuk boleh terpotong
+  const sky = isDark ? buildSkyDark(colors, variant) : buildSkyLight(colors, variant);
+
+  // Right tree: large, rootY pushed down so foliage is visible within canvas
   const rightTree = buildTree({
     seed: 11,
-    rootX: 1085, rootY: WATER_Y,
-    trunkLen: 105, trunkWidth: 20,
-    depth: 5, leafCount: 9,
+    rootX: 1085, rootY: WATER_Y + 50,
+    trunkLen: 110, trunkWidth: 18,
+    depth: 5, leafCount: 12,
     colors,
     idPrefix: `r-${variant}`,
   });
@@ -578,9 +887,9 @@ function buildVariant(variant, config, theme) {
   // Left tree: smaller, different shape, more muted
   const leftTree = buildTree({
     seed: 47,
-    rootX: 192, rootY: WATER_Y,
-    trunkLen: 68, trunkWidth: 12,
-    depth: 5, leafCount: 6,
+    rootX: 192, rootY: WATER_Y + 6,
+    trunkLen: 88, trunkWidth: 15,
+    depth: 5, leafCount: 8,
     colors,
     idPrefix: `l-${variant}`,
   });
@@ -605,11 +914,15 @@ function buildVariant(variant, config, theme) {
     'left'
   );
 
-  const starDefs  = buildStarDefs(colors, variant);
+  const starDefs    = buildStarDefs(colors, variant);
   const starBodies  = buildStarBodies(colors, variant);
   const starImpacts = buildStarImpacts(colors, variant);
-  const reflected = buildReflection(rightTree.groupId, leftTree.groupId);
-  const water     = buildWaterSurface(colors);
+  const reflected   = buildReflection(rightTree.groupId, leftTree.groupId, variant);
+  const waterBody   = buildWaterBody(colors, variant);
+  const surfaceLines  = buildTrunkSurfaceLines(colors, variant);
+  const trunkRipples  = buildTrunkRipples(colors, variant);
+  const shimmer       = buildWaterShimmer(colors, variant);
+  const floatingLeaves = buildFloatingLeaves(colors, variant);
 
   return serialize(createDocument(width, height, [
     css(buildCSS()),
@@ -622,16 +935,16 @@ function buildVariant(variant, config, theme) {
       // Background
       el('rect', { width, height, fill: colors.background }),
 
+      // Sky layer
+      ...sky,
+
       // Bloom
       ...glowLarge,
       ...glowCore,
       ...glowLeft,
 
-      // Shared star gradient defs + water clipPath
+      // Star gradient defs + water clipPath
       ...starDefs,
-
-      // Star bodies — behind trees, in the sky
-      ...starBodies,
 
       // Left tree (muted, back)
       leftGroupMuted,
@@ -639,14 +952,29 @@ function buildVariant(variant, config, theme) {
       // Right tree (dominant)
       rightGroup,
 
-      // Water surface overlay
-      water,
+      // Water body — in front of trunks
+      ...waterBody,
 
-      // Star impacts (flash, splash, ripple) — above water overlay
-      ...starImpacts,
-
-      // Reflection
+      // Reflection — beneath ripples and shimmer
       reflected,
+
+      // Trunk surface intercept lines
+      ...surfaceLines,
+
+      // Trunk ripples
+      ...trunkRipples,
+
+      // Water shimmer
+      ...shimmer,
+
+      // Floating leaves
+      ...floatingLeaves,
+
+      // Star bodies — above water body so they're visible when crossing water
+      ...starBodies,
+
+      // Star impacts — topmost water layer
+      ...starImpacts,
 
       // Water divider line
       el('line', {
