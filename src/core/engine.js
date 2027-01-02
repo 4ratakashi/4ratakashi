@@ -3,8 +3,6 @@ import { writeFile } from '../utils/fs.js';
 import path from 'path';
 
 async function writeOutput(outputDir, outputConfig, svg) {
-  // Single output: outputConfig is a filename string.
-  // Multi output: outputConfig is an object { dark: 'file-dark.svg', light: 'file-light.svg' }.
   if (typeof outputConfig === 'string') {
     await writeFile(path.join(outputDir, outputConfig), svg);
     console.log(`  → ${path.join(outputDir, outputConfig)}`);

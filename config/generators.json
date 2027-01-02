@@ -82,117 +82,12 @@
       "tagline": "THERE IS NOTHING IMPOSSIBLE",
       "bio": [
         "\"To the one who charges the gap without hesitation,",
-        "plants his standard in the breach — to him, the impossible yields.",
+        "plants his standard in the breach â€” to him, the impossible yields.",
         "I do not wait for the world to open. I move, and the world opens.\"",
         "",
         "Build alone. Build completely. Leave nothing half-finished.",
         "Every line, every edge, every detail is deliberate.",
-        "The work stands on its own — quiet, sharp, and undeniable."
-      ]
-    }
-  },
-  "introAbout": {
-    "enabled": true,
-    "align": "right",
-    "width": 1280,
-    "height": 400,
-    "radius": 24,
-    "scale": 1.25,
-    "taglineGap": 22,
-    "stroke": {
-      "width": 3,
-      "color": "borderSubtle"
-    },
-    "padding": {
-      "x": 72,
-      "y": 76
-    },
-    "variants": {
-      "dark": {
-        "image": null,
-        "colors": {
-          "background": "background",
-          "accent": "accentPrimary",
-          "body": "textSecondary"
-        }
-      },
-      "light": {
-        "image": null,
-        "colors": {
-          "background": "background",
-          "accent": "accentPrimary",
-          "body": "textSecondary"
-        }
-      }
-    },
-    "layers": [
-      {
-        "type": "circle",
-        "cx": 268,
-        "cy": 210,
-        "r": 185,
-        "fill": "graphicDarkRed",
-        "only": "dark",
-        "effects": {
-          "saturate": 0.65,
-          "brightness": 0.55
-        }
-      },
-      {
-        "type": "circle",
-        "cx": 268,
-        "cy": 210,
-        "r": 185,
-        "fill": "graphicRed",
-        "only": "light",
-        "effects": {
-          "saturate": 0.85,
-          "brightness": 0.82
-        }
-      },
-      {
-        "type": "image",
-        "src": "assets/decorations/alexander-pride-extended.webp",
-        "x": -72,
-        "y": -450,
-        "width": 1200,
-        "height": 1200,
-        "preserveAspectRatio": "xMinYMax meet",
-        "effects": {
-          "shadow": {
-            "dx": 20,
-            "dy": 0,
-            "color": "graphicBlack"
-          }
-        }
-      }
-    ],
-    "text": {
-      "tagline": "ARATAKASHI IYAMIZU",
-      "bio": [
-        "Multidisciplinary engineer and visual designer at the intersection of systems",
-        "architecture, full-stack web engineering, and graphic design. Building cohesive,",
-        "self-contained digital products — from infrastructure and AI pipelines",
-        "to typography and 3D presentation."
-      ],
-      "focus": [
-        "AI SYSTEMS",
-        "FULL-STACK WEB",
-        "VISUAL IDENTITY"
-      ],
-      "metadata": [
-        {
-          "label": "ROLE",
-          "value": "Solo Product Engineer & Visual Designer"
-        },
-        {
-          "label": "BASED IN",
-          "value": "East Java, Indonesia"
-        },
-        {
-          "label": "ENVIRONMENT",
-          "value": "Arch Linux (Hyprland) · Windows"
-        }
+        "The work stands on its own â€” quiet, sharp, and undeniable."
       ]
     }
   },
@@ -456,55 +351,14 @@
       "x": 880
     }
   },
-  "statistics": {
-    "enabled": false,
-    "width": 1280,
-    "height": 300
-  },
   "contributions": {
     "enabled": true,
     "width": 1280,
     "height": 420
   },
-  "animated": { "enabled": true, "width": 1280, "height": 400 },
-  "sectionAbout": {
+  "animated": {
     "enabled": true,
-    "width": 900,
-    "height": 190,
-    "label": "ABOUT",
-    "chinese": "序言",
-    "bracketGap": 103
-  },
-  "sectionSkills": {
-    "enabled": true,
-    "width": 900,
-    "height": 190,
-    "label": "SKILLS",
-    "chinese": "技能",
-    "bracketGap": 96
-  },
-  "sectionProjects": {
-    "enabled": true,
-    "width": 900,
-    "height": 190,
-    "label": "PROJECTS",
-    "chinese": "造物",
-    "bracketGap": 132
-  },
-  "sectionExhibition": {
-    "enabled": true,
-    "width": 900,
-    "height": 190,
-    "label": "EXHIBITS",
-    "chinese": "展品",
-    "bracketGap": 129
-  },
-  "sectionContact": {
-    "enabled": true,
-    "width": 900,
-    "height": 190,
-    "label": "CONTACT",
-    "chinese": "联络",
-    "bracketGap": 147
+    "width": 1280,
+    "height": 400
   }
 }

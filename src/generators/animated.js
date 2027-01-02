@@ -1,4 +1,4 @@
-import { createDocument, serialize } from '../graphics/renderer.js';
+﻿import { createDocument, serialize } from '../graphics/renderer.js';
 
 const W = 1280;
 const H = 400;
@@ -7,14 +7,12 @@ const WATER_Y = 295;
 const el = (tag, attrs, children = []) => ({ tag, attrs, children });
 const css = (text) => el('style', {}, [{ text }]);
 
-// ─── Seeded RNG ───────────────────────────────────────────────────────────────
 
 function seeded(seed) {
   let s = seed;
   return () => (s = (s * 16807 + 0) % 2147483647) / 2147483647;
 }
 
-// ─── Hex helpers ─────────────────────────────────────────────────────────────
 
 function hexToRgb(hex) {
   const h = hex.replace('#', '');
@@ -28,14 +26,7 @@ function withAlpha(hex, a) {
   return `rgba(${r},${g},${b},${a.toFixed(2)})`;
 }
 
-// ─── Bloom / glow helpers ─────────────────────────────────────────────────────
 
-/**
- * Builds a static soft-glow circle using a feGaussianBlur filter.
- * filterUnits="userSpaceOnUse" with explicit x/y/width/height so the blur
- * region stays fixed in canvas space and never clips.
- * Only applied to static, non-animated elements.
- */
 function buildGlow(cx, cy, r, color, blur, opacity, filterId) {
   const pad  = blur * 3;
   const x    = cx - r - pad;
@@ -66,10 +57,6 @@ function buildGlow(cx, cy, r, color, blur, opacity, filterId) {
   ];
 }
 
-/**
- * Radial gradient halo for the flash ellipse — no filter, gradient only.
- * Returns a defs entry and a circle placed at (cx, cy).
- */
 function buildFlashHalo(cx, cy, r, color, opacity, gradId) {
   return [
     el('defs', {}, [
@@ -90,10 +77,6 @@ function buildFlashHalo(cx, cy, r, color, opacity, gradId) {
   ];
 }
 
-/**
- * Builds a tapered, slightly curved branch as an SVG path.
- * Returns a filled shape (two bezier curves forming the tapered branch silhouette).
- */
 function branchPath(x1, y1, x2, y2, w1, w2) {
   const dx = x2 - x1;
   const dy = y2 - y1;
@@ -101,7 +84,6 @@ function branchPath(x1, y1, x2, y2, w1, w2) {
   const nx = -dy / len;
   const ny = dx / len;
 
-  // Slight curve via a single control point offset
   const cpx = (x1 + x2) / 2 + ny * len * 0.08;
   const cpy = (y1 + y2) / 2 - nx * len * 0.08;
 
@@ -194,7 +176,6 @@ function treeGroup({ branches, leavesBack, leavesFront, groupId }, swayClass) {
   ]);
 }
 
-// ─── Falling leaves ───────────────────────────────────────────────────────────
 
 function buildFallingLeaves(colors, rand, count, originX, originXSpread, originY, originYSpread, idPrefix) {
   const reds = [colors.graphicRed, colors.graphicDarkRed, colors.accentPrimary];
@@ -223,14 +204,11 @@ function buildFallingLeaves(colors, rand, count, originX, originXSpread, originY
   });
 }
 
-// ─── Sky layer ────────────────────────────────────────────────────────────────
 
 function buildSkyDark(colors, variant) {
   const rand = seeded(73);
   const nodes = [];
 
-  // Nebula ellipses — left cluster and right cluster, centre kept clear.
-  // Positions stay in x 30–370 (left) and x 910–1250 (right), y 15–220.
   const nebulaDefs = [
     { cx: 110, cy:  80, rx: 155, ry: 52, col: colors.graphicRed,          op: 0.13, dx:  12, dy:  5, dur: 42 },
     { cx: 260, cy: 160, rx: 120, ry: 38, col: colors.graphicDarkRed,       op: 0.10, dx:  -9, dy:  7, dur: 55 },
@@ -257,7 +235,6 @@ function buildSkyDark(colors, variant) {
     );
   });
 
-  // Twinkling stars — spread across full sky width, avoid water area.
   const starData = Array.from({ length: 26 }, (_, i) => {
     const x    = Math.round(30 + rand() * 1220);
     const y    = Math.round(10 + rand() * 255);
@@ -287,7 +264,6 @@ function buildSkyLight(colors, variant) {
   const rand = seeded(91);
   const nodes = [];
 
-  // Ink-wash clouds — very flat ellipses, left and right only.
   const cloudDefs = [
     { cx: 150, cy:  65, rx: 240, ry: 18, dx:  8, dy:  3, dur: 52 },
     { cx:  80, cy: 155, rx: 165, ry: 14, dx: -7, dy:  4, dur: 44 },
@@ -321,18 +297,14 @@ function buildSkyLight(colors, variant) {
 }
 
 const STAR_DEFS = [
-  // far
   { ix: 540, iy: 312, delay: 0.0, tail: 180, hw: 1.2, gw: 5.0, cycle: 9.5,  sc: 0.60, opMod: 0.65 },
   { ix: 540, iy: 312, delay: 5.2, tail: 180, hw: 1.2, gw: 5.0, cycle: 10.0, sc: 0.60, opMod: 0.65 },
-  // mid
   { ix: 780, iy: 342, delay: 1.8, tail: 200, hw: 1.5, gw: 6.0, cycle: 10.5, sc: 0.85, opMod: 0.85 },
   { ix: 780, iy: 342, delay: 7.0, tail: 200, hw: 1.5, gw: 6.0, cycle: 11.0, sc: 0.85, opMod: 0.85 },
-  // near
   { ix: 640, iy: 374, delay: 3.4, tail: 220, hw: 1.8, gw: 7.0, cycle: 9.5,  sc: 1.10, opMod: 1.0  },
   { ix: 640, iy: 374, delay: 8.6, tail: 220, hw: 1.8, gw: 7.0, cycle: 11.0, sc: 1.10, opMod: 1.0  },
 ];
 
-// Shared defs (gradients) — emitted once, referenced by both sky and water layers.
 function buildStarDefs(colors, variant) {
   const coreColor = variant === 'dark' ? colors.textPrimary     : colors.graphicDarkRed;
   const glowColor = variant === 'dark' ? colors.accentSecondary : colors.graphicGold;
@@ -378,7 +350,6 @@ function buildStarDefs(colors, variant) {
   return nodes;
 }
 
-// Sky layer: star bodies only (tail + head). Rendered before trees.
 function buildStarBodies(colors, variant) {
   const coreColor = variant === 'dark' ? colors.textPrimary     : colors.graphicDarkRed;
   const glowColor = variant === 'dark' ? colors.accentSecondary : colors.graphicGold;
@@ -431,8 +402,6 @@ function buildStarBodies(colors, variant) {
   });
 }
 
-// Water layer: flash, splash, ripple. Rendered after water overlay so
-// they are never obscured by it.
 function buildStarImpacts(colors, variant) {
   const flashColor = variant === 'dark' ? colors.textPrimary : colors.accentPrimary;
   const waterClipId = `wc-${variant}`;
@@ -446,7 +415,6 @@ function buildStarImpacts(colors, variant) {
     const ripRy    = 10  * sc;
     const splashAngles = [-52, -80, -108];
 
-    // Flash: halo + core ellipse
     nodes.push(
       el('g', { transform: `translate(${ix},${iy})` }, [
         el('g', { transform: `scale(${sc})` }, [
@@ -468,7 +436,6 @@ function buildStarImpacts(colors, variant) {
       ])
     );
 
-    // Splash
     nodes.push(
       el('g', { transform: `translate(${ix},${iy})` }, [
         el('g', { transform: `scale(${sc})` }, [
@@ -491,7 +458,6 @@ function buildStarImpacts(colors, variant) {
       ])
     );
 
-    // Ripples — clipped to water area
     nodes.push(
       el('g', { 'clip-path': `url(#${waterClipId})` }, [
         ...Array.from({ length: 3 }, (_, r) =>
@@ -512,12 +478,9 @@ function buildStarImpacts(colors, variant) {
   return nodes;
 }
 
-// ─── Reflection ───────────────────────────────────────────────────────────────
 
 function buildReflection(rightId, leftId, variant) {
   const filterId = `reflect-blur-${variant}`;
-  // Mirror Y about WATER_Y: scale(1,-1) then translate back.
-  // feGaussianBlur stdDeviation=1.8 simulates imperfect water surface.
   return el('g', {}, [
     el('defs', {}, [
       el('filter', {
@@ -540,7 +503,6 @@ function buildReflection(rightId, leftId, variant) {
   ]);
 }
 
-// ─── Water body ───────────────────────────────────────────────────────────────
 
 function buildWaterBody(colors, variant) {
   const gradId = `water-grad-${variant}`;
@@ -563,7 +525,6 @@ function buildWaterBody(colors, variant) {
   ];
 }
 
-// ─── Trunk surface lines ──────────────────────────────────────────────────────
 
 function buildTrunkSurfaceLines(colors, variant) {
   const stroke = variant === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.4)';
@@ -573,7 +534,6 @@ function buildTrunkSurfaceLines(colors, variant) {
   ];
 }
 
-// ─── Trunk ripples ────────────────────────────────────────────────────────────
 
 function buildTrunkRipples(colors, variant) {
   const waterClipId = `wc-${variant}`;
@@ -602,7 +562,6 @@ function buildTrunkRipples(colors, variant) {
   return nodes;
 }
 
-// ─── Water shimmer ────────────────────────────────────────────────────────────
 
 function buildWaterShimmer(colors, variant) {
   const rand = seeded(variant === 'dark' ? 37 : 59);
@@ -632,7 +591,6 @@ function buildWaterShimmer(colors, variant) {
   return lines;
 }
 
-// ─── Floating leaves ──────────────────────────────────────────────────────────
 
 function buildFloatingLeaves(colors, variant) {
   const rand = seeded(variant === 'dark' ? 19 : 43);
@@ -672,7 +630,6 @@ function buildFloatingLeaves(colors, variant) {
   return leaves;
 }
 
-// ─── CSS ──────────────────────────────────────────────────────────────────────
 
 function buildCSS() {
   return `
@@ -854,7 +811,6 @@ function buildCSS() {
 `.trim();
 }
 
-// ─── Variant builder ──────────────────────────────────────────────────────────
 
 function buildVariant(variant, config, theme) {
   const colors  = theme.tokens.modes[variant];
@@ -862,19 +818,14 @@ function buildVariant(variant, config, theme) {
   const clipId  = `clip-animated-${variant}`;
   const isDark  = variant === 'dark';
 
-  // Bloom opacity: dark full strength, light ~half.
   const bloomOp = isDark ? 0.13 : 0.06;
 
-  // Static bloom circles — filter only on these non-animated elements.
-  // Two overlapping circles: large soft halo + tighter brighter core.
   const glowLarge = buildGlow(1085, 185, 175, colors.graphicRed, 18, bloomOp,        `gl-lg-${variant}`);
   const glowCore  = buildGlow(1085, 185,  90, colors.graphicRed, 12, bloomOp * 1.6,  `gl-co-${variant}`);
-  // Faint left-side accent glow
   const glowLeft  = buildGlow( 192, 240,  80, colors.graphicDarkRed, 14, bloomOp * 0.7, `gl-lt-${variant}`);
 
   const sky = isDark ? buildSkyDark(colors, variant) : buildSkyLight(colors, variant);
 
-  // Right tree: large, rootY pushed down so foliage is visible within canvas
   const rightTree = buildTree({
     seed: 11,
     rootX: 1085, rootY: WATER_Y + 50,
@@ -884,7 +835,6 @@ function buildVariant(variant, config, theme) {
     idPrefix: `r-${variant}`,
   });
 
-  // Left tree: smaller, different shape, more muted
   const leftTree = buildTree({
     seed: 47,
     rootX: 192, rootY: WATER_Y + 6,
@@ -897,7 +847,6 @@ function buildVariant(variant, config, theme) {
   const rightGroup = treeGroup(rightTree, 'sway-right');
   const leftGroup  = treeGroup(leftTree,  'sway-left');
 
-  // Left tree dimmed
   const leftGroupMuted = el('g', { opacity: 0.52 }, [leftGroup]);
 
   const leafRandRight = seeded(83);
@@ -932,62 +881,45 @@ function buildVariant(variant, config, theme) {
       ]),
     ]),
     el('g', { 'clip-path': `url(#${clipId})` }, [
-      // Background
       el('rect', { width, height, fill: colors.background }),
 
-      // Sky layer
       ...sky,
 
-      // Bloom
       ...glowLarge,
       ...glowCore,
       ...glowLeft,
 
-      // Star gradient defs + water clipPath
       ...starDefs,
 
-      // Left tree (muted, back)
       leftGroupMuted,
 
-      // Right tree (dominant)
       rightGroup,
 
-      // Water body — in front of trunks
       ...waterBody,
 
-      // Reflection — beneath ripples and shimmer
       reflected,
 
-      // Trunk surface intercept lines
       ...surfaceLines,
 
-      // Trunk ripples
       ...trunkRipples,
 
-      // Water shimmer
       ...shimmer,
 
-      // Floating leaves
       ...floatingLeaves,
 
-      // Star bodies — above water body so they're visible when crossing water
       ...starBodies,
 
-      // Star impacts — topmost water layer
       ...starImpacts,
 
-      // Water divider line
       el('line', {
         x1: 0, y1: WATER_Y, x2: width, y2: WATER_Y,
         stroke: colors.borderSubtle, 'stroke-width': 1,
       }),
 
-      // Falling leaves
       ...rightLeaves,
       ...leftLeaves,
     ]),
 
-    // Border frame
     el('rect', {
       x: 1.5, y: 1.5,
       width: width - 3, height: height - 3,
@@ -999,7 +931,6 @@ function buildVariant(variant, config, theme) {
   ]));
 }
 
-// ─── Export ───────────────────────────────────────────────────────────────────
 
 export async function generateClosing({ theme, config }) {
   return {

@@ -1,48 +1,29 @@
 {
-  "username": "4ratakashi",
-  "displayName": "Aratakashi Iyamizu",
-  "timezone": "Asia/Jakarta",
-  "contributions": { "dark": "contributions/dark.svg", "light": "contributions/light.svg" },
-  "outputs": {
-    "directory": "generated",
-    "introPhilosophy": {
-      "dark": "intro-philosophy/dark.svg",
-      "light": "intro-philosophy/light.svg"
-    },
-    "animated": { "dark": "animated/dark.svg", "light": "animated/light.svg" },
-    "introAbout": {
-      "dark": "intro-about/dark.svg",
-      "light": "intro-about/light.svg"
-    },
-    "introSkills": { "dark": "intro-skills/dark.svg", "light": "intro-skills/light.svg" },
-    "banner": "banner.svg",
-    "statistics": {
-      "dark": "statistics/dark.svg",
-      "light": "statistics/light.svg"
-    },
-    "contributions": {
-      "dark": "contributions/dark.svg",
-      "light": "contributions/light.svg"
-    },
-    "sectionAbout": {
-      "dark": "section-about/dark.svg",
-      "light": "section-about/light.svg"
-    },
-    "sectionSkills": {
-      "dark": "section-skills/dark.svg",
-      "light": "section-skills/light.svg"
-    },
-    "sectionProjects": {
-      "dark": "section-projects/dark.svg",
-      "light": "section-projects/light.svg"
-    },
-    "sectionExhibition": {
-      "dark": "section-exhibition/dark.svg",
-      "light": "section-exhibition/light.svg"
-    },
-    "sectionContact": {
-      "dark": "section-contact/dark.svg",
-      "light": "section-contact/light.svg"
-    }
-  }
+    "username":  "4ratakashi",
+    "displayName":  "Aratakashi Iyamizu",
+    "timezone":  "Asia/Jakarta",
+    "contributions":  {
+                          "dark":  "contributions/dark.svg",
+                          "light":  "contributions/light.svg"
+                      },
+    "outputs":  {
+                    "directory":  "generated",
+                    "introPhilosophy":  {
+                                            "dark":  "intro-philosophy/dark.svg",
+                                            "light":  "intro-philosophy/light.svg"
+                                        },
+                    "animated":  {
+                                     "dark":  "animated/dark.svg",
+                                     "light":  "animated/light.svg"
+                                 },
+                    "introSkills":  {
+                                        "dark":  "intro-skills/dark.svg",
+                                        "light":  "intro-skills/light.svg"
+                                    },
+                    "banner":  "banner.svg",
+                    "contributions":  {
+                                          "dark":  "contributions/dark.svg",
+                                          "light":  "contributions/light.svg"
+                                      }
+                }
 }

@@ -60,14 +60,12 @@ export async function fetchRepositories(username) {
 
 export async function fetchContributions(username) {
   const cached = await get(`contributions_${username}`);
-  if (cached) return cached;
+  if (cached?.weeks?.length) return cached;
 
-  // GitHub REST API does not expose contribution calendar data.
-  // The contributions endpoint requires GraphQL with authentication.
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
     console.warn('GITHUB_TOKEN not set — contribution data unavailable.');
-    return { weeks: [] };
+    return { total: 0, weeks: [] };
   }
 
   const query = `{

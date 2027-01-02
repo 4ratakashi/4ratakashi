@@ -1,10 +1,7 @@
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const XLINK_NAMESPACE = 'http://www.w3.org/1999/xlink';
 
-// Tags whose content must be preserved as-is (not escaped)
 const RAW_CONTENT_TAGS = new Set(['style']);
-
-// Tags that must always use an explicit closing tag, never self-close
 const NEVER_SELF_CLOSE = new Set(['svg']);
 
 export function createDocument(width, height, children = []) {

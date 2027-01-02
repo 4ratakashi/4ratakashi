@@ -40,15 +40,25 @@ const MOTION_CSS = `
 const el = (tag, attrs, children = []) => ({ tag, attrs, children });
 const label = (content, attrs) => el('text', attrs, [{ text: String(content) }]);
 
-function calculateStats(weeks) {
+export function calculateStats(weeks) {
   const days = weeks.flatMap((w) => w.days);
-  if (!days.length) return emptyStats();
+  if (!days.length) {
+    return {
+      total: 0,
+      longestStreak: 0,
+      currentStreak: 0,
+      bestDay: { date: null, count: 0 },
+      dailyAverage: 0,
+      peakMonth: { label: null, count: 0 },
+      activityRate: 0,
+      longestGap: 0,
+    };
+  }
 
   const sorted = [...days].sort((a, b) => (a.date < b.date ? -1 : 1));
   const total = sorted.reduce((sum, d) => sum + d.count, 0);
   const periodDays = sorted.length;
 
-  // Longest streak
   let longestStreak = 0;
   let run = 0;
   for (const day of sorted) {
@@ -56,7 +66,6 @@ function calculateStats(weeks) {
     if (run > longestStreak) longestStreak = run;
   }
 
-  // Current streak — hari berjalan yang belum selesai tidak memutus streak
   let i = sorted.length - 1;
   if (sorted[i]?.count === 0) i--;
   let currentStreak = 0;
@@ -65,7 +74,6 @@ function calculateStats(weeks) {
     i--;
   }
 
-  // Best day — tie-break ke tanggal terbaru
   let bestCount = 0;
   let bestDate = null;
   for (const day of sorted) {
@@ -75,13 +83,11 @@ function calculateStats(weeks) {
     }
   }
 
-  // Daily average
   const dailyAverage = periodDays > 0 ? +(total / periodDays).toFixed(2) : 0;
 
-  // Peak month — tie-break ke bulan terbaru
   const monthTotals = {};
   for (const day of sorted) {
-    const m = day.date.slice(0, 7); // "YYYY-MM"
+    const m = day.date.slice(0, 7);
     monthTotals[m] = (monthTotals[m] ?? 0) + day.count;
   }
   let peakMonth = null;
@@ -92,15 +98,11 @@ function calculateStats(weeks) {
       peakMonth = m;
     }
   }
-  const peakMonthLabel = peakMonth
-    ? MONTHS[parseInt(peakMonth.slice(5, 7), 10) - 1]
-    : null;
+  const peakMonthLabel = peakMonth ? MONTHS[parseInt(peakMonth.slice(5, 7), 10) - 1] : null;
 
-  // Activity rate
   const activeDays = sorted.filter((d) => d.count > 0).length;
   const activityRate = periodDays > 0 ? +((activeDays / periodDays) * 100).toFixed(1) : 0;
 
-  // Longest gap — hanya antara hari aktif pertama dan terakhir
   const firstActive = sorted.findIndex((d) => d.count > 0);
   const lastActive = sorted.findLastIndex((d) => d.count > 0);
   let longestGap = 0;
@@ -121,19 +123,6 @@ function calculateStats(weeks) {
     peakMonth: { label: peakMonthLabel, count: peakCount },
     activityRate,
     longestGap,
-  };
-}
-
-function emptyStats() {
-  return {
-    total: 0,
-    longestStreak: 0,
-    currentStreak: 0,
-    bestDay: { date: null, count: 0 },
-    dailyAverage: 0,
-    peakMonth: { label: null, count: 0 },
-    activityRate: 0,
-    longestGap: 0,
   };
 }
 
@@ -194,7 +183,6 @@ function buildRateBar(activityRate, colors, width) {
 }
 
 function buildDiagonalStroke(width, height, colors) {
-  // Ink stroke diagonal di pojok kanan bawah
   const x1 = width - PAD - 80;
   const y1 = height - 32;
   const x2 = width - PAD + 20;
@@ -281,16 +269,9 @@ function buildVariant(variant, { width, height }, theme, stats, fontCSS) {
       el('rect', { width, height, rx: 24 }),
     ]),
     el('g', { 'clip-path': `url(#card-stats-${variant})` }, [
-
       el('rect', { class: 'bg-fade', width, height, fill: colors.background }),
-
-      // Vertical strip (Opsi B)
       buildVerticalStrip(width, height, colors, typography),
-
-      // Grid echo (Opsi C)
       buildGridEcho(width, height, colors),
-
-      // Header — kanji + label
       label('記録', {
         class: 'header-draw',
         x: PAD, y: 66,
@@ -307,8 +288,6 @@ function buildVariant(variant, { width, height }, theme, stats, fontCSS) {
         'font-size': 26,
         'letter-spacing': 5,
       }),
-
-      // Separator line
       el('line', {
         class: 'line-draw',
         x1: PAD, y1: 96,
@@ -317,17 +296,10 @@ function buildVariant(variant, { width, height }, theme, stats, fontCSS) {
         'stroke-width': 1,
         'stroke-dasharray': lineWidth,
       }),
-
-      // Stat values
       ...buildStatText(statItems, variant, colors, typography),
-
-      // Activity rate progress bar
       ...buildRateBar(stats.activityRate, colors, width),
-
-      // Diagonal ink stroke (Opsi A)
       buildDiagonalStroke(width, height, colors),
     ]),
-
     el('rect', {
       class: 'border-fade',
       x: 1.5, y: 1.5,
@@ -355,5 +327,3 @@ export async function generateStatistics({ context, theme, config }) {
     light: buildVariant('light', config, theme, stats, fontCSS),
   };
 }
-
-export { calculateStats };
