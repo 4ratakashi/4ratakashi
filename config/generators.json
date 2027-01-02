@@ -457,7 +457,7 @@
     }
   },
   "statistics": {
-    "enabled": true,
+    "enabled": false,
     "width": 1280,
     "height": 300
   },
@@ -466,6 +466,7 @@
     "width": 1280,
     "height": 420
   },
+  "animated": { "enabled": true, "width": 1280, "height": 400 },
   "sectionAbout": {
     "enabled": true,
     "width": 900,

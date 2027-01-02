@@ -9,6 +9,7 @@
       "dark": "intro-philosophy/dark.svg",
       "light": "intro-philosophy/light.svg"
     },
+    "animated": { "dark": "animated/dark.svg", "light": "animated/light.svg" },
     "introAbout": {
       "dark": "intro-about/dark.svg",
       "light": "intro-about/light.svg"
