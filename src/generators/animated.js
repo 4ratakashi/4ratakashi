@@ -28,7 +28,67 @@ function withAlpha(hex, a) {
   return `rgba(${r},${g},${b},${a.toFixed(2)})`;
 }
 
-// ─── Tree builder ─────────────────────────────────────────────────────────────
+// ─── Bloom / glow helpers ─────────────────────────────────────────────────────
+
+/**
+ * Builds a static soft-glow circle using a feGaussianBlur filter.
+ * filterUnits="userSpaceOnUse" with explicit x/y/width/height so the blur
+ * region stays fixed in canvas space and never clips.
+ * Only applied to static, non-animated elements.
+ */
+function buildGlow(cx, cy, r, color, blur, opacity, filterId) {
+  const pad  = blur * 3;
+  const x    = cx - r - pad;
+  const y    = cy - r - pad;
+  const size = (r + pad) * 2;
+
+  return [
+    el('defs', {}, [
+      el('filter', {
+        id: filterId,
+        filterUnits: 'userSpaceOnUse',
+        x: x.toFixed(0), y: y.toFixed(0),
+        width: size.toFixed(0), height: size.toFixed(0),
+      }, [
+        el('feGaussianBlur', { stdDeviation: blur, result: 'blur' }),
+        el('feMerge', {}, [
+          el('feMergeNode', { in: 'blur' }),
+          el('feMergeNode', { in: 'SourceGraphic' }),
+        ]),
+      ]),
+    ]),
+    el('circle', {
+      cx, cy, r,
+      fill: color,
+      opacity: opacity.toFixed(2),
+      filter: `url(#${filterId})`,
+    }),
+  ];
+}
+
+/**
+ * Radial gradient halo for the flash ellipse — no filter, gradient only.
+ * Returns a defs entry and a circle placed at (cx, cy).
+ */
+function buildFlashHalo(cx, cy, r, color, opacity, gradId) {
+  return [
+    el('defs', {}, [
+      el('radialGradient', {
+        id: gradId,
+        cx: '50%', cy: '50%', r: '50%',
+        gradientUnits: 'objectBoundingBox',
+      }, [
+        el('stop', { offset: '0%',   'stop-color': color, 'stop-opacity': opacity.toFixed(2) }),
+        el('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0' }),
+      ]),
+    ]),
+    el('ellipse', {
+      cx, cy,
+      rx: r, ry: Math.round(r * 0.35),
+      fill: `url(#${gradId})`,
+    }),
+  ];
+}
 
 /**
  * Builds a tapered, slightly curved branch as an SVG path.
@@ -165,120 +225,143 @@ function buildFallingLeaves(colors, rand, count, originX, originXSpread, originY
 
 // ─── Stars ────────────────────────────────────────────────────────────────────
 
-function buildStars(colors, variant, clipId) {
-  // Three depth layers: far, mid, near.
-  // Each layer has two stars staggered in time.
-  // sc    = visual scale applied to tail, head, flash, splash, ripple sizes.
-  // opMod = opacity multiplier for the outer star group (far = dimmer).
-  const starDefs = [
-    // far
-    { ix: 540, iy: 312, delay: 0.0, tail: 180, hw: 1.2, gw: 5.0, cycle: 9.5,  sc: 0.60, opMod: 0.65 },
-    { ix: 540, iy: 312, delay: 5.2, tail: 180, hw: 1.2, gw: 5.0, cycle: 10.0, sc: 0.60, opMod: 0.65 },
-    // mid
-    { ix: 780, iy: 342, delay: 1.8, tail: 200, hw: 1.5, gw: 6.0, cycle: 10.5, sc: 0.85, opMod: 0.85 },
-    { ix: 780, iy: 342, delay: 7.0, tail: 200, hw: 1.5, gw: 6.0, cycle: 11.0, sc: 0.85, opMod: 0.85 },
-    // near
-    { ix: 640, iy: 374, delay: 3.4, tail: 220, hw: 1.8, gw: 7.0, cycle: 9.5,  sc: 1.10, opMod: 1.0  },
-    { ix: 640, iy: 374, delay: 8.6, tail: 220, hw: 1.8, gw: 7.0, cycle: 11.0, sc: 1.10, opMod: 1.0  },
-  ];
+const STAR_DEFS = [
+  // far
+  { ix: 540, iy: 312, delay: 0.0, tail: 180, hw: 1.2, gw: 5.0, cycle: 9.5,  sc: 0.60, opMod: 0.65 },
+  { ix: 540, iy: 312, delay: 5.2, tail: 180, hw: 1.2, gw: 5.0, cycle: 10.0, sc: 0.60, opMod: 0.65 },
+  // mid
+  { ix: 780, iy: 342, delay: 1.8, tail: 200, hw: 1.5, gw: 6.0, cycle: 10.5, sc: 0.85, opMod: 0.85 },
+  { ix: 780, iy: 342, delay: 7.0, tail: 200, hw: 1.5, gw: 6.0, cycle: 11.0, sc: 0.85, opMod: 0.85 },
+  // near
+  { ix: 640, iy: 374, delay: 3.4, tail: 220, hw: 1.8, gw: 7.0, cycle: 9.5,  sc: 1.10, opMod: 1.0  },
+  { ix: 640, iy: 374, delay: 8.6, tail: 220, hw: 1.8, gw: 7.0, cycle: 11.0, sc: 1.10, opMod: 1.0  },
+];
 
-  const coreColor  = variant === 'dark' ? colors.textPrimary     : colors.graphicDarkRed;
-  const glowColor  = variant === 'dark' ? colors.accentSecondary : colors.graphicGold;
-  const flashColor = variant === 'dark' ? colors.textPrimary     : colors.accentPrimary;
+// Shared defs (gradients) — emitted once, referenced by both sky and water layers.
+function buildStarDefs(colors, variant) {
+  const coreColor = variant === 'dark' ? colors.textPrimary     : colors.graphicDarkRed;
+  const glowColor = variant === 'dark' ? colors.accentSecondary : colors.graphicGold;
+  const flashColor = variant === 'dark' ? colors.textPrimary    : colors.accentPrimary;
 
   const waterClipId = `wc-${variant}`;
   const nodes = [];
 
-  // clipPath that restricts ripples to the water area
   nodes.push(el('defs', {}, [
     el('clipPath', { id: waterClipId }, [
       el('rect', { x: 0, y: WATER_Y, width: W, height: H - WATER_Y }),
     ]),
   ]));
 
-  starDefs.forEach(({ ix, iy, delay, tail, hw, gw, cycle, sc, opMod }, i) => {
-    const suffix   = `${i}-${variant}`;
-    // travel: enough to start fully off-canvas at 45°, passing the horizon
-    const travel   = Math.round(tail * sc + 380 + i * 15);
-
-    const tailSc   = tail * sc;
-    const hwSc     = hw   * sc;
-    const gwSc     = gw   * sc;
-    const flashRx  = 28   * sc;
-    const flashRy  = 5    * sc;
-    const ripRx    = 68   * sc;
-    const ripRy    = 10   * sc;
-    const splashSc = sc;
-
-    const gradCore = `gc${suffix}`;
-    const gradGlow = `gg${suffix}`;
-    const gradHalo = `gh${suffix}`;
-
+  STAR_DEFS.forEach(({ sc }, i) => {
+    const suffix = `${i}-${variant}`;
     nodes.push(el('defs', {}, [
-      el('linearGradient', { id: gradCore, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
-        el('stop', { offset: '0%',   'stop-color': coreColor, 'stop-opacity': '0' }),
-        el('stop', { offset: '55%',  'stop-color': coreColor, 'stop-opacity': '0.6' }),
-        el('stop', { offset: '100%', 'stop-color': coreColor, 'stop-opacity': '1' }),
+      el('linearGradient', { id: `gc${suffix}`, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
+        el('stop', { offset: '0%',   'stop-color': coreColor,  'stop-opacity': '0' }),
+        el('stop', { offset: '55%',  'stop-color': coreColor,  'stop-opacity': '0.6' }),
+        el('stop', { offset: '100%', 'stop-color': coreColor,  'stop-opacity': '1' }),
       ]),
-      el('linearGradient', { id: gradGlow, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
+      el('linearGradient', { id: `gg${suffix}`, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
         el('stop', { offset: '0%',   'stop-color': glowColor, 'stop-opacity': '0' }),
         el('stop', { offset: '50%',  'stop-color': glowColor, 'stop-opacity': '0.18' }),
         el('stop', { offset: '100%', 'stop-color': glowColor, 'stop-opacity': '0.42' }),
       ]),
-      el('radialGradient', { id: gradHalo, cx: '50%', cy: '50%', r: '50%' }, [
+      el('radialGradient', { id: `gh${suffix}`, cx: '50%', cy: '50%', r: '50%' }, [
         el('stop', { offset: '0%',   'stop-color': glowColor, 'stop-opacity': '0.6' }),
         el('stop', { offset: '100%', 'stop-color': glowColor, 'stop-opacity': '0' }),
       ]),
+      el('radialGradient', {
+        id: `fh${suffix}`,
+        cx: '50%', cy: '50%', r: '50%',
+        gradientUnits: 'objectBoundingBox',
+      }, [
+        el('stop', { offset: '0%',   'stop-color': flashColor, 'stop-opacity': '0.55' }),
+        el('stop', { offset: '100%', 'stop-color': flashColor, 'stop-opacity': '0' }),
+      ]),
     ]));
+  });
 
-    // ── Star body ────────────────────────────────────────────────────────────
-    nodes.push(
+  return nodes;
+}
+
+// Sky layer: star bodies only (tail + head). Rendered before trees.
+function buildStarBodies(colors, variant) {
+  const coreColor = variant === 'dark' ? colors.textPrimary     : colors.graphicDarkRed;
+  const glowColor = variant === 'dark' ? colors.accentSecondary : colors.graphicGold;
+
+  return STAR_DEFS.map(({ ix, iy, delay, tail, hw, gw, cycle, sc, opMod }, i) => {
+    const suffix  = `${i}-${variant}`;
+    const travel  = Math.round(tail * sc + 380 + i * 15);
+    const tailSc  = tail * sc;
+
+    return el('g', {
+      transform: `translate(${ix},${iy}) rotate(45)`,
+      opacity: opMod,
+    }, [
       el('g', {
-        transform: `translate(${ix},${iy}) rotate(45)`,
-        opacity: opMod,
+        class: 'star-move',
+        style: `--travel:${travel}px;animation-duration:${cycle}s;animation-delay:${delay}s`,
       }, [
         el('g', {
-          class: 'star-move',
-          style: `--travel:${travel}px;animation-duration:${cycle}s;animation-delay:${delay}s`,
+          class: 'star-tail',
+          style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
         }, [
-          el('g', {
-            class: 'star-tail',
-            style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
-          }, [
-            el('polygon', {
-              points: `-${tailSc},${gwSc} -${tailSc},-${gwSc} 0,0`,
-              fill: `url(#${gradGlow})`,
-            }),
-            el('polygon', {
-              points: `-${tailSc},${hwSc} -${tailSc},-${hwSc} 0,0`,
-              fill: `url(#${gradCore})`,
-            }),
-            el('circle', { cx: -(tailSc * 0.12), cy: 0, r: (1.4 * sc).toFixed(2), fill: coreColor }),
-            el('circle', { cx: -(tailSc * 0.22), cy: 0, r: (1.1 * sc).toFixed(2), fill: glowColor }),
-            el('circle', { cx: -(tailSc * 0.36), cy: 0, r: (0.9 * sc).toFixed(2), fill: coreColor }),
-          ]),
-          el('ellipse', {
-            class: 'star-head',
-            cx: 0, cy: 0,
-            rx: (10 * sc).toFixed(2), ry: (10 * sc).toFixed(2),
-            fill: `url(#${gradHalo})`,
-            style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
+          el('polygon', {
+            points: `-${tailSc},${gw * sc} -${tailSc},-${gw * sc} 0,0`,
+            fill: `url(#gg${suffix})`,
           }),
-          el('ellipse', {
-            class: 'star-head-core',
-            cx: 0, cy: 0,
-            rx: (4 * sc).toFixed(2), ry: (2.5 * sc).toFixed(2),
-            fill: coreColor,
-            style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
+          el('polygon', {
+            points: `-${tailSc},${hw * sc} -${tailSc},-${hw * sc} 0,0`,
+            fill: `url(#gc${suffix})`,
           }),
+          el('circle', { cx: -(tailSc * 0.12), cy: 0, r: (1.4 * sc).toFixed(2), fill: coreColor }),
+          el('circle', { cx: -(tailSc * 0.22), cy: 0, r: (1.1 * sc).toFixed(2), fill: glowColor }),
+          el('circle', { cx: -(tailSc * 0.36), cy: 0, r: (0.9 * sc).toFixed(2), fill: coreColor }),
         ]),
-      ])
-    );
+        el('ellipse', {
+          class: 'star-head',
+          cx: 0, cy: 0,
+          rx: (10 * sc).toFixed(2), ry: (10 * sc).toFixed(2),
+          fill: `url(#gh${suffix})`,
+          style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
+        }),
+        el('ellipse', {
+          class: 'star-head-core',
+          cx: 0, cy: 0,
+          rx: (4 * sc).toFixed(2), ry: (2.5 * sc).toFixed(2),
+          fill: coreColor,
+          style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
+        }),
+      ]),
+    ]);
+  });
+}
 
-    // ── Flash: static translate → scale wrapper → animated ellipse ───────────
+// Water layer: flash, splash, ripple. Rendered after water overlay so
+// they are never obscured by it.
+function buildStarImpacts(colors, variant) {
+  const flashColor = variant === 'dark' ? colors.textPrimary : colors.accentPrimary;
+  const waterClipId = `wc-${variant}`;
+  const nodes = [];
+
+  STAR_DEFS.forEach(({ ix, iy, delay, tail, hw, gw, cycle, sc }, i) => {
+    const suffix   = `${i}-${variant}`;
+    const flashRx  = 28  * sc;
+    const flashRy  = 5   * sc;
+    const ripRx    = 68  * sc;
+    const ripRy    = 10  * sc;
+    const splashAngles = [-52, -80, -108];
+
+    // Flash: halo + core ellipse
     nodes.push(
       el('g', { transform: `translate(${ix},${iy})` }, [
         el('g', { transform: `scale(${sc})` }, [
+          el('ellipse', {
+            class: 'star-flash',
+            cx: 0, cy: 0,
+            rx: (flashRx * 2.8).toFixed(2), ry: (flashRy * 3.5).toFixed(2),
+            fill: `url(#fh${suffix})`,
+            style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
+          }),
           el('ellipse', {
             class: 'star-flash',
             cx: 0, cy: 0,
@@ -290,11 +373,10 @@ function buildStars(colors, variant, clipId) {
       ])
     );
 
-    // ── Splash: static translate → scale wrapper → animated inner g ─────────
-    const splashAngles = [-52, -80, -108];
+    // Splash
     nodes.push(
       el('g', { transform: `translate(${ix},${iy})` }, [
-        el('g', { transform: `scale(${splashSc})` }, [
+        el('g', { transform: `scale(${sc})` }, [
           el('g', {
             class: 'star-splash',
             style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
@@ -314,7 +396,7 @@ function buildStars(colors, variant, clipId) {
       ])
     );
 
-    // ── Ripples: clipped to water area, 3 staggered by +0.3s ────────────────
+    // Ripples — clipped to water area
     nodes.push(
       el('g', { 'clip-path': `url(#${waterClipId})` }, [
         ...Array.from({ length: 3 }, (_, r) =>
@@ -468,9 +550,20 @@ function buildCSS() {
 // ─── Variant builder ──────────────────────────────────────────────────────────
 
 function buildVariant(variant, config, theme) {
-  const colors = theme.tokens.modes[variant];
+  const colors  = theme.tokens.modes[variant];
   const { width, height } = config;
-  const clipId = `clip-animated-${variant}`;
+  const clipId  = `clip-animated-${variant}`;
+  const isDark  = variant === 'dark';
+
+  // Bloom opacity: dark full strength, light ~half.
+  const bloomOp = isDark ? 0.13 : 0.06;
+
+  // Static bloom circles — filter only on these non-animated elements.
+  // Two overlapping circles: large soft halo + tighter brighter core.
+  const glowLarge = buildGlow(1085, 185, 175, colors.graphicRed, 18, bloomOp,        `gl-lg-${variant}`);
+  const glowCore  = buildGlow(1085, 185,  90, colors.graphicRed, 12, bloomOp * 1.6,  `gl-co-${variant}`);
+  // Faint left-side accent glow
+  const glowLeft  = buildGlow( 192, 240,  80, colors.graphicDarkRed, 14, bloomOp * 0.7, `gl-lt-${variant}`);
 
   // Right tree: large, close-up, tajuk boleh terpotong
   const rightTree = buildTree({
@@ -512,7 +605,9 @@ function buildVariant(variant, config, theme) {
     'left'
   );
 
-  const stars     = buildStars(colors, variant);
+  const starDefs  = buildStarDefs(colors, variant);
+  const starBodies  = buildStarBodies(colors, variant);
+  const starImpacts = buildStarImpacts(colors, variant);
   const reflected = buildReflection(rightTree.groupId, leftTree.groupId);
   const water     = buildWaterSurface(colors);
 
@@ -527,14 +622,16 @@ function buildVariant(variant, config, theme) {
       // Background
       el('rect', { width, height, fill: colors.background }),
 
-      // Subtle glow behind right tree
-      el('circle', {
-        cx: 1085, cy: 185, r: 160,
-        fill: colors.graphicRed, opacity: 0.07,
-      }),
+      // Bloom
+      ...glowLarge,
+      ...glowCore,
+      ...glowLeft,
 
-      // Stars (behind trees so they appear in the sky gap)
-      ...stars,
+      // Shared star gradient defs + water clipPath
+      ...starDefs,
+
+      // Star bodies — behind trees, in the sky
+      ...starBodies,
 
       // Left tree (muted, back)
       leftGroupMuted,
@@ -542,10 +639,13 @@ function buildVariant(variant, config, theme) {
       // Right tree (dominant)
       rightGroup,
 
-      // Water surface (darkens lower half)
+      // Water surface overlay
       water,
 
-      // Reflection (below water line, clipped by canvas)
+      // Star impacts (flash, splash, ripple) — above water overlay
+      ...starImpacts,
+
+      // Reflection
       reflected,
 
       // Water divider line
