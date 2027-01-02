@@ -222,7 +222,7 @@ test('generateContributions contains total contributions count', async () => {
   const result = await generateContributions({ context: contribContext, theme, config: contribConfig });
   // Total is rendered via odometer: digits are displayed by translateY offset, not as a text node.
   // Verify the PAST YEAR label and the odometer clip region are present instead.
-  assert.ok(result.dark.includes('PAST YEAR'));
+  assert.ok(result.dark.includes('LAST 12 MONTHS'));
   assert.ok(result.dark.includes('odo-dark-0'));
 });
 

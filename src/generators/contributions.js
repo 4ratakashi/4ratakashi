@@ -9,8 +9,8 @@ const GAP = 5;
 const DIGIT_H = 52;
 
 const LEVEL_OPACITY = {
-  FIRST_QUARTILE: 0.3,
-  SECOND_QUARTILE: 0.52,
+  FIRST_QUARTILE: 0.45,
+  SECOND_QUARTILE: 0.65,
   THIRD_QUARTILE: 0.76,
   FOURTH_QUARTILE: 1,
 };
@@ -29,6 +29,9 @@ const MOTION_CSS = `
 .roll { animation: roll 1.6s cubic-bezier(.2,.8,.2,1) both; }
 .seal { transform-box: fill-box; transform-origin: center; animation: stamp .55s cubic-bezier(.3,1.6,.4,1) 2s both; }
 .seal-spread { opacity: 0; transform-box: fill-box; transform-origin: center; animation: seal-spread .4s ease-out 2.45s both; }
+.ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ripple 10.6s ease-out infinite; }
+.ripple-lag { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ripple-lag 10.6s ease-out infinite; }
+.pulse-outline { opacity: 0; animation: pulse-outline 5.6s ease-in-out infinite; }
 
 @keyframes bg-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes header-draw { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
@@ -40,6 +43,24 @@ const MOTION_CSS = `
 @keyframes roll { from { transform: translateY(0); } }
 @keyframes stamp { from { opacity: 0; transform: scale(2.4) rotate(-14deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
 @keyframes seal-spread { from { opacity: .35; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes ripple {
+  0%, 24.5% { transform: scale(1); opacity: 0; }
+  24.6% { transform: scale(1); opacity: .5; }
+  43.4% { transform: scale(3.5); opacity: 0; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+@keyframes ripple-lag {
+  0%, 43.4% { transform: scale(1); opacity: 0; }
+  43.5% { transform: scale(1); opacity: .5; }
+  62.3% { transform: scale(3.5); opacity: 0; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+@keyframes pulse-outline {
+  0%, 46.4% { opacity: 0; }
+  46.5% { opacity: .9; }
+  73.2% { opacity: .2; }
+  100% { opacity: .9; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .bg-fade, .border-fade, .header-draw, .line-draw, .stat-block,
@@ -49,6 +70,8 @@ const MOTION_CSS = `
     transform: none;
     stroke-dashoffset: 0;
   }
+  .ripple, .ripple-lag { animation: none; opacity: 0; }
+  .pulse-outline { animation: none; opacity: .9; }
 }`;
 
 const el = (tag, attrs, children = []) => ({ tag, attrs, children });
@@ -105,7 +128,7 @@ function buildStats(items, variant, colors, typography) {
   });
 }
 
-function buildGrid(weeks, pitch, colors) {
+function buildGrid(weeks, pitch, colors, bestCount) {
   const size = pitch - GAP;
 
   return weeks.map((week, w) =>
@@ -115,17 +138,18 @@ function buildGrid(weeks, pitch, colors) {
     },
       week.days.map((day) => {
         const opacity = LEVEL_OPACITY[day.level];
-        const cell = el('rect', {
-          x: GRID_X + w * pitch,
-          y: GRID_Y + new Date(day.date).getUTCDay() * pitch,
-          width: size,
-          height: size,
-          rx: 3,
-          fill: opacity ? colors.accentPrimary : colors.borderSubtle,
-          opacity,
-        });
 
-        if (day.level !== 'FOURTH_QUARTILE') return cell;
+        if (day.level !== 'FOURTH_QUARTILE') {
+          return el('rect', {
+            x: GRID_X + w * pitch,
+            y: GRID_Y + new Date(day.date).getUTCDay() * pitch,
+            width: size,
+            height: size,
+            rx: 3,
+            fill: opacity ? colors.accentPrimary : colors.borderSubtle,
+            opacity,
+          });
+        }
 
         return el('g', { class: 'ember', style: `animation-delay: ${(w % 8) * 0.4}s` }, [
           el('rect', {
@@ -140,9 +164,111 @@ function buildGrid(weeks, pitch, colors) {
             class: 'ember-glow',
             style: `animation-delay: ${(w % 8) * 0.4 + 0.2}s`,
           }),
-          cell,
+          el('rect', {
+            x: GRID_X + w * pitch,
+            y: GRID_Y + new Date(day.date).getUTCDay() * pitch,
+            width: size,
+            height: size,
+            rx: 3,
+            fill: colors.accentPrimary,
+            opacity,
+          }),
         ]);
       })));
+}
+
+function buildRipples(weeks, pitch, colors, bestCount) {
+  const size = pitch - GAP;
+  const ripples = [];
+
+  weeks.forEach((week, w) => {
+    week.days.forEach((day) => {
+      if (day.count !== bestCount) return;
+      const cx = GRID_X + w * pitch + size / 2;
+      const cy = GRID_Y + new Date(day.date).getUTCDay() * pitch + size / 2;
+      ripples.push(
+        el('g', {}, [
+          el('circle', { cx, cy, r: size / 2, fill: 'none', stroke: colors.accentPrimary, 'stroke-width': 1.5, class: 'ripple' }),
+          el('circle', { cx, cy, r: size / 2, fill: 'none', stroke: colors.accentPrimary, 'stroke-width': 1, class: 'ripple-lag' }),
+        ])
+      );
+    });
+  });
+
+  return ripples;
+}
+
+function buildLastDayOutline(weeks, pitch, colors) {
+  const size = pitch - GAP;
+  let lastDay = null;
+  let lastWeekIdx = -1;
+
+  weeks.forEach((week, w) => {
+    week.days.forEach((day) => {
+      if (!lastDay || day.date > lastDay.date) {
+        lastDay = day;
+        lastWeekIdx = w;
+      }
+    });
+  });
+
+  if (!lastDay) return null;
+
+  return el('rect', {
+    x: GRID_X + lastWeekIdx * pitch,
+    y: GRID_Y + new Date(lastDay.date).getUTCDay() * pitch,
+    width: size,
+    height: size,
+    rx: 3,
+    fill: 'none',
+    stroke: colors.accentPrimary,
+    'stroke-width': 1.5,
+    class: 'pulse-outline',
+  });
+}
+
+function buildFooter(weeks, pitch, colors, family, width, height) {
+  const allDays = weeks.flatMap((w) => w.days).filter((d) => d.date);
+  const dates = allDays.map((d) => d.date).sort();
+  const first = new Date(dates[0]);
+  const last = new Date(dates[dates.length - 1]);
+  const rangeText = `${MONTHS[first.getUTCMonth()]} ${first.getUTCFullYear()} – ${MONTHS[last.getUTCMonth()]} ${last.getUTCFullYear()}`;
+
+  const y = height - 20;
+  const textAttrs = { fill: colors.textSecondary, 'font-family': family, 'font-size': 10, 'font-weight': 500, 'letter-spacing': 1 };
+  const swatchSize = 8;
+  const swatchGap = 4;
+  const legendLevels = [0, LEVEL_OPACITY.FIRST_QUARTILE, LEVEL_OPACITY.SECOND_QUARTILE, LEVEL_OPACITY.THIRD_QUARTILE, LEVEL_OPACITY.FOURTH_QUARTILE];
+
+  const lessText = label('Less', { ...textAttrs, y });
+  const moreText = label('More', { ...textAttrs, y });
+
+  const lessWidth = 26;
+  const moreWidth = 28;
+  const swatchesWidth = legendLevels.length * (swatchSize + swatchGap) - swatchGap;
+  const legendWidth = lessWidth + swatchGap * 2 + swatchesWidth + swatchGap * 2 + moreWidth;
+  const legendX = width - PAD - legendWidth;
+
+  const swatches = legendLevels.map((opacity, i) =>
+    el('rect', {
+      x: legendX + lessWidth + swatchGap * 2 + i * (swatchSize + swatchGap),
+      y: y - swatchSize + 1,
+      width: swatchSize,
+      height: swatchSize,
+      rx: 2,
+      fill: opacity ? colors.accentPrimary : colors.borderSubtle,
+      opacity: opacity || 1,
+    })
+  );
+
+  return [
+    label(rangeText, { ...textAttrs, x: PAD, y }),
+    el('g', {}, [
+      label('Less', { ...textAttrs, x: legendX, y }),
+      ...swatches,
+      label('More', { ...textAttrs, x: legendX + lessWidth + swatchGap * 2 + swatchesWidth + swatchGap * 2, y }),
+    ]),
+  ];
 }
 
 function buildAxis(weeks, pitch, colors, family) {
@@ -195,6 +321,8 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
   const lineWidth = width - PAD * 2;
   const sealX = width - PAD - 60;
 
+  const lastDayOutline = buildLastDayOutline(weeks, pitch, colors);
+
   return serialize(createDocument(width, height, [
     buildDefs(colors),
     el('style', {}, [{ text: `${fontCSS}\n${MOTION_CSS}` }]),
@@ -219,9 +347,9 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
         'letter-spacing': 5,
       }),
       ...buildStats([
-        ['PAST YEAR', contributions.total],
+        ['LAST 12 MONTHS', contributions.total],
         ['LONGEST STREAK', stats.longest],
-        ['CURRENT STREAK', stats.current],
+        ['ACTIVE DAYS', stats.current],
         ['BEST DAY', stats.best],
       ], variant, colors, typography),
       el('line', {
@@ -233,7 +361,10 @@ function buildVariant(variant, { width, height }, theme, contributions, fontCSS)
         'stroke-dasharray': lineWidth,
       }),
       ...buildAxis(weeks, pitch, colors, typography.functional.family),
-      ...buildGrid(weeks, pitch, colors),
+      ...buildGrid(weeks, pitch, colors, stats.best),
+      ...buildRipples(weeks, pitch, colors, stats.best),
+      ...(lastDayOutline ? [lastDayOutline] : []),
+      ...buildFooter(weeks, pitch, colors, typography.functional.family, width, height),
       el('g', { class: 'seal-spread' }, [
         el('rect', { x: sealX - 4, y: 36, width: 68, height: 68, rx: 8, fill: colors.accentPrimary }),
       ]),
