@@ -15,7 +15,10 @@
     },
     "introSkills": { "dark": "intro-skills/dark.svg", "light": "intro-skills/light.svg" },
     "banner": "banner.svg",
-    "statistics": "statistics.svg",
+    "statistics": {
+      "dark": "statistics/dark.svg",
+      "light": "statistics/light.svg"
+    },
     "contributions": {
       "dark": "contributions/dark.svg",
       "light": "contributions/light.svg"
