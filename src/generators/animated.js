@@ -165,32 +165,55 @@ function buildFallingLeaves(colors, rand, count, originX, originXSpread, originY
 
 // ─── Stars ────────────────────────────────────────────────────────────────────
 
-function buildStars(colors, variant) {
+function buildStars(colors, variant, clipId) {
+  // Three depth layers: far, mid, near.
+  // Each layer has two stars staggered in time.
+  // sc    = visual scale applied to tail, head, flash, splash, ripple sizes.
+  // opMod = opacity multiplier for the outer star group (far = dimmer).
   const starDefs = [
-    { ix: 215, delay: 0.0, tail: 200, hw: 1.5, gw: 6.0, cycle: 9.0  },
-    { ix: 480, delay: 2.8, tail: 180, hw: 1.2, gw: 5.0, cycle: 11.0 },
-    { ix: 340, delay: 6.2, tail: 230, hw: 1.8, gw: 7.0, cycle: 10.0 },
-    { ix: 580, delay: 1.5, tail: 190, hw: 1.4, gw: 5.8, cycle: 13.0 },
-    { ix: 160, delay: 9.0, tail: 210, hw: 1.6, gw: 6.5, cycle: 9.5  },
-    { ix: 420, delay: 4.6, tail: 260, hw: 2.0, gw: 8.0, cycle: 11.5 },
+    // far
+    { ix: 540, iy: 312, delay: 0.0, tail: 180, hw: 1.2, gw: 5.0, cycle: 9.5,  sc: 0.60, opMod: 0.65 },
+    { ix: 540, iy: 312, delay: 5.2, tail: 180, hw: 1.2, gw: 5.0, cycle: 10.0, sc: 0.60, opMod: 0.65 },
+    // mid
+    { ix: 780, iy: 342, delay: 1.8, tail: 200, hw: 1.5, gw: 6.0, cycle: 10.5, sc: 0.85, opMod: 0.85 },
+    { ix: 780, iy: 342, delay: 7.0, tail: 200, hw: 1.5, gw: 6.0, cycle: 11.0, sc: 0.85, opMod: 0.85 },
+    // near
+    { ix: 640, iy: 374, delay: 3.4, tail: 220, hw: 1.8, gw: 7.0, cycle: 9.5,  sc: 1.10, opMod: 1.0  },
+    { ix: 640, iy: 374, delay: 8.6, tail: 220, hw: 1.8, gw: 7.0, cycle: 11.0, sc: 1.10, opMod: 1.0  },
   ];
 
   const coreColor  = variant === 'dark' ? colors.textPrimary     : colors.graphicDarkRed;
   const glowColor  = variant === 'dark' ? colors.accentSecondary : colors.graphicGold;
   const flashColor = variant === 'dark' ? colors.textPrimary     : colors.accentPrimary;
 
+  const waterClipId = `wc-${variant}`;
   const nodes = [];
 
-  starDefs.forEach(({ ix, delay, tail, hw, gw, cycle }, i) => {
-    const iy     = WATER_Y;
-    const suffix = `${i}-${variant}`;
-    const travel = tail + 300 + i * 20;
+  // clipPath that restricts ripples to the water area
+  nodes.push(el('defs', {}, [
+    el('clipPath', { id: waterClipId }, [
+      el('rect', { x: 0, y: WATER_Y, width: W, height: H - WATER_Y }),
+    ]),
+  ]));
+
+  starDefs.forEach(({ ix, iy, delay, tail, hw, gw, cycle, sc, opMod }, i) => {
+    const suffix   = `${i}-${variant}`;
+    // travel: enough to start fully off-canvas at 45°, passing the horizon
+    const travel   = Math.round(tail * sc + 380 + i * 15);
+
+    const tailSc   = tail * sc;
+    const hwSc     = hw   * sc;
+    const gwSc     = gw   * sc;
+    const flashRx  = 28   * sc;
+    const flashRy  = 5    * sc;
+    const ripRx    = 68   * sc;
+    const ripRy    = 10   * sc;
+    const splashSc = sc;
 
     const gradCore = `gc${suffix}`;
     const gradGlow = `gg${suffix}`;
     const gradHalo = `gh${suffix}`;
 
-    // ── Gradients (no blur filter) ──────────────────────────────────────────
     nodes.push(el('defs', {}, [
       el('linearGradient', { id: gradCore, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
         el('stop', { offset: '0%',   'stop-color': coreColor, 'stop-opacity': '0' }),
@@ -202,50 +225,49 @@ function buildStars(colors, variant) {
         el('stop', { offset: '50%',  'stop-color': glowColor, 'stop-opacity': '0.18' }),
         el('stop', { offset: '100%', 'stop-color': glowColor, 'stop-opacity': '0.42' }),
       ]),
-      // Radial halo for the head — no filter needed
       el('radialGradient', { id: gradHalo, cx: '50%', cy: '50%', r: '50%' }, [
         el('stop', { offset: '0%',   'stop-color': glowColor, 'stop-opacity': '0.6' }),
         el('stop', { offset: '100%', 'stop-color': glowColor, 'stop-opacity': '0' }),
       ]),
     ]));
 
-    // ── Star group: outer g positions + rotates; star-move translates ───────
+    // ── Star body ────────────────────────────────────────────────────────────
     nodes.push(
-      el('g', { transform: `translate(${ix},${iy}) rotate(45)` }, [
+      el('g', {
+        transform: `translate(${ix},${iy}) rotate(45)`,
+        opacity: opMod,
+      }, [
         el('g', {
           class: 'star-move',
           style: `--travel:${travel}px;animation-duration:${cycle}s;animation-delay:${delay}s`,
         }, [
-          // Tail in its own g — scaleX from head (origin 0,0)
           el('g', {
             class: 'star-tail',
             style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
           }, [
-            // Glow layer
             el('polygon', {
-              points: `-${tail},${gw} -${tail},-${gw} 0,0`,
+              points: `-${tailSc},${gwSc} -${tailSc},-${gwSc} 0,0`,
               fill: `url(#${gradGlow})`,
             }),
-            // Core layer
             el('polygon', {
-              points: `-${tail},${hw} -${tail},-${hw} 0,0`,
+              points: `-${tailSc},${hwSc} -${tailSc},-${hwSc} 0,0`,
               fill: `url(#${gradCore})`,
             }),
-            // Debris sparks — ride with tail, vanish when tail collapses
-            el('circle', { cx: -(tail * 0.12), cy: 0, r: 1.4, fill: coreColor }),
-            el('circle', { cx: -(tail * 0.22), cy: 0, r: 1.1, fill: glowColor }),
-            el('circle', { cx: -(tail * 0.36), cy: 0, r: 0.9, fill: coreColor }),
+            el('circle', { cx: -(tailSc * 0.12), cy: 0, r: (1.4 * sc).toFixed(2), fill: coreColor }),
+            el('circle', { cx: -(tailSc * 0.22), cy: 0, r: (1.1 * sc).toFixed(2), fill: glowColor }),
+            el('circle', { cx: -(tailSc * 0.36), cy: 0, r: (0.9 * sc).toFixed(2), fill: coreColor }),
           ]),
-          // Head: halo ellipse + core dot — outside star-tail so no scaleX distortion
           el('ellipse', {
             class: 'star-head',
-            cx: 0, cy: 0, rx: 10, ry: 10,
+            cx: 0, cy: 0,
+            rx: (10 * sc).toFixed(2), ry: (10 * sc).toFixed(2),
             fill: `url(#${gradHalo})`,
             style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
           }),
           el('ellipse', {
             class: 'star-head-core',
-            cx: 0, cy: 0, rx: 4, ry: 2.5,
+            cx: 0, cy: 0,
+            rx: (4 * sc).toFixed(2), ry: (2.5 * sc).toFixed(2),
             fill: coreColor,
             style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
           }),
@@ -253,54 +275,61 @@ function buildStars(colors, variant) {
       ])
     );
 
-    // ── Flash: translate container + animated ellipse inside ────────────────
+    // ── Flash: static translate → scale wrapper → animated ellipse ───────────
     nodes.push(
       el('g', { transform: `translate(${ix},${iy})` }, [
-        el('ellipse', {
-          class: 'star-flash',
-          cx: 0, cy: 0, rx: 28, ry: 5,
-          fill: flashColor,
-          style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
-        }),
+        el('g', { transform: `scale(${sc})` }, [
+          el('ellipse', {
+            class: 'star-flash',
+            cx: 0, cy: 0,
+            rx: flashRx.toFixed(2), ry: flashRy.toFixed(2),
+            fill: flashColor,
+            style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
+          }),
+        ]),
       ])
     );
 
-    // ── Splash: translate container + scale-animated inner g ────────────────
+    // ── Splash: static translate → scale wrapper → animated inner g ─────────
     const splashAngles = [-52, -80, -108];
     nodes.push(
       el('g', { transform: `translate(${ix},${iy})` }, [
-        el('g', {
-          class: 'star-splash',
-          style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
-        }, splashAngles.map((ang) => {
-          const rad = (ang * Math.PI) / 180;
-          const len = 12 + Math.abs(ang + 80) * 0.25;
-          return el('line', {
-            x1: 0, y1: 0,
-            x2: (Math.cos(rad) * len).toFixed(1),
-            y2: (Math.sin(rad) * len).toFixed(1),
-            stroke: flashColor,
-            'stroke-width': '1.4',
-            'stroke-linecap': 'round',
-          });
-        })),
+        el('g', { transform: `scale(${splashSc})` }, [
+          el('g', {
+            class: 'star-splash',
+            style: `animation-duration:${cycle}s;animation-delay:${delay}s`,
+          }, splashAngles.map((ang) => {
+            const rad = (ang * Math.PI) / 180;
+            const len = 12 + Math.abs(ang + 80) * 0.25;
+            return el('line', {
+              x1: 0, y1: 0,
+              x2: (Math.cos(rad) * len).toFixed(1),
+              y2: (Math.sin(rad) * len).toFixed(1),
+              stroke: flashColor,
+              'stroke-width': '1.4',
+              'stroke-linecap': 'round',
+            });
+          })),
+        ]),
       ])
     );
 
-    // ── Ripples: 3 staggered by +0.3s each ──────────────────────────────────
-    for (let r = 0; r < 3; r++) {
-      nodes.push(
-        el('ellipse', {
-          class: 'ripple',
-          cx: ix, cy: iy,
-          rx: 68, ry: 10,
-          fill: 'none',
-          stroke: colors.accentPrimary,
-          'stroke-width': 1.1,
-          style: `animation-duration:${cycle}s;animation-delay:${(delay + r * 0.3).toFixed(1)}s`,
-        })
-      );
-    }
+    // ── Ripples: clipped to water area, 3 staggered by +0.3s ────────────────
+    nodes.push(
+      el('g', { 'clip-path': `url(#${waterClipId})` }, [
+        ...Array.from({ length: 3 }, (_, r) =>
+          el('ellipse', {
+            class: 'ripple',
+            cx: ix, cy: iy,
+            rx: ripRx.toFixed(2), ry: ripRy.toFixed(2),
+            fill: 'none',
+            stroke: colors.accentPrimary,
+            'stroke-width': (1.1 * sc).toFixed(2),
+            style: `animation-duration:${cycle}s;animation-delay:${(delay + r * 0.3).toFixed(1)}s`,
+          })
+        ),
+      ])
+    );
   });
 
   return nodes;
@@ -362,10 +391,10 @@ function buildCSS() {
 @keyframes star-fly{
   0%{transform:translateX(calc(-1*var(--travel)));opacity:0;
      animation-timing-function:cubic-bezier(.45,0,.9,.7)}
-  2%{opacity:1}
-  12%{transform:translateX(0)}
-  15%{opacity:1}
-  15.1%,100%{transform:translateX(0);opacity:0}
+  4%{opacity:1}
+  20%{transform:translateX(0)}
+  23%{opacity:1}
+  24%,100%{transform:translateX(0);opacity:0}
 }
 
 .star-tail{
@@ -373,10 +402,10 @@ function buildCSS() {
   animation:star-tail-scale infinite;
 }
 @keyframes star-tail-scale{
-  0%    {transform:scaleX(.2)}
-  12%   {transform:scaleX(1)}
-  15%   {transform:scaleX(0)}
-  15.1%,100%{transform:scaleX(0)}
+  0%       {transform:scaleX(.2)}
+  20%      {transform:scaleX(1)}
+  24%      {transform:scaleX(0)}
+  24.1%,100%{transform:scaleX(0)}
 }
 
 .star-head,.star-head-core{
@@ -384,10 +413,10 @@ function buildCSS() {
   animation:star-head-fade infinite;
 }
 @keyframes star-head-fade{
-  0%,1.9%{opacity:0}
-  2%     {opacity:1}
-  12%    {opacity:1}
-  15%,100%{opacity:0}
+  0%,3.9%{opacity:0}
+  4%     {opacity:1}
+  20%    {opacity:1}
+  24%,100%{opacity:0}
 }
 
 .star-flash{
@@ -397,9 +426,9 @@ function buildCSS() {
   animation:flash-ellipse ease-out infinite;
 }
 @keyframes flash-ellipse{
-  0%,12%  {opacity:0;transform:scaleX(.1)}
-  13%     {opacity:.85;transform:scaleX(1)}
-  18%,100%{opacity:0;transform:scaleX(1.5)}
+  0%,20%  {opacity:0;transform:scaleX(.1)}
+  21%     {opacity:.85;transform:scaleX(1)}
+  27%,100%{opacity:0;transform:scaleX(1.5)}
 }
 
 .star-splash{
@@ -408,9 +437,9 @@ function buildCSS() {
   animation:splash-lines ease-out infinite;
 }
 @keyframes splash-lines{
-  0%,12%  {opacity:0;transform:scale(.1)}
-  13%     {opacity:1;transform:scale(1)}
-  18%,100%{opacity:0;transform:scale(1.05)}
+  0%,20%  {opacity:0;transform:scale(.1)}
+  21%     {opacity:1;transform:scale(1)}
+  27%,100%{opacity:0;transform:scale(1.05)}
 }
 
 .ripple{
@@ -420,9 +449,9 @@ function buildCSS() {
   animation:ripple-anim ease-out infinite;
 }
 @keyframes ripple-anim{
-  0%,12%   {transform:scale(.05);opacity:0}
-  12.5%    {opacity:.7}
-  30%,100% {transform:scale(1);opacity:0}
+  0%,20%   {transform:scale(.05);opacity:0}
+  20.5%    {opacity:.7}
+  40%,100% {transform:scale(1);opacity:0}
 }
 
 @media(prefers-reduced-motion:reduce){
